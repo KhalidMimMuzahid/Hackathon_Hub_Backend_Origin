@@ -18,7 +18,7 @@ PUBLIC_ROUTES = {
 
 # Define the user payload structure
 class TokenData(BaseModel):
-    email: str
+    phone: str
     id: str
     role: str
 
@@ -46,7 +46,7 @@ async def authenticate_user(
     if not auth:
         raise CustomError(message= "no enough data has provided in this token", status_code=401)
     # Validate required claims
-    if not all(k in auth for k in ["email", "id", "role"]):
+    if not all(k in auth for k in ["phone", "id", "role"]):
         raise CustomError(message= "no enough data has provided in this token", status_code=401)
 
     # Attach user data to the request for further use

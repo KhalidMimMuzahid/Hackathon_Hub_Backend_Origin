@@ -3,7 +3,7 @@ from typing import Optional, Any, Generic, TypeVar
 
 T = TypeVar("T")
 
-class AIPolicingException(Exception):
+class HubException(Exception):
     """This is the base class for all AIPolicing errors"""
 
     def __init__(self, status_code: int, message: str, resolution: str = None):
@@ -12,7 +12,7 @@ class AIPolicingException(Exception):
         self.resolution = resolution
         super().__init__(message)
 
-class CustomError(AIPolicingException):
+class CustomError(HubException):
     """User has provided an invalid or expired token"""
 
     def __init__(self, status_code: int, message: str, resolution: str = None):

@@ -26,7 +26,7 @@ class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True, index=True)
     userName = Column(String, unique=True, index=True)
-    email = Column(String, unique=True, index=True)
+    phone = Column(String, unique=True, index=True)
     role = Column(Enum(UserRoleEnum), nullable=False, default= "user")
     profilePrivacy = Column(Enum(profilePrivacyEnum), nullable=False, default= "public")
     level = Column(Integer,  unique=False, default=1) # level or rank

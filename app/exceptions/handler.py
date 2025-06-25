@@ -1,5 +1,5 @@
 from fastapi.responses import JSONResponse
-from fastapi.exceptions import ResponseValidationError
+from fastapi.exceptions import ResponseValidationError, RequestValidationError
 from fastapi import FastAPI, Request, status
 from sqlalchemy.exc import SQLAlchemyError
 from exceptions.models import CustomError, ExceptionContent
@@ -17,7 +17,7 @@ def register_all_errors(app: FastAPI):
     # # Handling SQLAlchemyError
     @app.exception_handler(SQLAlchemyError)
     async def database__error(request: Request, exc:SQLAlchemyError):
-        print("SQLAlchemyError________________________________________________________________\n", exc)
+        # print("SQLAlchemyError________________________________________________________________\n", exc)
         
         # print(str(exc))
         message = exc.args[0] if exc.args else "something went wrong"
@@ -41,7 +41,7 @@ def register_all_errors(app: FastAPI):
        # # Handling ResponseValidationError
     @app.exception_handler(ResponseValidationError)
     async def response_validation_error(request: Request, exc:ResponseValidationError):
-        print("ResponseValidationError________________________________________________________________\n")
+        # print("ResponseValidationError________________________________________________________________\n")
         
         # print(str(exc))
         # message = exc.args[0] if exc.args else "something went wrong"
@@ -62,6 +62,22 @@ def register_all_errors(app: FastAPI):
             }
         )
 
+    @app.exception_handler(RequestValidationError)
+    async def request_validation_error_handler(request: Request, exc: RequestValidationError):
+        # print("RequestValidationError________________________________________________________________\n", exc)
+
+        return JSONResponse(
+            content={
+            "is_success": False,
+            "error": {
+                    "message": "Try to make definition of this error1",
+                    "resolution":  "No resolution provided",
+                }
+            },
+            status_code= 404,
+        )
+
+
     # Handling Remaining All Error
     @app.exception_handler(422)
     async def internal_server_error(request, exc):
@@ -70,7 +86,7 @@ def register_all_errors(app: FastAPI):
             content={
             "is_success": False,
             "error": {
-                    "message": "Try to make defination of this error1",
+                    "message": "Try to make definition of this error1",
                     "resolution":  "No resolution provided",
                 }
             },
@@ -84,7 +100,7 @@ def register_all_errors(app: FastAPI):
             content={
             "is_success": False,
             "error": {
-                    "message": "Try to make defination of this error2",
+                    "message": "Try to make definition of this error2",
                     "resolution":  "No resolution provided",
                 }
             },

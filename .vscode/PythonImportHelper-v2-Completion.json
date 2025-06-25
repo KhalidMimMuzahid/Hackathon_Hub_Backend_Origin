@@ -385,6 +385,22 @@
         "documentation": {}
     },
     {
+        "label": "field_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
         "label": "ValidationError",
         "importPath": "pydantic",
         "description": "pydantic",
@@ -506,14 +522,6 @@
         "documentation": {}
     },
     {
-        "label": "CustomError",
-        "importPath": "exceptions.models",
-        "description": "exceptions.models",
-        "isExtraImport": true,
-        "detail": "exceptions.models",
-        "documentation": {}
-    },
-    {
         "label": "urlparse",
         "importPath": "urllib.parse",
         "description": "urllib.parse",
@@ -531,6 +539,14 @@
     },
     {
         "label": "ResponseValidationError",
+        "importPath": "fastapi.exceptions",
+        "description": "fastapi.exceptions",
+        "isExtraImport": true,
+        "detail": "fastapi.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "RequestValidationError",
         "importPath": "fastapi.exceptions",
         "description": "fastapi.exceptions",
         "isExtraImport": true,
@@ -755,6 +771,22 @@
         "documentation": {}
     },
     {
+        "label": "CustomError",
+        "importPath": "exceptions.handler",
+        "description": "exceptions.handler",
+        "isExtraImport": true,
+        "detail": "exceptions.handler",
+        "documentation": {}
+    },
+    {
+        "label": "register_all_errors",
+        "importPath": "exceptions.handler",
+        "description": "exceptions.handler",
+        "isExtraImport": true,
+        "detail": "exceptions.handler",
+        "documentation": {}
+    },
+    {
         "label": "select",
         "importPath": "sqlalchemy.future",
         "description": "sqlalchemy.future",
@@ -776,22 +808,6 @@
         "description": "modules.users.models",
         "isExtraImport": true,
         "detail": "modules.users.models",
-        "documentation": {}
-    },
-    {
-        "label": "send_email",
-        "importPath": "utils.send_mail",
-        "description": "utils.send_mail",
-        "isExtraImport": true,
-        "detail": "utils.send_mail",
-        "documentation": {}
-    },
-    {
-        "label": "EmailSchema",
-        "importPath": "utils.send_mail",
-        "description": "utils.send_mail",
-        "isExtraImport": true,
-        "detail": "utils.send_mail",
         "documentation": {}
     },
     {
@@ -999,14 +1015,6 @@
         "documentation": {}
     },
     {
-        "label": "register_all_errors",
-        "importPath": "exceptions.handler",
-        "description": "exceptions.handler",
-        "isExtraImport": true,
-        "detail": "exceptions.handler",
-        "documentation": {}
-    },
-    {
         "label": "authenticate_user",
         "importPath": "dependencies.authenticate_user",
         "description": "dependencies.authenticate_user",
@@ -1055,7 +1063,7 @@
         "kind": 6,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "class TokenData(BaseModel):\n    email: str\n    id: str\n    role: str\nasync def authenticate_user(\n    request: Request, credentials: HTTPAuthorizationCredentials = Security(security)\n):\n    \"\"\"Middleware-style function for authenticating users before hitting the router.\"\"\"\n    # path = request.url.path \n    path = urlparse(request.url.path).path  # Extract path without query parameters",
+        "peekOfCode": "class TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(\n    request: Request, credentials: HTTPAuthorizationCredentials = Security(security)\n):\n    \"\"\"Middleware-style function for authenticating users before hitting the router.\"\"\"\n    # path = request.url.path \n    path = urlparse(request.url.path).path  # Extract path without query parameters",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1064,7 +1072,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    # \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    email: str\n    id: str",
+        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    # \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1073,7 +1081,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    # \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    email: str\n    id: str\n    role: str\nasync def authenticate_user(",
+        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    # \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1087,11 +1095,11 @@
         "documentation": {}
     },
     {
-        "label": "AIPolicingException",
+        "label": "HubException",
         "kind": 6,
         "importPath": "app.exceptions.models",
         "description": "app.exceptions.models",
-        "peekOfCode": "class AIPolicingException(Exception):\n    \"\"\"This is the base class for all AIPolicing errors\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):\n        self.status_code = status_code\n        self.message = message\n        self.resolution = resolution\n        super().__init__(message)\nclass CustomError(AIPolicingException):\n    \"\"\"User has provided an invalid or expired token\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):",
+        "peekOfCode": "class HubException(Exception):\n    \"\"\"This is the base class for all AIPolicing errors\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):\n        self.status_code = status_code\n        self.message = message\n        self.resolution = resolution\n        super().__init__(message)\nclass CustomError(HubException):\n    \"\"\"User has provided an invalid or expired token\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):",
         "detail": "app.exceptions.models",
         "documentation": {}
     },
@@ -1100,7 +1108,7 @@
         "kind": 6,
         "importPath": "app.exceptions.models",
         "description": "app.exceptions.models",
-        "peekOfCode": "class CustomError(AIPolicingException):\n    \"\"\"User has provided an invalid or expired token\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):\n        super().__init__(status_code, message, resolution)\n    def __str__(self):\n        return f\"CustomError(status_code={self.status_code}, message={self.message}, resolution={self.resolution})\"\nclass ExceptionContent():\n    is_success: bool = False\n    error: Any = None\n    def __init__(self, message: str, resolution: Optional[str]= \"No resolution provided\"):",
+        "peekOfCode": "class CustomError(HubException):\n    \"\"\"User has provided an invalid or expired token\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):\n        super().__init__(status_code, message, resolution)\n    def __str__(self):\n        return f\"CustomError(status_code={self.status_code}, message={self.message}, resolution={self.resolution})\"\nclass ExceptionContent():\n    is_success: bool = False\n    error: Any = None\n    def __init__(self, message: str, resolution: Optional[str]= \"No resolution provided\"):",
         "detail": "app.exceptions.models",
         "documentation": {}
     },
@@ -1118,7 +1126,7 @@
         "kind": 5,
         "importPath": "app.exceptions.models",
         "description": "app.exceptions.models",
-        "peekOfCode": "T = TypeVar(\"T\")\nclass AIPolicingException(Exception):\n    \"\"\"This is the base class for all AIPolicing errors\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):\n        self.status_code = status_code\n        self.message = message\n        self.resolution = resolution\n        super().__init__(message)\nclass CustomError(AIPolicingException):\n    \"\"\"User has provided an invalid or expired token\"\"\"",
+        "peekOfCode": "T = TypeVar(\"T\")\nclass HubException(Exception):\n    \"\"\"This is the base class for all AIPolicing errors\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):\n        self.status_code = status_code\n        self.message = message\n        self.resolution = resolution\n        super().__init__(message)\nclass CustomError(HubException):\n    \"\"\"User has provided an invalid or expired token\"\"\"",
         "detail": "app.exceptions.models",
         "documentation": {}
     },
@@ -1136,7 +1144,7 @@
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class profilePrivacyEnum(enum.Enum):\n    public = \"public\"\n    inOnchain =  \"inOnchain\"\nclass User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String, unique=True, index=True)\n    email = Column(String, unique=True, index=True)\n    role = Column(Enum(UserRoleEnum), nullable=False, default= \"user\")\n    profilePrivacy = Column(Enum(profilePrivacyEnum), nullable=False, default= \"public\")",
+        "peekOfCode": "class profilePrivacyEnum(enum.Enum):\n    public = \"public\"\n    inOnchain =  \"inOnchain\"\nclass User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String, unique=True, index=True)\n    phone = Column(String, unique=True, index=True)\n    role = Column(Enum(UserRoleEnum), nullable=False, default= \"user\")\n    profilePrivacy = Column(Enum(profilePrivacyEnum), nullable=False, default= \"public\")",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -1145,7 +1153,7 @@
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String, unique=True, index=True)\n    email = Column(String, unique=True, index=True)\n    role = Column(Enum(UserRoleEnum), nullable=False, default= \"user\")\n    profilePrivacy = Column(Enum(profilePrivacyEnum), nullable=False, default= \"public\")\n    level = Column(Integer,  unique=False, default=1) # level or rank\n    points  = Column(Integer,  unique=False, default=0) # level or rank\n    photoUrl = Column(String,  unique=False)",
+        "peekOfCode": "class User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String, unique=True, index=True)\n    phone = Column(String, unique=True, index=True)\n    role = Column(Enum(UserRoleEnum), nullable=False, default= \"user\")\n    profilePrivacy = Column(Enum(profilePrivacyEnum), nullable=False, default= \"public\")\n    level = Column(Integer,  unique=False, default=1) # level or rank\n    points  = Column(Integer,  unique=False, default=0) # level or rank\n    photoUrl = Column(String,  unique=False)",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -1154,7 +1162,7 @@
         "kind": 5,
         "importPath": "app.modules.users.routers",
         "description": "app.modules.users.routers",
-        "peekOfCode": "user_router = APIRouter()\n@user_router.post(\"/register-user\", response_model=Response[UserCreateResponse])\nasync def register_user_(user:UserCreateRequest, db: AsyncSession = Depends(get_db)):\n    result =  await create_user(db= db, email= user.email, name=user.name, password=user.password)\n    return create_response(result=result, pydantic_model=UserCreateResponse, message=\"User has registered successfully\")",
+        "peekOfCode": "user_router = APIRouter()\n@user_router.post(\"/register-user\", response_model=Response[UserCreateResponse])\nasync def register_user_(user:UserCreateRequest, db: AsyncSession = Depends(get_db)):\n    result =  await create_user(db= db, phone= user.phone, name=user.name, password=user.password)\n    return create_response(result=result, pydantic_model=UserCreateResponse, message=\"User has registered successfully\")",
         "detail": "app.modules.users.routers",
         "documentation": {}
     },
@@ -1163,7 +1171,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserRoleEnum(str, Enum):\n    admin = \"admin\"\n    user = \"user\"\nclass UserCreateRequest(BaseModel):\n    email :str\n    name :str\n    password :str\nclass UserCreateResponse(BaseModel):\n    # id: int\n    # email :str",
+        "peekOfCode": "class UserRoleEnum(str, Enum):\n    admin = \"admin\"\n    user = \"user\"\nclass UserCreateRequest(BaseModel):\n    phone :str\n    name :str\n    password :str\n    @field_validator(\"password\")\n    @classmethod\n    def validate_password(cls, value):",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },
@@ -1172,7 +1180,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserCreateRequest(BaseModel):\n    email :str\n    name :str\n    password :str\nclass UserCreateResponse(BaseModel):\n    # id: int\n    # email :str\n    name :str\n    role : UserRoleEnum\n    access_token:str",
+        "peekOfCode": "class UserCreateRequest(BaseModel):\n    phone :str\n    name :str\n    password :str\n    @field_validator(\"password\")\n    @classmethod\n    def validate_password(cls, value):\n        if len(value) < 6 or len(value) > 12:\n            raise CustomError(status_code=422, message=\"Password length must be between 6 to 12\")\n        return value",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },
@@ -1181,7 +1189,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserCreateResponse(BaseModel):\n    # id: int\n    # email :str\n    name :str\n    role : UserRoleEnum\n    access_token:str\n    # password :str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"  # This will ignore any extra fields (like \"password\")",
+        "peekOfCode": "class UserCreateResponse(BaseModel):\n    # id: int\n    # phone :str\n    name :str\n    role : UserRoleEnum\n    access_token:str\n    # password :str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"  # This will ignore any extra fields (like \"password\")",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },
@@ -1190,7 +1198,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserLogInResponse(BaseModel):\n    # id: int\n    # email :str\n    name :str\n    role : UserRoleEnum\n    access_token:str\n    photoUrl:str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"",
+        "peekOfCode": "class UserLogInResponse(BaseModel):\n    # id: int\n    # phone :str\n    name :str\n    role : UserRoleEnum\n    access_token:str\n    photoUrl:str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },

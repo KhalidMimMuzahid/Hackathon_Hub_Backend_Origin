@@ -3,17 +3,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from modules.users.models import User
 from exceptions.models import CustomError
-from exceptions.models import CustomError
 from utils.manage_auth import generate_passwd_hash, verify_password, create_access_token
-from utils.send_mail import send_email, EmailSchema
+# from utils.send_mail import send_email, EmailSchema
 from utils.model_to_dict import model_to_dict
 # from modules.users.utils import make_html_body
 
 
 
-async def create_user(db: AsyncSession, email :str, name :str, password :str):
+async def create_user(db: AsyncSession, phone :str, name :str, password :str):
     password_hash= generate_passwd_hash(password)
-    new_user = User(email =email,name =name,password =password_hash)
+    new_user = User(phone =phone,name =name,password =password_hash)
     db.add(new_user)
     await db.commit()
     await db.refresh(new_user)
@@ -30,7 +29,7 @@ async def create_user(db: AsyncSession, email :str, name :str, password :str):
     access_token = create_access_token(
         user_data= {
             "id": new_user.id,
-            "email": new_user.email,
+            "phone": new_user.phone,
             "role": new_user.role.value
         }
     )
