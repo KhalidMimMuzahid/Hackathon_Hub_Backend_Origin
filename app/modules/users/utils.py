@@ -1,3 +1,27 @@
+import random
+import string
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
+from modules.users.models import User  
+
+async def generate_unique_username(db: AsyncSession, name: str) -> str:
+    base = ''.join(name.lower().split())[:10]  # trim to 10 chars, remove spaces
+    is_unique = False
+    username_candidate = ""
+    while not is_unique:
+        suffix = ''.join(random.choices(string.digits, k=4))
+        username_candidate = f"{base}{suffix}"
+
+        result = await db.execute(
+            select(User).where(User.userName == username_candidate)
+        )
+
+        if not result.scalar():
+            is_unique = True
+
+    return username_candidate
+
+
 
 # def make_html_body(name: str, email:str,  password:str, role: str):
 #     html_body = f"""

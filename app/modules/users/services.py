@@ -6,26 +6,21 @@ from exceptions.models import CustomError
 from utils.manage_auth import generate_passwd_hash, verify_password, create_access_token
 # from utils.send_mail import send_email, EmailSchema
 from utils.model_to_dict import model_to_dict
+from modules.users.utils import generate_unique_username
 # from modules.users.utils import make_html_body
 
 
 
 async def create_user(db: AsyncSession, phone :str, name :str, password :str):
-    password_hash= generate_passwd_hash(password)
-    new_user = User(phone =phone,name =name,password =password_hash)
+    passwordHash= generate_passwd_hash(password)
+    userName = await generate_unique_username(db, name)
+    new_user = User(phone =phone,name =name,passwordHash =passwordHash, userName= userName)
     db.add(new_user)
     await db.commit()
     await db.refresh(new_user)
     if not new_user:
         raise CustomError(status_code=401, message="Something Went Wrong")
     
-    # sending mail to the user
-    # is_sent=await send_email(EmailSchema(
-    #     receiver_email=email,
-    #     subject="Welcome to Sheba.xyz, user Registration Successful",
-    #     html_body = make_html_body(name=name, email=email,  password=password, role=new_user.role.value)
-    # )) 
-    # print("email has sent successfully" if is_sent else "email has not sent somehow")
     access_token = create_access_token(
         user_data= {
             "id": new_user.id,
@@ -38,3 +33,26 @@ async def create_user(db: AsyncSession, phone :str, name :str, password :str):
     return new_user
 
 
+
+async def login_user(db: AsyncSession, phoneOrUserName: str, password: str):
+    query = select(User).where(
+        (User.phone == phoneOrUserName) | (User.userName == phoneOrUserName)
+    )
+    result = await db.execute(query)
+    user = result.scalar_one_or_none()
+
+    if not user:
+        raise CustomError(status_code=401, message="User not found")
+
+    if not verify_password(password, user.passwordHash):
+        raise CustomError(status_code=401, message="Incorrect password")
+
+    access_token = create_access_token({
+        "id": user.id,
+        "phone": user.phone,
+        "role": user.role.value
+    })
+
+    user_data = model_to_dict(user)
+    user_data["access_token"] = access_token
+    return user_data

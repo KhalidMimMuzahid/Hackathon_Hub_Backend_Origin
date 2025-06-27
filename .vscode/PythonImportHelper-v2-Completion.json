@@ -595,6 +595,318 @@
         "documentation": {}
     },
     {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Text",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Text",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
         "label": "Boolean",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
@@ -603,7 +915,23 @@
         "documentation": {}
     },
     {
+        "label": "Text",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
         "label": "Enum",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "select",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
         "isExtraImport": true,
@@ -643,6 +971,70 @@
         "documentation": {}
     },
     {
+        "label": "Base",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
         "label": "get_db",
         "importPath": "database",
         "description": "database",
@@ -664,6 +1056,94 @@
         "description": "database",
         "isExtraImport": true,
         "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "func",
+        "importPath": "sqlalchemy.sql",
+        "description": "sqlalchemy.sql",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.sql",
+        "documentation": {}
+    },
+    {
+        "label": "func",
+        "importPath": "sqlalchemy.sql",
+        "description": "sqlalchemy.sql",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.sql",
+        "documentation": {}
+    },
+    {
+        "label": "func",
+        "importPath": "sqlalchemy.sql",
+        "description": "sqlalchemy.sql",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.sql",
+        "documentation": {}
+    },
+    {
+        "label": "relationship",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "declarative_base",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "DeclarativeMeta",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "DeclarativeMeta",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "joinedload",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "sessionmaker",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "declarative_base",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
         "documentation": {}
     },
     {
@@ -723,7 +1203,31 @@
         "documentation": {}
     },
     {
+        "label": "UserLogInResponse",
+        "importPath": "modules.users.schemas",
+        "description": "modules.users.schemas",
+        "isExtraImport": true,
+        "detail": "modules.users.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UserLoginRequest",
+        "importPath": "modules.users.schemas",
+        "description": "modules.users.schemas",
+        "isExtraImport": true,
+        "detail": "modules.users.schemas",
+        "documentation": {}
+    },
+    {
         "label": "create_user",
+        "importPath": "modules.users.services",
+        "description": "modules.users.services",
+        "isExtraImport": true,
+        "detail": "modules.users.services",
+        "documentation": {}
+    },
+    {
+        "label": "login_user",
         "importPath": "modules.users.services",
         "description": "modules.users.services",
         "isExtraImport": true,
@@ -811,6 +1315,14 @@
         "documentation": {}
     },
     {
+        "label": "User",
+        "importPath": "modules.users.models",
+        "description": "modules.users.models",
+        "isExtraImport": true,
+        "detail": "modules.users.models",
+        "documentation": {}
+    },
+    {
         "label": "model_to_dict",
         "importPath": "utils.model_to_dict",
         "description": "utils.model_to_dict",
@@ -819,51 +1331,29 @@
         "documentation": {}
     },
     {
-        "label": "declarative_base",
-        "importPath": "sqlalchemy.orm",
-        "description": "sqlalchemy.orm",
+        "label": "generate_unique_username",
+        "importPath": "modules.users.utils",
+        "description": "modules.users.utils",
         "isExtraImport": true,
-        "detail": "sqlalchemy.orm",
+        "detail": "modules.users.utils",
         "documentation": {}
     },
     {
-        "label": "DeclarativeMeta",
-        "importPath": "sqlalchemy.orm",
-        "description": "sqlalchemy.orm",
+        "label": "random",
+        "kind": 6,
         "isExtraImport": true,
-        "detail": "sqlalchemy.orm",
+        "importPath": "random",
+        "description": "random",
+        "detail": "random",
         "documentation": {}
     },
     {
-        "label": "DeclarativeMeta",
-        "importPath": "sqlalchemy.orm",
-        "description": "sqlalchemy.orm",
+        "label": "string",
+        "kind": 6,
         "isExtraImport": true,
-        "detail": "sqlalchemy.orm",
-        "documentation": {}
-    },
-    {
-        "label": "joinedload",
-        "importPath": "sqlalchemy.orm",
-        "description": "sqlalchemy.orm",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.orm",
-        "documentation": {}
-    },
-    {
-        "label": "sessionmaker",
-        "importPath": "sqlalchemy.orm",
-        "description": "sqlalchemy.orm",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.orm",
-        "documentation": {}
-    },
-    {
-        "label": "declarative_base",
-        "importPath": "sqlalchemy.orm",
-        "description": "sqlalchemy.orm",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.orm",
+        "importPath": "string",
+        "description": "string",
+        "detail": "string",
         "documentation": {}
     },
     {
@@ -1072,7 +1562,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    # \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str",
+        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1081,7 +1571,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    # \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(",
+        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1131,20 +1621,92 @@
         "documentation": {}
     },
     {
-        "label": "UserRoleEnum",
+        "label": "PredefinedBadge",
+        "kind": 6,
+        "importPath": "app.modules.predefines.badges.models",
+        "description": "app.modules.predefines.badges.models",
+        "peekOfCode": "class PredefinedBadge(Base):\n    __tablename__ = 'predefinedBadges'\n    id = Column(Integer, primary_key=True)\n    title = Column(String(50), nullable=False)\n    photoUrl = Column(String(255), nullable=False)\n    requiredPoint = Column(Integer, nullable=False)\n    createdByUser = Column(Integer, ForeignKey('users.id'), nullable=False)\n    createdAt = Column(DateTime(timezone=True), server_default=func.now())\n    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())",
+        "detail": "app.modules.predefines.badges.models",
+        "documentation": {}
+    },
+    {
+        "label": "PredefinedInterestCategory",
+        "kind": 6,
+        "importPath": "app.modules.predefines.interestCategories.models",
+        "description": "app.modules.predefines.interestCategories.models",
+        "peekOfCode": "class PredefinedInterestCategory(Base):\n    __tablename__ = 'predefinedInterestCategories'\n    id = Column(Integer, primary_key=True)\n    title = Column(String(50), nullable=False)\n    createdByUser = Column(Integer, ForeignKey('users.id'), nullable=False)\n    createdAt = Column(DateTime(timezone=True), server_default=func.now())\n    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())",
+        "detail": "app.modules.predefines.interestCategories.models",
+        "documentation": {}
+    },
+    {
+        "label": "PredefinedInterest",
+        "kind": 6,
+        "importPath": "app.modules.predefines.interests.models",
+        "description": "app.modules.predefines.interests.models",
+        "peekOfCode": "class PredefinedInterest(Base):\n    __tablename__ = 'predefinedInterests'\n    id = Column(Integer, primary_key=True)\n    category= Column(String(50), nullable=False)\n    title = Column(String(50), nullable=False)\n    createdByUser = Column(Integer, ForeignKey('users.id'), nullable=False)",
+        "detail": "app.modules.predefines.interests.models",
+        "documentation": {}
+    },
+    {
+        "label": "PredefinedSkillCategory",
+        "kind": 6,
+        "importPath": "app.modules.predefines.skillCategories.models",
+        "description": "app.modules.predefines.skillCategories.models",
+        "peekOfCode": "class PredefinedSkillCategory(Base):\n    __tablename__ = 'predefinedSkillCategories'\n    id = Column(Integer, primary_key=True)\n    title = Column(String(50), nullable=False)\n    createdByUser = Column(Integer, ForeignKey('users.id'), nullable=False)\n    createdAt = Column(DateTime(timezone=True), server_default=func.now())\n    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())",
+        "detail": "app.modules.predefines.skillCategories.models",
+        "documentation": {}
+    },
+    {
+        "label": "PredefinedSkill",
+        "kind": 6,
+        "importPath": "app.modules.predefines.skills.models",
+        "description": "app.modules.predefines.skills.models",
+        "peekOfCode": "class PredefinedSkill(Base):\n    __tablename__ = 'predefinedSkills'\n    id = Column(Integer, primary_key=True)\n    category= Column(String(50), nullable=False)\n    title = Column(String(50), nullable=False)\n    createdByUser = Column(Integer, ForeignKey('users.id'), nullable=False)",
+        "detail": "app.modules.predefines.skills.models",
+        "documentation": {}
+    },
+    {
+        "label": "UserBadge",
+        "kind": 6,
+        "importPath": "app.modules.users.relatedEntities.badges.models",
+        "description": "app.modules.users.relatedEntities.badges.models",
+        "peekOfCode": "class UserBadge(Base):\n    __tablename__ = 'userBadges'\n    id = Column(Integer, primary_key=True)\n    user = Column(Integer, ForeignKey('users.id'), nullable=False)\n    badge = Column(Integer, ForeignKey('badges.id'), nullable=False)\n    createdAt = Column(DateTime(timezone=True), server_default=func.now())\n    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())",
+        "detail": "app.modules.users.relatedEntities.badges.models",
+        "documentation": {}
+    },
+    {
+        "label": "UserInterest",
+        "kind": 6,
+        "importPath": "app.modules.users.relatedEntities.interests.models",
+        "description": "app.modules.users.relatedEntities.interests.models",
+        "peekOfCode": "class UserInterest(Base):\n    __tablename__ = 'userInterests'\n    id = Column(Integer, primary_key=True)\n    user = Column(Integer, ForeignKey('users.id'), nullable=False)\n    category = Column(String, nullable=False)\n    title= Column(String, nullable=False)\n    photoUrl= Column(String, nullable=True)\n    createdAt = Column(DateTime(timezone=True), server_default=func.now())\n    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())",
+        "detail": "app.modules.users.relatedEntities.interests.models",
+        "documentation": {}
+    },
+    {
+        "label": "UserSkill",
+        "kind": 6,
+        "importPath": "app.modules.users.relatedEntities.skills.models",
+        "description": "app.modules.users.relatedEntities.skills.models",
+        "peekOfCode": "class UserSkill(Base):\n    __tablename__ = 'userSkills'\n    id = Column(Integer, primary_key=True)\n    user = Column(Integer, ForeignKey('users.id'), nullable=False)\n    category = Column(String, nullable=False)\n    title= Column(String, nullable=False)\n    photoUrl= Column(String, nullable=True)\n    createdAt = Column(DateTime(timezone=True), server_default=func.now())\n    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())",
+        "detail": "app.modules.users.relatedEntities.skills.models",
+        "documentation": {}
+    },
+    {
+        "label": "UserRole",
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class UserRoleEnum(enum.Enum):\n    admin = \"admin\"\n    user =  \"user\"\n# Define an enumeration for role type\nclass profilePrivacyEnum(enum.Enum):\n    public = \"public\"\n    inOnchain =  \"inOnchain\"\nclass User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)",
+        "peekOfCode": "class UserRole(enum.Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\nclass ProfilePrivacy(enum.Enum):\n    public = \"public\"\n    loggedin_user = \"loggedin-user\"\nclass User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
     {
-        "label": "profilePrivacyEnum",
+        "label": "ProfilePrivacy",
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class profilePrivacyEnum(enum.Enum):\n    public = \"public\"\n    inOnchain =  \"inOnchain\"\nclass User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String, unique=True, index=True)\n    phone = Column(String, unique=True, index=True)\n    role = Column(Enum(UserRoleEnum), nullable=False, default= \"user\")\n    profilePrivacy = Column(Enum(profilePrivacyEnum), nullable=False, default= \"public\")",
+        "peekOfCode": "class ProfilePrivacy(enum.Enum):\n    public = \"public\"\n    loggedin_user = \"loggedin-user\"\nclass User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String(50), unique=True, nullable=False)\n    phone = Column(String(20), unique=True, nullable=False)\n    passwordHash = Column(String(128), nullable=False)\n    phoneVerified = Column(Boolean, default=False)",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -1153,7 +1715,7 @@
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String, unique=True, index=True)\n    phone = Column(String, unique=True, index=True)\n    role = Column(Enum(UserRoleEnum), nullable=False, default= \"user\")\n    profilePrivacy = Column(Enum(profilePrivacyEnum), nullable=False, default= \"public\")\n    level = Column(Integer,  unique=False, default=1) # level or rank\n    points  = Column(Integer,  unique=False, default=0) # level or rank\n    photoUrl = Column(String,  unique=False)",
+        "peekOfCode": "class User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String(50), unique=True, nullable=False)\n    phone = Column(String(20), unique=True, nullable=False)\n    passwordHash = Column(String(128), nullable=False)\n    phoneVerified = Column(Boolean, default=False)\n    isBanned = Column(Boolean, default=False)\n    name = Column(String(25), nullable=False)\n    contactInfo = Column(Text, nullable=True)",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -1162,7 +1724,7 @@
         "kind": 5,
         "importPath": "app.modules.users.routers",
         "description": "app.modules.users.routers",
-        "peekOfCode": "user_router = APIRouter()\n@user_router.post(\"/register-user\", response_model=Response[UserCreateResponse])\nasync def register_user_(user:UserCreateRequest, db: AsyncSession = Depends(get_db)):\n    result =  await create_user(db= db, phone= user.phone, name=user.name, password=user.password)\n    return create_response(result=result, pydantic_model=UserCreateResponse, message=\"User has registered successfully\")",
+        "peekOfCode": "user_router = APIRouter()\n@user_router.post(\"/register-user\", response_model=Response[UserCreateResponse])\nasync def register_user_(user:UserCreateRequest, db: AsyncSession = Depends(get_db)):\n    result =  await create_user(db= db, phone= user.phone, name=user.name, password=user.password)\n    return create_response(result=result, pydantic_model=UserCreateResponse, message=\"User has registered successfully\")\n@user_router.post(\"/login\", response_model=Response[UserLogInResponse])\nasync def login_user_(\n    body: UserLoginRequest,\n    db: AsyncSession = Depends(get_db)\n):",
         "detail": "app.modules.users.routers",
         "documentation": {}
     },
@@ -1171,7 +1733,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserRoleEnum(str, Enum):\n    admin = \"admin\"\n    user = \"user\"\nclass UserCreateRequest(BaseModel):\n    phone :str\n    name :str\n    password :str\n    @field_validator(\"password\")\n    @classmethod\n    def validate_password(cls, value):",
+        "peekOfCode": "class UserRoleEnum(str, Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\nclass UserCreateRequest(BaseModel):\n    phone :str\n    name :str\n    password :str\n    @field_validator(\"password\")\n    @classmethod",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },
@@ -1180,7 +1742,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserCreateRequest(BaseModel):\n    phone :str\n    name :str\n    password :str\n    @field_validator(\"password\")\n    @classmethod\n    def validate_password(cls, value):\n        if len(value) < 6 or len(value) > 12:\n            raise CustomError(status_code=422, message=\"Password length must be between 6 to 12\")\n        return value",
+        "peekOfCode": "class UserCreateRequest(BaseModel):\n    phone :str\n    name :str\n    password :str\n    @field_validator(\"password\")\n    @classmethod\n    def validate_password(cls, value):\n        if len(value) < 8 or len(value) > 12:\n            raise CustomError(status_code=422, message=\"Password must be 8–12 characters long\")\n        if not re.search(r\"[A-Z]\", value):",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },
@@ -1189,7 +1751,16 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserCreateResponse(BaseModel):\n    # id: int\n    # phone :str\n    name :str\n    role : UserRoleEnum\n    access_token:str\n    # password :str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"  # This will ignore any extra fields (like \"password\")",
+        "peekOfCode": "class UserCreateResponse(BaseModel):\n    # id: int\n    # phone :str\n    name :str\n    photoUrl: str | None = None\n    role : UserRoleEnum\n    access_token:str\n    # password :str\n    class Config:\n        orm_mode = True",
+        "detail": "app.modules.users.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UserLoginRequest",
+        "kind": 6,
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
+        "peekOfCode": "class UserLoginRequest(BaseModel):\n    phoneOrUserName: str\n    password: str\n    @field_validator(\"phoneOrUserName\")\n    @classmethod\n    def validate_identifier(cls, value):\n        if not value or len(value.strip()) < 4:\n            raise CustomError(status_code=422, message=\"Phone or username is required\")\n        return value\n    @field_validator(\"password\")",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },
@@ -1198,7 +1769,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserLogInResponse(BaseModel):\n    # id: int\n    # phone :str\n    name :str\n    role : UserRoleEnum\n    access_token:str\n    photoUrl:str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"",
+        "peekOfCode": "class UserLogInResponse(BaseModel):\n    id: int\n    # userName: str\n    # phone: str\n    name: str\n    role: UserRoleEnum\n    photoUrl: str | None = None\n    access_token: str\n    class Config:\n        orm_mode = True",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },

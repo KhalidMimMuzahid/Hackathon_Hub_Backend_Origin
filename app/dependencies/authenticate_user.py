@@ -13,7 +13,7 @@ security = HTTPBearer(auto_error=False)
 # Define excluded routes that don't require authentication
 PUBLIC_ROUTES = {
     "/api/v1/users/register-user",
-    # "/api/v1/users/login"  
+    "/api/v1/users/login"  
 }
 
 # Define the user payload structure

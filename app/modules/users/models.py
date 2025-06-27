@@ -1,39 +1,40 @@
-from sqlalchemy import Column, Integer, String, Boolean, Enum
+from sqlalchemy import Column, Integer, String, Boolean, Text, Enum
+from sqlalchemy.orm import relationship
 from database import Base
 import enum
 
-
-# # contactInfo:
-# # badges
-# # skilss: string[]
-# # interests: string[]
-# # challengesWorkingOn: id[] (id of challenge)
-# challengesSolved: id[] (id of challenge)
-
-
-
-# Define an enumeration for role type
-class UserRoleEnum(enum.Enum):
+class UserRole(enum.Enum):
     admin = "admin"
-    user =  "user"
+    user = "user"
+    moderator = "moderator"
 
-# Define an enumeration for role type
-class profilePrivacyEnum(enum.Enum):
+class ProfilePrivacy(enum.Enum):
     public = "public"
-    inOnchain =  "inOnchain"
+    loggedin_user = "loggedin-user"
+
 
 class User(Base):
-    __tablename__ = "users"
+    __tablename__ = 'users'
     id = Column(Integer, primary_key=True, index=True)
-    userName = Column(String, unique=True, index=True)
-    phone = Column(String, unique=True, index=True)
-    role = Column(Enum(UserRoleEnum), nullable=False, default= "user")
-    profilePrivacy = Column(Enum(profilePrivacyEnum), nullable=False, default= "public")
-    level = Column(Integer,  unique=False, default=1) # level or rank
-    points  = Column(Integer,  unique=False, default=0) # level or rank
-    photoUrl = Column(String,  unique=False)
-    name = Column(String,  unique=False, index=True)
-    description= Column(String,  unique=False, index=False)
-    isVerified = Column(Boolean,  unique=False, default=False)
-    isBanned = Column(Boolean,  unique=False, default=False)
-    password = Column(String, nullable=False)
+    userName = Column(String(50), unique=True, nullable=False)
+    phone = Column(String(20), unique=True, nullable=False)
+    passwordHash = Column(String(128), nullable=False)
+    phoneVerified = Column(Boolean, default=False)
+    isBanned = Column(Boolean, default=False)
+    name = Column(String(25), nullable=False)
+    contactInfo = Column(Text, nullable=True)
+    photoUrl = Column(String(255), nullable=True)
+    role = Column(Enum(UserRole), default=UserRole.user, nullable=False)
+    profilePrivacy = Column(Enum(ProfilePrivacy), default=ProfilePrivacy.public, nullable=False)
+    bio = Column(Text, nullable=True)
+    rankLevel = Column(Integer, default=1)
+    points = Column(Integer, default=0)
+
+
+    # Reverse Relation
+    # userSkills 
+    # userBadges
+    # userInterests
+
+    def __repr__(self):
+        return f"<User id={self.id} userName={self.userName} points={self.points}>"
