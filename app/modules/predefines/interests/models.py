@@ -1,4 +1,4 @@
-from database import Base
+from app.database import Base
 from sqlalchemy import Column, Integer, String, Text, ForeignKey
 class PredefinedInterest(Base):
     __tablename__ = 'predefinedInterests'

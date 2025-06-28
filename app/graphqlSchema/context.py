@@ -2,7 +2,7 @@
 import strawberry
 from fastapi import Request, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from database import get_db
+from app.database import get_db
 
 async def get_context(
     request: Request,

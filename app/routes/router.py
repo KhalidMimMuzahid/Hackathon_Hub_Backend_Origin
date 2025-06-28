@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from modules.users.routers import user_router
+from app.modules.users.routers import user_router
 # middlewares
 # creating a router 
 router = APIRouter()

@@ -3,8 +3,8 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from typing import Dict, Any
 from pydantic import BaseModel
 import os
-from utils.manage_auth import decode_access_token
-from exceptions.models import CustomError
+from app.utils.manage_auth import decode_access_token
+from app.exceptions.models import CustomError
 from urllib.parse import urlparse
 
 # Define security scheme

@@ -5,9 +5,9 @@ from datetime import datetime, timedelta
 
 import jwt
 from passlib.context import CryptContext
-from config import Config
-from exceptions.models import CustomError
-# from config import Config
+from app.config import Config
+from app.exceptions.models import CustomError
+# from app.config import Config
 
 passwd_context = CryptContext(schemes=["bcrypt"])
 

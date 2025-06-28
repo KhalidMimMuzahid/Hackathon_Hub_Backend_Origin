@@ -1,6 +1,6 @@
 from sqlalchemy.sql import func
 from sqlalchemy import ForeignKey, DateTime, Column, Integer, String
-from database import Base
+from app.database import Base
 
 class UserSkill(Base):
     __tablename__ = 'userSkills'

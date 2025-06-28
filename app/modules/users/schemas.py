@@ -1,5 +1,5 @@
 from pydantic import BaseModel, field_validator, Field
-from exceptions.handler import CustomError
+from app.exceptions.handler import CustomError
 from enum import Enum
 import re
 # Define an enumeration for Role

@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
-from database import Base
+from app.database import Base
 
 class PredefinedInterestCategory(Base):
     __tablename__ = 'predefinedInterestCategories'

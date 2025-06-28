@@ -2,7 +2,7 @@ import random
 import string
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-from modules.users.models import User  
+from app.modules.users.models import User  
 
 async def generate_unique_username(db: AsyncSession, name: str) -> str:
     base = ''.join(name.lower().split())[:10]  # trim to 10 chars, remove spaces

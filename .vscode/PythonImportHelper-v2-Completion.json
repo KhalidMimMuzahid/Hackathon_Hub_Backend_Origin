@@ -467,94 +467,102 @@
     },
     {
         "label": "decode_access_token",
-        "importPath": "utils.manage_auth",
-        "description": "utils.manage_auth",
+        "importPath": "app.utils.manage_auth",
+        "description": "app.utils.manage_auth",
         "isExtraImport": true,
-        "detail": "utils.manage_auth",
+        "detail": "app.utils.manage_auth",
         "documentation": {}
     },
     {
         "label": "generate_passwd_hash",
-        "importPath": "utils.manage_auth",
-        "description": "utils.manage_auth",
+        "importPath": "app.utils.manage_auth",
+        "description": "app.utils.manage_auth",
         "isExtraImport": true,
-        "detail": "utils.manage_auth",
+        "detail": "app.utils.manage_auth",
         "documentation": {}
     },
     {
         "label": "verify_password",
-        "importPath": "utils.manage_auth",
-        "description": "utils.manage_auth",
+        "importPath": "app.utils.manage_auth",
+        "description": "app.utils.manage_auth",
         "isExtraImport": true,
-        "detail": "utils.manage_auth",
+        "detail": "app.utils.manage_auth",
         "documentation": {}
     },
     {
         "label": "create_access_token",
-        "importPath": "utils.manage_auth",
-        "description": "utils.manage_auth",
+        "importPath": "app.utils.manage_auth",
+        "description": "app.utils.manage_auth",
         "isExtraImport": true,
-        "detail": "utils.manage_auth",
+        "detail": "app.utils.manage_auth",
         "documentation": {}
     },
     {
         "label": "CustomError",
-        "importPath": "exceptions.models",
-        "description": "exceptions.models",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "exceptions.models",
+        "detail": "app.exceptions.models",
         "documentation": {}
     },
     {
         "label": "CustomError",
-        "importPath": "exceptions.models",
-        "description": "exceptions.models",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "exceptions.models",
+        "detail": "app.exceptions.models",
         "documentation": {}
     },
     {
         "label": "ExceptionContent",
-        "importPath": "exceptions.models",
-        "description": "exceptions.models",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "exceptions.models",
+        "detail": "app.exceptions.models",
         "documentation": {}
     },
     {
         "label": "CustomError",
-        "importPath": "exceptions.models",
-        "description": "exceptions.models",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "exceptions.models",
+        "detail": "app.exceptions.models",
         "documentation": {}
     },
     {
         "label": "CustomError",
-        "importPath": "exceptions.models",
-        "description": "exceptions.models",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "exceptions.models",
+        "detail": "app.exceptions.models",
         "documentation": {}
     },
     {
         "label": "CustomError",
-        "importPath": "exceptions.models",
-        "description": "exceptions.models",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "exceptions.models",
+        "detail": "app.exceptions.models",
         "documentation": {}
     },
     {
         "label": "CustomError",
-        "importPath": "exceptions.models",
-        "description": "exceptions.models",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "exceptions.models",
+        "detail": "app.exceptions.models",
         "documentation": {}
     },
     {
         "label": "urlparse",
+        "importPath": "urllib.parse",
+        "description": "urllib.parse",
+        "isExtraImport": true,
+        "detail": "urllib.parse",
+        "documentation": {}
+    },
+    {
+        "label": "quote_plus",
         "importPath": "urllib.parse",
         "description": "urllib.parse",
         "isExtraImport": true,
@@ -1013,90 +1021,90 @@
     },
     {
         "label": "User",
-        "importPath": "modules.users.models",
-        "description": "modules.users.models",
+        "importPath": "app.modules.users.models",
+        "description": "app.modules.users.models",
         "isExtraImport": true,
-        "detail": "modules.users.models",
+        "detail": "app.modules.users.models",
         "documentation": {}
     },
     {
         "label": "User",
-        "importPath": "modules.users.models",
-        "description": "modules.users.models",
+        "importPath": "app.modules.users.models",
+        "description": "app.modules.users.models",
         "isExtraImport": true,
-        "detail": "modules.users.models",
+        "detail": "app.modules.users.models",
         "documentation": {}
     },
     {
         "label": "User",
-        "importPath": "modules.users.models",
-        "description": "modules.users.models",
+        "importPath": "app.modules.users.models",
+        "description": "app.modules.users.models",
         "isExtraImport": true,
-        "detail": "modules.users.models",
+        "detail": "app.modules.users.models",
         "documentation": {}
     },
     {
         "label": "UserType",
-        "importPath": "graphqlSchema.modules.users.types",
-        "description": "graphqlSchema.modules.users.types",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
         "isExtraImport": true,
-        "detail": "graphqlSchema.modules.users.types",
+        "detail": "app.graphqlSchema.modules.users.types",
         "documentation": {}
     },
     {
         "label": "SignUpInput",
-        "importPath": "graphqlSchema.modules.users.types",
-        "description": "graphqlSchema.modules.users.types",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
         "isExtraImport": true,
-        "detail": "graphqlSchema.modules.users.types",
+        "detail": "app.graphqlSchema.modules.users.types",
         "documentation": {}
     },
     {
         "label": "SignInInput",
-        "importPath": "graphqlSchema.modules.users.types",
-        "description": "graphqlSchema.modules.users.types",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
         "isExtraImport": true,
-        "detail": "graphqlSchema.modules.users.types",
+        "detail": "app.graphqlSchema.modules.users.types",
         "documentation": {}
     },
     {
         "label": "create_user",
-        "importPath": "modules.users.services",
-        "description": "modules.users.services",
+        "importPath": "app.modules.users.services",
+        "description": "app.modules.users.services",
         "isExtraImport": true,
-        "detail": "modules.users.services",
+        "detail": "app.modules.users.services",
         "documentation": {}
     },
     {
         "label": "login_user",
-        "importPath": "modules.users.services",
-        "description": "modules.users.services",
+        "importPath": "app.modules.users.services",
+        "description": "app.modules.users.services",
         "isExtraImport": true,
-        "detail": "modules.users.services",
+        "detail": "app.modules.users.services",
         "documentation": {}
     },
     {
         "label": "create_user",
-        "importPath": "modules.users.services",
-        "description": "modules.users.services",
+        "importPath": "app.modules.users.services",
+        "description": "app.modules.users.services",
         "isExtraImport": true,
-        "detail": "modules.users.services",
+        "detail": "app.modules.users.services",
         "documentation": {}
     },
     {
         "label": "login_user",
-        "importPath": "modules.users.services",
-        "description": "modules.users.services",
+        "importPath": "app.modules.users.services",
+        "description": "app.modules.users.services",
         "isExtraImport": true,
-        "detail": "modules.users.services",
+        "detail": "app.modules.users.services",
         "documentation": {}
     },
     {
         "label": "IsAuthenticated",
-        "importPath": "graphqlSchema.permissions",
-        "description": "graphqlSchema.permissions",
+        "importPath": "app.graphqlSchema.permissions",
+        "description": "app.graphqlSchema.permissions",
         "isExtraImport": true,
-        "detail": "graphqlSchema.permissions",
+        "detail": "app.graphqlSchema.permissions",
         "documentation": {}
     },
     {
@@ -1157,106 +1165,106 @@
     },
     {
         "label": "get_db",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "get_db",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "Base",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
         "label": "init_db",
-        "importPath": "database",
-        "description": "database",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "database",
+        "detail": "app.database",
         "documentation": {}
     },
     {
@@ -1277,26 +1285,26 @@
     },
     {
         "label": "get_context",
-        "importPath": "graphqlSchema.context",
-        "description": "graphqlSchema.context",
+        "importPath": "app.graphqlSchema.context",
+        "description": "app.graphqlSchema.context",
         "isExtraImport": true,
-        "detail": "graphqlSchema.context",
+        "detail": "app.graphqlSchema.context",
         "documentation": {}
     },
     {
         "label": "UserQuery",
-        "importPath": "graphqlSchema.modules.users.resolvers",
-        "description": "graphqlSchema.modules.users.resolvers",
+        "importPath": "app.graphqlSchema.modules.users.resolvers",
+        "description": "app.graphqlSchema.modules.users.resolvers",
         "isExtraImport": true,
-        "detail": "graphqlSchema.modules.users.resolvers",
+        "detail": "app.graphqlSchema.modules.users.resolvers",
         "documentation": {}
     },
     {
         "label": "UserMutation",
-        "importPath": "graphqlSchema.modules.users.resolvers",
-        "description": "graphqlSchema.modules.users.resolvers",
+        "importPath": "app.graphqlSchema.modules.users.resolvers",
+        "description": "app.graphqlSchema.modules.users.resolvers",
         "isExtraImport": true,
-        "detail": "graphqlSchema.modules.users.resolvers",
+        "detail": "app.graphqlSchema.modules.users.resolvers",
         "documentation": {}
     },
     {
@@ -1381,90 +1389,90 @@
     },
     {
         "label": "UserCreateRequest",
-        "importPath": "modules.users.schemas",
-        "description": "modules.users.schemas",
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
         "isExtraImport": true,
-        "detail": "modules.users.schemas",
+        "detail": "app.modules.users.schemas",
         "documentation": {}
     },
     {
         "label": "UserCreateResponse",
-        "importPath": "modules.users.schemas",
-        "description": "modules.users.schemas",
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
         "isExtraImport": true,
-        "detail": "modules.users.schemas",
+        "detail": "app.modules.users.schemas",
         "documentation": {}
     },
     {
         "label": "UserLogInResponse",
-        "importPath": "modules.users.schemas",
-        "description": "modules.users.schemas",
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
         "isExtraImport": true,
-        "detail": "modules.users.schemas",
+        "detail": "app.modules.users.schemas",
         "documentation": {}
     },
     {
         "label": "UserLoginRequest",
-        "importPath": "modules.users.schemas",
-        "description": "modules.users.schemas",
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
         "isExtraImport": true,
-        "detail": "modules.users.schemas",
+        "detail": "app.modules.users.schemas",
         "documentation": {}
     },
     {
         "label": "create_response",
-        "importPath": "responses.handler",
-        "description": "responses.handler",
+        "importPath": "app.responses.handler",
+        "description": "app.responses.handler",
         "isExtraImport": true,
-        "detail": "responses.handler",
+        "detail": "app.responses.handler",
         "documentation": {}
     },
     {
         "label": "Response",
-        "importPath": "responses.models",
-        "description": "responses.models",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
         "isExtraImport": true,
-        "detail": "responses.models",
+        "detail": "app.responses.models",
         "documentation": {}
     },
     {
         "label": "Response",
-        "importPath": "responses.models",
-        "description": "responses.models",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
         "isExtraImport": true,
-        "detail": "responses.models",
+        "detail": "app.responses.models",
         "documentation": {}
     },
     {
         "label": "MetaData",
-        "importPath": "responses.models",
-        "description": "responses.models",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
         "isExtraImport": true,
-        "detail": "responses.models",
+        "detail": "app.responses.models",
         "documentation": {}
     },
     {
         "label": "MetaData",
-        "importPath": "responses.models",
-        "description": "responses.models",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
         "isExtraImport": true,
-        "detail": "responses.models",
+        "detail": "app.responses.models",
         "documentation": {}
     },
     {
         "label": "CustomError",
-        "importPath": "exceptions.handler",
-        "description": "exceptions.handler",
+        "importPath": "app.exceptions.handler",
+        "description": "app.exceptions.handler",
         "isExtraImport": true,
-        "detail": "exceptions.handler",
+        "detail": "app.exceptions.handler",
         "documentation": {}
     },
     {
         "label": "register_all_errors",
-        "importPath": "exceptions.handler",
-        "description": "exceptions.handler",
+        "importPath": "app.exceptions.handler",
+        "description": "app.exceptions.handler",
         "isExtraImport": true,
-        "detail": "exceptions.handler",
+        "detail": "app.exceptions.handler",
         "documentation": {}
     },
     {
@@ -1485,18 +1493,18 @@
     },
     {
         "label": "model_to_dict",
-        "importPath": "utils.model_to_dict",
-        "description": "utils.model_to_dict",
+        "importPath": "app.utils.model_to_dict",
+        "description": "app.utils.model_to_dict",
         "isExtraImport": true,
-        "detail": "utils.model_to_dict",
+        "detail": "app.utils.model_to_dict",
         "documentation": {}
     },
     {
         "label": "generate_unique_username",
-        "importPath": "modules.users.utils",
-        "description": "modules.users.utils",
+        "importPath": "app.modules.users.utils",
+        "description": "app.modules.users.utils",
         "isExtraImport": true,
-        "detail": "modules.users.utils",
+        "detail": "app.modules.users.utils",
         "documentation": {}
     },
     {
@@ -1519,10 +1527,10 @@
     },
     {
         "label": "user_router",
-        "importPath": "modules.users.routers",
-        "description": "modules.users.routers",
+        "importPath": "app.modules.users.routers",
+        "description": "app.modules.users.routers",
         "isExtraImport": true,
-        "detail": "modules.users.routers",
+        "detail": "app.modules.users.routers",
         "documentation": {}
     },
     {
@@ -1569,18 +1577,18 @@
     },
     {
         "label": "Config",
-        "importPath": "config",
-        "description": "config",
+        "importPath": "app.config",
+        "description": "app.config",
         "isExtraImport": true,
-        "detail": "config",
+        "detail": "app.config",
         "documentation": {}
     },
     {
         "label": "Config",
-        "importPath": "config",
-        "description": "config",
+        "importPath": "app.config",
+        "description": "app.config",
         "isExtraImport": true,
-        "detail": "config",
+        "detail": "app.config",
         "documentation": {}
     },
     {
@@ -1626,6 +1634,14 @@
         "documentation": {}
     },
     {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
         "label": "BaseSettings",
         "importPath": "pydantic_settings",
         "description": "pydantic_settings",
@@ -1642,11 +1658,21 @@
         "documentation": {}
     },
     {
-        "label": "declarative_base",
-        "importPath": "sqlalchemy.ext.declarative",
-        "description": "sqlalchemy.ext.declarative",
+        "label": "asyncio",
+        "kind": 6,
         "isExtraImport": true,
-        "detail": "sqlalchemy.ext.declarative",
+        "importPath": "asyncio",
+        "description": "asyncio",
+        "detail": "asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "asyncpg",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "asyncpg",
+        "description": "asyncpg",
+        "detail": "asyncpg",
         "documentation": {}
     },
     {
@@ -1659,26 +1685,26 @@
     },
     {
         "label": "router",
-        "importPath": "routes.router",
-        "description": "routes.router",
+        "importPath": "app.routes.router",
+        "description": "app.routes.router",
         "isExtraImport": true,
-        "detail": "routes.router",
+        "detail": "app.routes.router",
         "documentation": {}
     },
     {
         "label": "authenticate_user",
-        "importPath": "dependencies.authenticate_user",
-        "description": "dependencies.authenticate_user",
+        "importPath": "app.dependencies.authenticate_user",
+        "description": "app.dependencies.authenticate_user",
         "isExtraImport": true,
-        "detail": "dependencies.authenticate_user",
+        "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
     {
         "label": "graphql_app",
-        "importPath": "graphqlSchema.schema",
-        "description": "graphqlSchema.schema",
+        "importPath": "app.graphqlSchema.schema",
+        "description": "app.graphqlSchema.schema",
         "isExtraImport": true,
-        "detail": "graphqlSchema.schema",
+        "detail": "app.graphqlSchema.schema",
         "documentation": {}
     },
     {
@@ -1688,15 +1714,6 @@
         "importPath": "json",
         "description": "json",
         "detail": "json",
-        "documentation": {}
-    },
-    {
-        "label": "asyncio",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "asyncio",
-        "description": "asyncio",
-        "detail": "asyncio",
         "documentation": {}
     },
     {
@@ -2208,7 +2225,7 @@
         "kind": 6,
         "importPath": "app.config",
         "description": "app.config",
-        "peekOfCode": "class Settings(BaseSettings):\n    DB_USER: str\n    DB_PASS: str\n    DB_NAME:str\n    JWT_SECRET: str\n    JWT_ALGORITHM: str\n    model_config = SettingsConfigDict(env_file=\".env\", env_file_encoding=\"utf-8\")\nConfig = Settings()",
+        "peekOfCode": "class Settings(BaseSettings):\n    DB_USER: str\n    DB_PASS: str\n    DB_NAME:str\n    DB_PORT: int = 5432\n    DB_HOST: str = \"localhost\"\n    JWT_SECRET: str\n    JWT_ALGORITHM: str\n    model_config = SettingsConfigDict(\n        env_file=\".env\",",
         "detail": "app.config",
         "documentation": {}
     },
@@ -2226,7 +2243,7 @@
         "kind": 5,
         "importPath": "app.database",
         "description": "app.database",
-        "peekOfCode": "DATABASE_URL = f\"postgresql+asyncpg://{Config.DB_USER}:{Config.DB_PASS}@localhost:5433/{Config.DB_NAME}\"\nengine = create_async_engine(DATABASE_URL, echo=True)\nasync_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\n# Quick setup: create all tables based on your models.\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\nasync def get_db():",
+        "peekOfCode": "DATABASE_URL = (\n    f\"postgresql+asyncpg://\"\n    f\"{Config.DB_USER}:\"\n    f\"{Config.DB_PASS}@\"\n    f\"{Config.DB_HOST}:\"\n    f\"{Config.DB_PORT}/\"\n    f\"{Config.DB_NAME}\"\n)\nprint(\"\\n\\n________________: \",DATABASE_URL, \"\\n\\n\")\nengine = create_async_engine(DATABASE_URL, echo=True)",
         "detail": "app.database",
         "documentation": {}
     },
@@ -2235,7 +2252,7 @@
         "kind": 5,
         "importPath": "app.database",
         "description": "app.database",
-        "peekOfCode": "engine = create_async_engine(DATABASE_URL, echo=True)\nasync_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\n# Quick setup: create all tables based on your models.\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\nasync def get_db():\n    async with async_session() as session:",
+        "peekOfCode": "engine = create_async_engine(DATABASE_URL, echo=True)\nasync_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\n# async def close_db():\n#     await engine.dispose()\nasync def get_db():",
         "detail": "app.database",
         "documentation": {}
     },
@@ -2244,7 +2261,7 @@
         "kind": 5,
         "importPath": "app.database",
         "description": "app.database",
-        "peekOfCode": "async_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\n# Quick setup: create all tables based on your models.\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\nasync def get_db():\n    async with async_session() as session:\n        yield session",
+        "peekOfCode": "async_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\n# async def close_db():\n#     await engine.dispose()\nasync def get_db():\n    async with async_session() as session:",
         "detail": "app.database",
         "documentation": {}
     },
@@ -2253,7 +2270,7 @@
         "kind": 5,
         "importPath": "app.database",
         "description": "app.database",
-        "peekOfCode": "Base = declarative_base()\n# Quick setup: create all tables based on your models.\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\nasync def get_db():\n    async with async_session() as session:\n        yield session",
+        "peekOfCode": "Base = declarative_base()\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\n# async def close_db():\n#     await engine.dispose()\nasync def get_db():\n    async with async_session() as session:\n        yield session",
         "detail": "app.database",
         "documentation": {}
     },

@@ -1,9 +1,9 @@
 import strawberry
 from sqlalchemy import select
-from modules.users.models import User as UserModel
-from graphqlSchema.modules.users.types import UserType, SignUpInput, SignInInput
-from modules.users.services import create_user, login_user
-from graphqlSchema.permissions import IsAuthenticated
+from app.modules.users.models import User as UserModel
+from app.graphqlSchema.modules.users.types import UserType, SignUpInput, SignInInput
+from app.modules.users.services import create_user, login_user
+from app.graphqlSchema.permissions import IsAuthenticated
 
 @strawberry.type
 class UserQuery:

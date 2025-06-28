@@ -1,7 +1,7 @@
 from fastapi import HTTPException, status
 from enum import Enum
 from typing import List, Union
-from exceptions.models import CustomError
+from app.exceptions.models import CustomError
 from common.types import TAuth, UserRoleEnum
 
 

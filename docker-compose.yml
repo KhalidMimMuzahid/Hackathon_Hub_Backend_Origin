@@ -1,0 +1,51 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: onchain_fastapi_web
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql://postgres:${DB_PASS:-test1234}@db:5432/${DB_NAME:-hub}
+    networks:
+      - onchain_network
+
+  db:
+    image: postgres:15-alpine
+    container_name: onchain_fastapi_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-test1234}
+      POSTGRES_DB: ${DB_NAME:-hub}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8"
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-hub}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - onchain_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  onchain_network:
+    driver: bridge

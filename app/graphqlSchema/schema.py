@@ -1,8 +1,8 @@
 import strawberry
 from strawberry.fastapi import GraphQLRouter
 from fastapi import Depends
-from graphqlSchema.context import get_context
-from graphqlSchema.modules.users.resolvers import UserQuery, UserMutation
+from app.graphqlSchema.context import get_context
+from app.graphqlSchema.modules.users.resolvers import UserQuery, UserMutation
 # from graphql.modules.projects.resolvers import ProjectQuery, ProjectMutation
 
 # Compose root Query and Mutation

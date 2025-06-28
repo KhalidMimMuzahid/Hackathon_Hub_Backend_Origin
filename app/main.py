@@ -1,11 +1,11 @@
 from fastapi import FastAPI , Depends
 from fastapi.middleware.cors import CORSMiddleware
-from routes.router import router
-from database import init_db
+from app.routes.router import router
+from app.database import init_db
 from typing import List
-from exceptions.handler import register_all_errors
-from dependencies.authenticate_user import authenticate_user
-from graphqlSchema.schema import graphql_app
+from app.exceptions.handler import register_all_errors
+from app.dependencies.authenticate_user import authenticate_user
+from app.graphqlSchema.schema import graphql_app
 import json
 import asyncio
 app = FastAPI()
