@@ -33,6 +33,14 @@
         "documentation": {}
     },
     {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
         "label": "List",
         "importPath": "typing",
         "description": "typing",
@@ -282,6 +290,30 @@
     },
     {
         "label": "status",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -568,6 +600,23 @@
         "importPath": "re",
         "description": "re",
         "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "strawberry",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "strawberry",
+        "description": "strawberry",
+        "detail": "strawberry",
+        "documentation": {}
+    },
+    {
+        "label": "select",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
         "documentation": {}
     },
     {
@@ -963,6 +1012,158 @@
         "documentation": {}
     },
     {
+        "label": "User",
+        "importPath": "modules.users.models",
+        "description": "modules.users.models",
+        "isExtraImport": true,
+        "detail": "modules.users.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "modules.users.models",
+        "description": "modules.users.models",
+        "isExtraImport": true,
+        "detail": "modules.users.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "modules.users.models",
+        "description": "modules.users.models",
+        "isExtraImport": true,
+        "detail": "modules.users.models",
+        "documentation": {}
+    },
+    {
+        "label": "UserType",
+        "importPath": "graphqlSchema.modules.users.types",
+        "description": "graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignUpInput",
+        "importPath": "graphqlSchema.modules.users.types",
+        "description": "graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignInInput",
+        "importPath": "graphqlSchema.modules.users.types",
+        "description": "graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "create_user",
+        "importPath": "modules.users.services",
+        "description": "modules.users.services",
+        "isExtraImport": true,
+        "detail": "modules.users.services",
+        "documentation": {}
+    },
+    {
+        "label": "login_user",
+        "importPath": "modules.users.services",
+        "description": "modules.users.services",
+        "isExtraImport": true,
+        "detail": "modules.users.services",
+        "documentation": {}
+    },
+    {
+        "label": "create_user",
+        "importPath": "modules.users.services",
+        "description": "modules.users.services",
+        "isExtraImport": true,
+        "detail": "modules.users.services",
+        "documentation": {}
+    },
+    {
+        "label": "login_user",
+        "importPath": "modules.users.services",
+        "description": "modules.users.services",
+        "isExtraImport": true,
+        "detail": "modules.users.services",
+        "documentation": {}
+    },
+    {
+        "label": "IsAuthenticated",
+        "importPath": "graphqlSchema.permissions",
+        "description": "graphqlSchema.permissions",
+        "isExtraImport": true,
+        "detail": "graphqlSchema.permissions",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "create_async_engine",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
         "label": "Base",
         "importPath": "database",
         "description": "database",
@@ -1059,6 +1260,46 @@
         "documentation": {}
     },
     {
+        "label": "Info",
+        "importPath": "strawberry.types",
+        "description": "strawberry.types",
+        "isExtraImport": true,
+        "detail": "strawberry.types",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLRouter",
+        "importPath": "strawberry.fastapi",
+        "description": "strawberry.fastapi",
+        "isExtraImport": true,
+        "detail": "strawberry.fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "get_context",
+        "importPath": "graphqlSchema.context",
+        "description": "graphqlSchema.context",
+        "isExtraImport": true,
+        "detail": "graphqlSchema.context",
+        "documentation": {}
+    },
+    {
+        "label": "UserQuery",
+        "importPath": "graphqlSchema.modules.users.resolvers",
+        "description": "graphqlSchema.modules.users.resolvers",
+        "isExtraImport": true,
+        "detail": "graphqlSchema.modules.users.resolvers",
+        "documentation": {}
+    },
+    {
+        "label": "UserMutation",
+        "importPath": "graphqlSchema.modules.users.resolvers",
+        "description": "graphqlSchema.modules.users.resolvers",
+        "isExtraImport": true,
+        "detail": "graphqlSchema.modules.users.resolvers",
+        "documentation": {}
+    },
+    {
         "label": "func",
         "importPath": "sqlalchemy.sql",
         "description": "sqlalchemy.sql",
@@ -1139,54 +1380,6 @@
         "documentation": {}
     },
     {
-        "label": "AsyncSession",
-        "importPath": "sqlalchemy.ext.asyncio",
-        "description": "sqlalchemy.ext.asyncio",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.ext.asyncio",
-        "documentation": {}
-    },
-    {
-        "label": "AsyncSession",
-        "importPath": "sqlalchemy.ext.asyncio",
-        "description": "sqlalchemy.ext.asyncio",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.ext.asyncio",
-        "documentation": {}
-    },
-    {
-        "label": "AsyncSession",
-        "importPath": "sqlalchemy.ext.asyncio",
-        "description": "sqlalchemy.ext.asyncio",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.ext.asyncio",
-        "documentation": {}
-    },
-    {
-        "label": "AsyncSession",
-        "importPath": "sqlalchemy.ext.asyncio",
-        "description": "sqlalchemy.ext.asyncio",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.ext.asyncio",
-        "documentation": {}
-    },
-    {
-        "label": "AsyncSession",
-        "importPath": "sqlalchemy.ext.asyncio",
-        "description": "sqlalchemy.ext.asyncio",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.ext.asyncio",
-        "documentation": {}
-    },
-    {
-        "label": "create_async_engine",
-        "importPath": "sqlalchemy.ext.asyncio",
-        "description": "sqlalchemy.ext.asyncio",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.ext.asyncio",
-        "documentation": {}
-    },
-    {
         "label": "UserCreateRequest",
         "importPath": "modules.users.schemas",
         "description": "modules.users.schemas",
@@ -1216,22 +1409,6 @@
         "description": "modules.users.schemas",
         "isExtraImport": true,
         "detail": "modules.users.schemas",
-        "documentation": {}
-    },
-    {
-        "label": "create_user",
-        "importPath": "modules.users.services",
-        "description": "modules.users.services",
-        "isExtraImport": true,
-        "detail": "modules.users.services",
-        "documentation": {}
-    },
-    {
-        "label": "login_user",
-        "importPath": "modules.users.services",
-        "description": "modules.users.services",
-        "isExtraImport": true,
-        "detail": "modules.users.services",
         "documentation": {}
     },
     {
@@ -1304,22 +1481,6 @@
         "description": "sqlalchemy.future",
         "isExtraImport": true,
         "detail": "sqlalchemy.future",
-        "documentation": {}
-    },
-    {
-        "label": "User",
-        "importPath": "modules.users.models",
-        "description": "modules.users.models",
-        "isExtraImport": true,
-        "detail": "modules.users.models",
-        "documentation": {}
-    },
-    {
-        "label": "User",
-        "importPath": "modules.users.models",
-        "description": "modules.users.models",
-        "isExtraImport": true,
-        "detail": "modules.users.models",
         "documentation": {}
     },
     {
@@ -1513,6 +1674,14 @@
         "documentation": {}
     },
     {
+        "label": "graphql_app",
+        "importPath": "graphqlSchema.schema",
+        "description": "graphqlSchema.schema",
+        "isExtraImport": true,
+        "detail": "graphqlSchema.schema",
+        "documentation": {}
+    },
+    {
         "label": "json",
         "kind": 6,
         "isExtraImport": true,
@@ -1618,6 +1787,105 @@
         "description": "app.exceptions.models",
         "peekOfCode": "T = TypeVar(\"T\")\nclass HubException(Exception):\n    \"\"\"This is the base class for all AIPolicing errors\"\"\"\n    def __init__(self, status_code: int, message: str, resolution: str = None):\n        self.status_code = status_code\n        self.message = message\n        self.resolution = resolution\n        super().__init__(message)\nclass CustomError(HubException):\n    \"\"\"User has provided an invalid or expired token\"\"\"",
         "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "UserQuery",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.resolvers",
+        "description": "app.graphqlSchema.modules.users.resolvers",
+        "peekOfCode": "class UserQuery:\n    @strawberry.field(permission_classes=[IsAuthenticated])\n    async def user_profile(self, info, id: int) -> UserType:\n        db = info.context[\"db\"]\n        result = await db.execute(select(UserModel).where(UserModel.id == id))\n        user = result.scalar_one_or_none()\n        if not user:\n            raise strawberry.exceptions.GraphQLError(f\"User {id} not found\")\n        return UserType(\n            id=user.id,",
+        "detail": "app.graphqlSchema.modules.users.resolvers",
+        "documentation": {}
+    },
+    {
+        "label": "UserMutation",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.resolvers",
+        "description": "app.graphqlSchema.modules.users.resolvers",
+        "peekOfCode": "class UserMutation:\n    @strawberry.mutation\n    async def sign_up(self, input: SignUpInput, info) -> UserType:\n        db = info.context[\"db\"]\n        data = await create_user(db, phone=input.phone, name=input.name, password=input.password)\n        return UserType(**data)\n    @strawberry.mutation\n    async def sign_in(self, input: SignInInput, info) -> UserType:\n        db = info.context[\"db\"]\n        data = await login_user(db, phoneOrUserName=input.phoneOrUserName, password=input.password)",
+        "detail": "app.graphqlSchema.modules.users.resolvers",
+        "documentation": {}
+    },
+    {
+        "label": "UserRoleEnum",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class UserRoleEnum(Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\n@strawberry.type\nclass UserType:\n    id: int\n    userName: str\n    phone: str\n    name: str",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserType",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class UserType:\n    id: int\n    userName: str\n    phone: str\n    name: str\n    photoUrl: str | None\n    role: UserRoleEnum\n    points: int\n    rankLevel: int\n@strawberry.input",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignUpInput",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class SignUpInput:\n    phone: str\n    name: str\n    password: str\n@strawberry.input\nclass SignInInput:\n    phoneOrUserName: str\n    password: str",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignInInput",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class SignInInput:\n    phoneOrUserName: str\n    password: str",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "IsAuthenticated",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.permissions",
+        "description": "app.graphqlSchema.permissions",
+        "peekOfCode": "class IsAuthenticated:\n    message = \"Authentication required\"\n    def has_permission(self, source, info: Info, **kwargs) -> bool:\n        return bool(info.context.get(\"user\"))",
+        "detail": "app.graphqlSchema.permissions",
+        "documentation": {}
+    },
+    {
+        "label": "Query",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.schema",
+        "description": "app.graphqlSchema.schema",
+        "peekOfCode": "class Query(UserQuery):\n    pass\n@strawberry.type\nclass Mutation(UserMutation):\n    pass\nschema = strawberry.Schema(query=Query, mutation=Mutation)\ngraphql_app = GraphQLRouter(\n    schema,\n    context_getter=get_context,\n)",
+        "detail": "app.graphqlSchema.schema",
+        "documentation": {}
+    },
+    {
+        "label": "Mutation",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.schema",
+        "description": "app.graphqlSchema.schema",
+        "peekOfCode": "class Mutation(UserMutation):\n    pass\nschema = strawberry.Schema(query=Query, mutation=Mutation)\ngraphql_app = GraphQLRouter(\n    schema,\n    context_getter=get_context,\n)",
+        "detail": "app.graphqlSchema.schema",
+        "documentation": {}
+    },
+    {
+        "label": "schema",
+        "kind": 5,
+        "importPath": "app.graphqlSchema.schema",
+        "description": "app.graphqlSchema.schema",
+        "peekOfCode": "schema = strawberry.Schema(query=Query, mutation=Mutation)\ngraphql_app = GraphQLRouter(\n    schema,\n    context_getter=get_context,\n)",
+        "detail": "app.graphqlSchema.schema",
+        "documentation": {}
+    },
+    {
+        "label": "graphql_app",
+        "kind": 5,
+        "importPath": "app.graphqlSchema.schema",
+        "description": "app.graphqlSchema.schema",
+        "peekOfCode": "graphql_app = GraphQLRouter(\n    schema,\n    context_getter=get_context,\n)",
+        "detail": "app.graphqlSchema.schema",
         "documentation": {}
     },
     {

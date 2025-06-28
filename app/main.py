@@ -5,6 +5,7 @@ from database import init_db
 from typing import List
 from exceptions.handler import register_all_errors
 from dependencies.authenticate_user import authenticate_user
+from graphqlSchema.schema import graphql_app
 import json
 import asyncio
 app = FastAPI()
@@ -26,7 +27,19 @@ async def on_startup():
 
 
 # we are redirecting all routes to routes to handle easily
-app.include_router(router, prefix="/api/v1", dependencies=[Depends(authenticate_user)])
+app.include_router(
+    router, 
+    prefix="/api/v1", 
+    dependencies=[Depends(authenticate_user)]
+)
+
+app.include_router(
+    graphql_app,
+    prefix="/graphql",
+    dependencies=[Depends(authenticate_user)],
+)
+
+# app.include_router(graphql_app, prefix="/graphql")
 
 register_all_errors(app)
 
