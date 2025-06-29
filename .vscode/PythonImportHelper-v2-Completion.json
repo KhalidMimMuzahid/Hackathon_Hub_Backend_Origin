@@ -1748,7 +1748,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str",
+        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\",\n    \"/graphql\"\n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1757,7 +1757,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\"  \n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(",
+        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\",\n    \"/graphql\"\n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
