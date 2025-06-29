@@ -91,3 +91,22 @@ class UserLogInResponse(BaseModel):
     class Config:
         orm_mode = True
         extra = "ignore"
+
+
+
+
+
+
+class UserLoggedInStatusResponse(BaseModel):
+    id: int
+    userName: str
+    name :str
+    photoUrl: str | None = None
+    role : UserRoleEnum
+    points: int
+    rankLevel: int
+    access_token:str
+    class Config:
+        orm_mode = True
+        extra = "ignore"  # This will ignore any extra fields (like "password")
+

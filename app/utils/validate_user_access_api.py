@@ -2,7 +2,7 @@ from fastapi import HTTPException, status
 from enum import Enum
 from typing import List, Union
 from app.exceptions.models import CustomError
-from common.types import TAuth, UserRoleEnum
+from app.common.types import TAuth, UserRoleEnum
 
 
 def validate_user_access_api(auth: TAuth, access_users: Union[List[UserRoleEnum], str]):

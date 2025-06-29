@@ -1,8 +1,9 @@
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.modules.users.schemas import UserCreateRequest,  UserCreateResponse, UserLogInResponse, UserLoginRequest
-from app.modules.users.services import create_user, login_user
+from app.modules.users.schemas import (UserCreateRequest, UserCreateResponse,
+    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse)
+from app.modules.users.services import create_user, login_user, check_logged_in_status_service
 from app.database import get_db 
 from app.responses.handler import create_response
 from app.responses.models import Response
@@ -23,3 +24,13 @@ async def login_user_(
 ):
     result = await login_user(db=db, phoneOrUserName=body.phoneOrUserName, password=body.password)
     return create_response(result=result, pydantic_model=UserLogInResponse, message="Login successful")
+
+
+
+
+@user_router.get("/check_logged_in_status", response_model=Response[UserLoggedInStatusResponse]
+)
+async def check_logged_in_status(request: Request, db: AsyncSession = Depends(get_db)):
+    auth=request.state.user
+    result= await check_logged_in_status_service(db, auth)
+    return create_response(result=result, pydantic_model=UserLoggedInStatusResponse, message="User authenticate successfully")

@@ -473,6 +473,14 @@
         "documentation": {}
     },
     {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
         "label": "APIRouter",
         "importPath": "fastapi",
         "description": "fastapi",
@@ -1452,6 +1460,14 @@
         "documentation": {}
     },
     {
+        "label": "check_logged_in_status_service",
+        "importPath": "app.modules.users.services",
+        "description": "app.modules.users.services",
+        "isExtraImport": true,
+        "detail": "app.modules.users.services",
+        "documentation": {}
+    },
+    {
         "label": "AsyncSession",
         "importPath": "sqlalchemy.ext.asyncio",
         "description": "sqlalchemy.ext.asyncio",
@@ -1829,7 +1845,7 @@
         "documentation": {}
     },
     {
-        "label": "UserLogInResponse",
+        "label": "UserLoggedInStatusResponse",
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
         "isExtraImport": true,
@@ -1838,6 +1854,14 @@
     },
     {
         "label": "UserLoginRequest",
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.users.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UserLogInResponse",
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
         "isExtraImport": true,
@@ -1930,6 +1954,30 @@
         "description": "app.modules.users.utils",
         "isExtraImport": true,
         "detail": "app.modules.users.utils",
+        "documentation": {}
+    },
+    {
+        "label": "TAuth",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "TAuth",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserRoleEnum",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
         "documentation": {}
     },
     {
@@ -2040,22 +2088,6 @@
         "description": "email.message",
         "isExtraImport": true,
         "detail": "email.message",
-        "documentation": {}
-    },
-    {
-        "label": "TAuth",
-        "importPath": "common.types",
-        "description": "common.types",
-        "isExtraImport": true,
-        "detail": "common.types",
-        "documentation": {}
-    },
-    {
-        "label": "UserRoleEnum",
-        "importPath": "common.types",
-        "description": "common.types",
-        "isExtraImport": true,
-        "detail": "common.types",
         "documentation": {}
     },
     {
@@ -2795,6 +2827,15 @@
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
         "peekOfCode": "class UserLogInResponse(BaseModel):\n    id: int\n    # userName: str\n    # phone: str\n    name: str\n    role: UserRoleEnum\n    photoUrl: str | None = None\n    access_token: str\n    class Config:\n        orm_mode = True",
+        "detail": "app.modules.users.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "UserLoggedInStatusResponse",
+        "kind": 6,
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
+        "peekOfCode": "class UserLoggedInStatusResponse(BaseModel):\n    id: int\n    userName: str\n    name :str\n    photoUrl: str | None = None\n    role : UserRoleEnum\n    points: int\n    rankLevel: int\n    access_token:str\n    class Config:",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },

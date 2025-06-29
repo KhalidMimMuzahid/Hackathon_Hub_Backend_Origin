@@ -7,6 +7,7 @@ from app.utils.manage_auth import generate_passwd_hash, verify_password, create_
 # from app.utils.send_mail import send_email, EmailSchema
 from app.utils.model_to_dict import model_to_dict
 from app.modules.users.utils import generate_unique_username
+from app.common.types import TAuth
 # from app.modules.users.utils import make_html_body
 
 
@@ -56,3 +57,23 @@ async def login_user(db: AsyncSession, phoneOrUserName: str, password: str):
     user_data = model_to_dict(user)
     user_data["access_token"] = access_token
     return user_data
+
+
+
+async def check_logged_in_status_service(db: AsyncSession, auth: TAuth):
+    phone= auth["phone"]
+    result = await db.execute(select(User).where(User.phone== phone))
+    user_data = result.scalars().first()
+    if user_data is None:
+        raise CustomError(status_code=401, message="something went wrong")
+
+    # Create new access token for the response
+    access_token = create_access_token({
+        "id": user_data.id,
+        "phone": user_data.phone,
+        "role": user_data.role.value
+    })
+
+    login_data = model_to_dict(user_data)
+    login_data["access_token"] = access_token
+    return login_data
