@@ -13,9 +13,13 @@ security = HTTPBearer(auto_error=False)
 # Define excluded routes that don't require authentication
 PUBLIC_ROUTES = {
     "/api/v1/users/register-user",
-    "/api/v1/users/login",
-    "/graphql"
+    "/api/v1/users/login"
+}
 
+# GraphQL routes that don't require authentication
+GRAPHQL_PUBLIC_OPERATIONS = {
+    "signUp",
+    "signIn"
 }
 
 # Define the user payload structure
@@ -28,14 +32,31 @@ async def authenticate_user(
     request: Request, credentials: HTTPAuthorizationCredentials = Security(security)
 ):
     """Middleware-style function for authenticating users before hitting the router."""
-    # path = request.url.path 
-
     path = urlparse(request.url.path).path  # Extract path without query parameters
     print("path: ", path)
+
     # Skip authentication for public routes
     if path in PUBLIC_ROUTES:
         return
 
+    # For GraphQL, handle authentication differently
+    if path == "/graphql" or path == "/api/v1/graphql":
+        # Extract JWT from the Authorization header (optional for GraphQL)
+        token = credentials.credentials if credentials else None
+        if token:
+            try:
+                # Decode and validate the token
+                token_data = decode_access_token(token)
+                auth = token_data["auth"]
+                if auth and all(k in auth for k in ["phone", "id", "role"]):
+                    # Attach user data to the request for GraphQL resolvers
+                    request.state.user = auth
+            except CustomError:
+                # For GraphQL, don't raise error here, let resolvers handle it
+                pass
+        return
+
+    # For REST API routes, require authentication
     # Extract JWT from the Authorization header
     token = credentials.credentials if credentials else None
     if not token:

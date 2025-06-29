@@ -113,6 +113,118 @@
         "documentation": {}
     },
     {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Type",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Union",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "Type",
         "importPath": "typing",
         "description": "typing",
@@ -313,6 +425,30 @@
         "documentation": {}
     },
     {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
         "label": "Depends",
         "importPath": "fastapi",
         "description": "fastapi",
@@ -370,6 +506,14 @@
     },
     {
         "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -538,6 +682,62 @@
         "documentation": {}
     },
     {
+        "label": "HubException",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "ExceptionContent",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "HubException",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "ExceptionContent",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
         "label": "CustomError",
         "importPath": "app.exceptions.models",
         "description": "app.exceptions.models",
@@ -578,6 +778,14 @@
         "documentation": {}
     },
     {
+        "label": "JSONResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
         "label": "ResponseValidationError",
         "importPath": "fastapi.exceptions",
         "description": "fastapi.exceptions",
@@ -591,6 +799,14 @@
         "description": "fastapi.exceptions",
         "isExtraImport": true,
         "detail": "fastapi.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "SQLAlchemyError",
+        "importPath": "sqlalchemy.exc",
+        "description": "sqlalchemy.exc",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.exc",
         "documentation": {}
     },
     {
@@ -1068,6 +1284,142 @@
         "documentation": {}
     },
     {
+        "label": "SignUpResponse",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignInResponse",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "ProfileResponse",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "ErrorDetail",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "MetaData",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserData",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserProfileData",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserLoginData",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignUpResponse",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignInResponse",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "ProfileResponse",
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "create_signup_response",
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_signin_response",
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_profile_response",
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_error_response_for_signup",
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_error_response_for_signin",
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_error_response_for_profile",
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
         "label": "create_user",
         "importPath": "app.modules.users.services",
         "description": "app.modules.users.services",
@@ -1100,11 +1452,11 @@
         "documentation": {}
     },
     {
-        "label": "IsAuthenticated",
-        "importPath": "app.graphqlSchema.permissions",
-        "description": "app.graphqlSchema.permissions",
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
         "isExtraImport": true,
-        "detail": "app.graphqlSchema.permissions",
+        "detail": "sqlalchemy.ext.asyncio",
         "documentation": {}
     },
     {
@@ -1161,6 +1513,22 @@
         "description": "sqlalchemy.ext.asyncio",
         "isExtraImport": true,
         "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
         "documentation": {}
     },
     {
@@ -1268,19 +1636,36 @@
         "documentation": {}
     },
     {
-        "label": "Info",
-        "importPath": "strawberry.types",
-        "description": "strawberry.types",
+        "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
         "isExtraImport": true,
-        "detail": "strawberry.types",
+        "detail": "app.database",
         "documentation": {}
     },
     {
-        "label": "GraphQLRouter",
-        "importPath": "strawberry.fastapi",
-        "description": "strawberry.fastapi",
+        "label": "json",
+        "kind": 6,
         "isExtraImport": true,
-        "detail": "strawberry.fastapi",
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "schema",
+        "importPath": "app.graphqlSchema.schema",
+        "description": "app.graphqlSchema.schema",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.schema",
+        "documentation": {}
+    },
+    {
+        "label": "graphql_app",
+        "importPath": "app.graphqlSchema.schema",
+        "description": "app.graphqlSchema.schema",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.schema",
         "documentation": {}
     },
     {
@@ -1289,6 +1674,46 @@
         "description": "app.graphqlSchema.context",
         "isExtraImport": true,
         "detail": "app.graphqlSchema.context",
+        "documentation": {}
+    },
+    {
+        "label": "get_context",
+        "importPath": "app.graphqlSchema.context",
+        "description": "app.graphqlSchema.context",
+        "isExtraImport": true,
+        "detail": "app.graphqlSchema.context",
+        "documentation": {}
+    },
+    {
+        "label": "ExecutionResult",
+        "importPath": "strawberry.types",
+        "description": "strawberry.types",
+        "isExtraImport": true,
+        "detail": "strawberry.types",
+        "documentation": {}
+    },
+    {
+        "label": "Info",
+        "importPath": "strawberry.types",
+        "description": "strawberry.types",
+        "isExtraImport": true,
+        "detail": "strawberry.types",
+        "documentation": {}
+    },
+    {
+        "label": "BasePermission",
+        "importPath": "strawberry.permission",
+        "description": "strawberry.permission",
+        "isExtraImport": true,
+        "detail": "strawberry.permission",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLRouter",
+        "importPath": "strawberry.fastapi",
+        "description": "strawberry.fastapi",
+        "isExtraImport": true,
+        "detail": "strawberry.fastapi",
         "documentation": {}
     },
     {
@@ -1700,20 +2125,11 @@
         "documentation": {}
     },
     {
-        "label": "graphql_app",
-        "importPath": "app.graphqlSchema.schema",
-        "description": "app.graphqlSchema.schema",
+        "label": "custom_graphql_endpoint",
+        "importPath": "app.graphqlSchema.custom_endpoint",
+        "description": "app.graphqlSchema.custom_endpoint",
         "isExtraImport": true,
-        "detail": "app.graphqlSchema.schema",
-        "documentation": {}
-    },
-    {
-        "label": "json",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "json",
-        "description": "json",
-        "detail": "json",
+        "detail": "app.graphqlSchema.custom_endpoint",
         "documentation": {}
     },
     {
@@ -1739,7 +2155,7 @@
         "kind": 6,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "class TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(\n    request: Request, credentials: HTTPAuthorizationCredentials = Security(security)\n):\n    \"\"\"Middleware-style function for authenticating users before hitting the router.\"\"\"\n    # path = request.url.path \n    path = urlparse(request.url.path).path  # Extract path without query parameters",
+        "peekOfCode": "class TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(\n    request: Request, credentials: HTTPAuthorizationCredentials = Security(security)\n):\n    \"\"\"Middleware-style function for authenticating users before hitting the router.\"\"\"\n    path = urlparse(request.url.path).path  # Extract path without query parameters\n    print(\"path: \", path)",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1748,7 +2164,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\",\n    \"/graphql\"\n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str",
+        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\"\n}\n# GraphQL routes that don't require authentication\nGRAPHQL_PUBLIC_OPERATIONS = {\n    \"signUp\",\n    \"signIn\"",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1757,7 +2173,16 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\",\n    \"/graphql\"\n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str",
+        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\"\n}\n# GraphQL routes that don't require authentication\nGRAPHQL_PUBLIC_OPERATIONS = {\n    \"signUp\",\n    \"signIn\"\n}\n# Define the user payload structure",
+        "detail": "app.dependencies.authenticate_user",
+        "documentation": {}
+    },
+    {
+        "label": "GRAPHQL_PUBLIC_OPERATIONS",
+        "kind": 5,
+        "importPath": "app.dependencies.authenticate_user",
+        "description": "app.dependencies.authenticate_user",
+        "peekOfCode": "GRAPHQL_PUBLIC_OPERATIONS = {\n    \"signUp\",\n    \"signIn\"\n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -1807,20 +2232,38 @@
         "documentation": {}
     },
     {
-        "label": "UserQuery",
-        "kind": 6,
-        "importPath": "app.graphqlSchema.modules.users.resolvers",
-        "description": "app.graphqlSchema.modules.users.resolvers",
-        "peekOfCode": "class UserQuery:\n    @strawberry.field(permission_classes=[IsAuthenticated])\n    async def user_profile(self, info, id: int) -> UserType:\n        db = info.context[\"db\"]\n        result = await db.execute(select(UserModel).where(UserModel.id == id))\n        user = result.scalar_one_or_none()\n        if not user:\n            raise strawberry.exceptions.GraphQLError(f\"User {id} not found\")\n        return UserType(\n            id=user.id,",
-        "detail": "app.graphqlSchema.modules.users.resolvers",
-        "documentation": {}
-    },
-    {
         "label": "UserMutation",
         "kind": 6,
         "importPath": "app.graphqlSchema.modules.users.resolvers",
         "description": "app.graphqlSchema.modules.users.resolvers",
-        "peekOfCode": "class UserMutation:\n    @strawberry.mutation\n    async def sign_up(self, input: SignUpInput, info) -> UserType:\n        db = info.context[\"db\"]\n        data = await create_user(db, phone=input.phone, name=input.name, password=input.password)\n        return UserType(**data)\n    @strawberry.mutation\n    async def sign_in(self, input: SignInInput, info) -> UserType:\n        db = info.context[\"db\"]\n        data = await login_user(db, phoneOrUserName=input.phoneOrUserName, password=input.password)",
+        "peekOfCode": "class UserMutation:\n    @strawberry.mutation\n    async def sign_up(self, input: SignUpInput, info) -> SignUpResponse:\n        \"\"\"\n        Register a new user with the same validation logic as REST API\n        \"\"\"\n        try:\n            # Validate input\n            validate_signup_input(input)\n            # Get database session from context",
+        "detail": "app.graphqlSchema.modules.users.resolvers",
+        "documentation": {}
+    },
+    {
+        "label": "UserQuery",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.resolvers",
+        "description": "app.graphqlSchema.modules.users.resolvers",
+        "peekOfCode": "class UserQuery:\n    @strawberry.field\n    async def user_profile(self, info, id: int) -> UserType:\n        \"\"\"\n        Get user profile by ID (requires authentication)\n        \"\"\"\n        db = info.context[\"db\"]\n        result = await db.execute(select(UserModel).where(UserModel.id == id))\n        user = result.scalar_one_or_none()\n        if not user:",
+        "detail": "app.graphqlSchema.modules.users.resolvers",
+        "documentation": {}
+    },
+    {
+        "label": "validate_signup_input",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.modules.users.resolvers",
+        "description": "app.graphqlSchema.modules.users.resolvers",
+        "peekOfCode": "def validate_signup_input(input: SignUpInput):\n    \"\"\"Validate signup input with same logic as REST API\"\"\"\n    # Validate phone number\n    if len(input.phone) != 14 or not input.phone.startswith(\"+880\") or not input.phone[1:].isdigit():\n        raise CustomError(\n            status_code=422,\n            message=\"Phone number must be exactly 14 digits and start with +880\",\n            resolution=\"Please provide a valid phone number in format +880XXXXXXXXXX\"\n        )\n    # Validate name",
+        "detail": "app.graphqlSchema.modules.users.resolvers",
+        "documentation": {}
+    },
+    {
+        "label": "validate_signin_input",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.modules.users.resolvers",
+        "description": "app.graphqlSchema.modules.users.resolvers",
+        "peekOfCode": "def validate_signin_input(input: SignInInput):\n    \"\"\"Validate signin input with same logic as REST API\"\"\"\n    # Validate phoneOrUserName\n    if not input.phoneOrUserName or len(input.phoneOrUserName.strip()) < 4:\n        raise CustomError(\n            status_code=422,\n            message=\"Phone or username is required\",\n            resolution=\"Please provide a valid phone number or username\"\n        )\n    # Validate password",
         "detail": "app.graphqlSchema.modules.users.resolvers",
         "documentation": {}
     },
@@ -1829,7 +2272,7 @@
         "kind": 6,
         "importPath": "app.graphqlSchema.modules.users.types",
         "description": "app.graphqlSchema.modules.users.types",
-        "peekOfCode": "class UserRoleEnum(Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\n@strawberry.type\nclass UserType:\n    id: int\n    userName: str\n    phone: str\n    name: str",
+        "peekOfCode": "class UserRoleEnum(Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\n@strawberry.type\nclass UserType:\n    id: int\n    userName: str\n    name: str\n    photoUrl: Optional[str] = None",
         "detail": "app.graphqlSchema.modules.users.types",
         "documentation": {}
     },
@@ -1838,7 +2281,88 @@
         "kind": 6,
         "importPath": "app.graphqlSchema.modules.users.types",
         "description": "app.graphqlSchema.modules.users.types",
-        "peekOfCode": "class UserType:\n    id: int\n    userName: str\n    phone: str\n    name: str\n    photoUrl: str | None\n    role: UserRoleEnum\n    points: int\n    rankLevel: int\n@strawberry.input",
+        "peekOfCode": "class UserType:\n    id: int\n    userName: str\n    name: str\n    photoUrl: Optional[str] = None\n    role: UserRoleEnum\n    points: int\n    rankLevel: int\n    access_token: str\n@strawberry.type",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "ErrorDetail",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class ErrorDetail:\n    \"\"\"Error detail matching REST API structure exactly\"\"\"\n    message: str\n    resolution: str\n@strawberry.type\nclass MetaData:\n    \"\"\"Metadata for pagination matching REST API structure\"\"\"\n    prev: Optional[int] = None\n    next: Optional[int] = None\n    current: int",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "MetaData",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class MetaData:\n    \"\"\"Metadata for pagination matching REST API structure\"\"\"\n    prev: Optional[int] = None\n    next: Optional[int] = None\n    current: int\n    total: int\n@strawberry.type\nclass ErrorResponse:\n    \"\"\"Error response matching REST API structure exactly\"\"\"\n    is_success: bool = False",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "ErrorResponse",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class ErrorResponse:\n    \"\"\"Error response matching REST API structure exactly\"\"\"\n    is_success: bool = False\n    error: ErrorDetail\n@strawberry.type\nclass UserData:\n    \"\"\"User data structure matching REST API\"\"\"\n    id: int\n    userName: str\n    name: str",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserData",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class UserData:\n    \"\"\"User data structure matching REST API\"\"\"\n    id: int\n    userName: str\n    name: str\n    photoUrl: Optional[str] = None\n    role: UserRoleEnum\n    points: int\n    rankLevel: int\n    access_token: str",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserProfileData",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class UserProfileData:\n    \"\"\"User profile data structure matching REST API\"\"\"\n    id: int\n    userName: str\n    name: str\n    photoUrl: Optional[str] = None\n    role: UserRoleEnum\n    points: int\n    rankLevel: int\n@strawberry.type",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserLoginData",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class UserLoginData:\n    \"\"\"User login data structure matching REST API\"\"\"\n    id: int\n    name: str\n    role: UserRoleEnum\n    photoUrl: Optional[str] = None\n    access_token: str\n@strawberry.type\nclass SignUpResponse:\n    \"\"\"Response type for user registration matching REST API structure exactly\"\"\"",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignUpResponse",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class SignUpResponse:\n    \"\"\"Response type for user registration matching REST API structure exactly\"\"\"\n    is_success: bool = True\n    message: Optional[str] = None\n    data: Optional[UserData] = None\n    meta_data: Optional[MetaData] = None\n    # Error fields (only present when is_success = False)\n    error: Optional[ErrorDetail] = None\n@strawberry.type\nclass SignInResponse:",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "SignInResponse",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class SignInResponse:\n    \"\"\"Response type for user login matching REST API structure exactly\"\"\"\n    is_success: bool = True\n    message: Optional[str] = None\n    data: Optional[UserLoginData] = None\n    meta_data: Optional[MetaData] = None\n    # Error fields (only present when is_success = False)\n    error: Optional[ErrorDetail] = None\n@strawberry.type\nclass ProfileResponse:",
+        "detail": "app.graphqlSchema.modules.users.types",
+        "documentation": {}
+    },
+    {
+        "label": "ProfileResponse",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.modules.users.types",
+        "description": "app.graphqlSchema.modules.users.types",
+        "peekOfCode": "class ProfileResponse:\n    \"\"\"Response type for user profile matching REST API structure exactly\"\"\"\n    is_success: bool = True\n    message: Optional[str] = None\n    data: Optional[UserProfileData] = None\n    meta_data: Optional[MetaData] = None\n    # Error fields (only present when is_success = False)\n    error: Optional[ErrorDetail] = None\n@strawberry.input\nclass SignUpInput:",
         "detail": "app.graphqlSchema.modules.users.types",
         "documentation": {}
     },
@@ -1861,12 +2385,228 @@
         "documentation": {}
     },
     {
+        "label": "GraphQLError",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_handler",
+        "description": "app.graphqlSchema.error_handler",
+        "peekOfCode": "class GraphQLError:\n    \"\"\"GraphQL error type that matches REST API error structure\"\"\"\n    is_success: bool = False\n    error: Dict[str, str]\n@strawberry.type\nclass GraphQLErrorResponse:\n    \"\"\"GraphQL error response that matches REST API structure\"\"\"\n    is_success: bool = False\n    error: Dict[str, str]\n    @classmethod",
+        "detail": "app.graphqlSchema.error_handler",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLErrorResponse",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_handler",
+        "description": "app.graphqlSchema.error_handler",
+        "peekOfCode": "class GraphQLErrorResponse:\n    \"\"\"GraphQL error response that matches REST API structure\"\"\"\n    is_success: bool = False\n    error: Dict[str, str]\n    @classmethod\n    def from_exception(cls, exception: HubException):\n        \"\"\"Create GraphQL error response from HubException\"\"\"\n        exception_content = ExceptionContent(\n            message=exception.message,\n            resolution=exception.resolution or \"No resolution provided\"",
+        "detail": "app.graphqlSchema.error_handler",
+        "documentation": {}
+    },
+    {
+        "label": "format_hub_exception",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.error_handler",
+        "description": "app.graphqlSchema.error_handler",
+        "peekOfCode": "def format_hub_exception(error: HubException) -> Dict[str, Any]:\n    \"\"\"Format HubException (CustomError) for GraphQL response matching REST API structure exactly\"\"\"\n    # Create ExceptionContent to match REST API error format exactly\n    exception_content = ExceptionContent(\n        message=error.message,\n        resolution=error.resolution or \"No resolution provided\"\n    )\n    # Return exact format as REST API\n    return exception_content.to_dict()\ndef format_sqlalchemy_error(error: SQLAlchemyError) -> Dict[str, Any]:",
+        "detail": "app.graphqlSchema.error_handler",
+        "documentation": {}
+    },
+    {
+        "label": "format_sqlalchemy_error",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.error_handler",
+        "description": "app.graphqlSchema.error_handler",
+        "peekOfCode": "def format_sqlalchemy_error(error: SQLAlchemyError) -> Dict[str, Any]:\n    \"\"\"Format SQLAlchemyError for GraphQL response matching REST API structure exactly\"\"\"\n    message = error.args[0] if error.args else \"something went wrong\"\n    # Extract DETAIL from PostgreSQL error messages (same logic as REST handler)\n    if \"DETAIL:\" in message:\n        match = re.search(r\"DETAIL: (.*)\", message)\n        if match:\n            message = match.group(1).strip()\n    # Create ExceptionContent to match REST API format exactly\n    exception_content = ExceptionContent(",
+        "detail": "app.graphqlSchema.error_handler",
+        "documentation": {}
+    },
+    {
+        "label": "format_validation_error",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.error_handler",
+        "description": "app.graphqlSchema.error_handler",
+        "peekOfCode": "def format_validation_error(_: Exception) -> Dict[str, Any]:\n    \"\"\"Format validation errors for GraphQL response matching REST API structure exactly\"\"\"\n    # Create ExceptionContent to match REST API format exactly\n    exception_content = ExceptionContent(\n        message=\"Try to make definition of this error\",\n        resolution=\"No resolution provided\"\n    )\n    # Return exact format as REST API\n    return exception_content.to_dict()\ndef format_generic_error(_: Exception) -> Dict[str, Any]:",
+        "detail": "app.graphqlSchema.error_handler",
+        "documentation": {}
+    },
+    {
+        "label": "format_generic_error",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.error_handler",
+        "description": "app.graphqlSchema.error_handler",
+        "peekOfCode": "def format_generic_error(_: Exception) -> Dict[str, Any]:\n    \"\"\"Format generic errors for GraphQL response matching REST API structure exactly\"\"\"\n    # Create ExceptionContent to match REST API format exactly\n    exception_content = ExceptionContent(\n        message=\"Internal server error\",\n        resolution=\"No resolution provided\"\n    )\n    # Return exact format as REST API\n    return exception_content.to_dict()\ndef custom_error_handler(errors: List[Exception], result: ExecutionResult) -> ExecutionResult:",
+        "detail": "app.graphqlSchema.error_handler",
+        "documentation": {}
+    },
+    {
+        "label": "custom_error_handler",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.error_handler",
+        "description": "app.graphqlSchema.error_handler",
+        "peekOfCode": "def custom_error_handler(errors: List[Exception], result: ExecutionResult) -> ExecutionResult:\n    \"\"\"\n    Custom error handler for GraphQL that matches the existing REST API error structure exactly\n    Handles multiple errors as a single error with the exact format as REST API\n    \"\"\"\n    if not errors:\n        return result\n    # Take the first error (handle multiple errors as single error)\n    first_error = errors[0]\n    # Determine the error format based on error type",
+        "detail": "app.graphqlSchema.error_handler",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLErrorDetail",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "class GraphQLErrorDetail:\n    \"\"\"GraphQL error detail that matches REST API error structure\"\"\"\n    message: str\n    resolution: str\n@strawberry.type\nclass GraphQLErrorResponse:\n    \"\"\"GraphQL error response that matches REST API structure\"\"\"\n    is_success: bool = False\n    error: GraphQLErrorDetail\n    @classmethod",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLErrorResponse",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "class GraphQLErrorResponse:\n    \"\"\"GraphQL error response that matches REST API structure\"\"\"\n    is_success: bool = False\n    error: GraphQLErrorDetail\n    @classmethod\n    def from_hub_exception(cls, exception: HubException):\n        \"\"\"Create GraphQL error response from HubException\"\"\"\n        return cls(\n            is_success=False,\n            error=GraphQLErrorDetail(",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLCustomError",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "class GraphQLCustomError(Exception):\n    \"\"\"\n    Custom GraphQL error that matches your existing error structure\n    \"\"\"\n    def __init__(self, message: str, status_code: int = 400, resolution: str = None):\n        self.message = message\n        self.status_code = status_code\n        self.resolution = resolution or \"No resolution provided\"\n        super().__init__(message)\n    def to_graphql_error(self) -> Dict[str, Any]:",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLValidationError",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "class GraphQLValidationError(GraphQLCustomError):\n    \"\"\"GraphQL validation error\"\"\"\n    def __init__(self, message: str, resolution: str = \"Please check your input and try again\"):\n        super().__init__(message, status_code=422, resolution=resolution)\nclass GraphQLAuthenticationError(GraphQLCustomError):\n    \"\"\"GraphQL authentication error\"\"\"\n    def __init__(self, message: str = \"Authentication required\", resolution: str = \"Please provide a valid access token\"):\n        super().__init__(message, status_code=401, resolution=resolution)\nclass GraphQLAuthorizationError(GraphQLCustomError):\n    \"\"\"GraphQL authorization error\"\"\"",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLAuthenticationError",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "class GraphQLAuthenticationError(GraphQLCustomError):\n    \"\"\"GraphQL authentication error\"\"\"\n    def __init__(self, message: str = \"Authentication required\", resolution: str = \"Please provide a valid access token\"):\n        super().__init__(message, status_code=401, resolution=resolution)\nclass GraphQLAuthorizationError(GraphQLCustomError):\n    \"\"\"GraphQL authorization error\"\"\"\n    def __init__(self, message: str = \"Access denied\", resolution: str = \"You don't have permission to access this resource\"):\n        super().__init__(message, status_code=403, resolution=resolution)\nclass GraphQLNotFoundError(GraphQLCustomError):\n    \"\"\"GraphQL not found error\"\"\"",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLAuthorizationError",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "class GraphQLAuthorizationError(GraphQLCustomError):\n    \"\"\"GraphQL authorization error\"\"\"\n    def __init__(self, message: str = \"Access denied\", resolution: str = \"You don't have permission to access this resource\"):\n        super().__init__(message, status_code=403, resolution=resolution)\nclass GraphQLNotFoundError(GraphQLCustomError):\n    \"\"\"GraphQL not found error\"\"\"\n    def __init__(self, message: str = \"Resource not found\", resolution: str = \"Please check the resource ID and try again\"):\n        super().__init__(message, status_code=404, resolution=resolution)",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
+        "label": "GraphQLNotFoundError",
+        "kind": 6,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "class GraphQLNotFoundError(GraphQLCustomError):\n    \"\"\"GraphQL not found error\"\"\"\n    def __init__(self, message: str = \"Resource not found\", resolution: str = \"Please check the resource ID and try again\"):\n        super().__init__(message, status_code=404, resolution=resolution)",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
+        "label": "create_graphql_error_dict",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "def create_graphql_error_dict(\n    message: str, \n    status_code: int = 500, \n    resolution: str = \"No resolution provided\"\n) -> Dict[str, Any]:\n    \"\"\"\n    Create a GraphQL error dictionary that matches your REST API error structure\n    \"\"\"\n    exception_content = ExceptionContent(message=message, resolution=resolution)\n    return {",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
+        "label": "hub_exception_to_graphql_error",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.error_types",
+        "description": "app.graphqlSchema.error_types",
+        "peekOfCode": "def hub_exception_to_graphql_error(exception: HubException) -> Dict[str, Any]:\n    \"\"\"\n    Convert HubException to GraphQL error format matching REST API structure\n    \"\"\"\n    return create_graphql_error_dict(\n        message=exception.message,\n        status_code=exception.status_code,\n        resolution=exception.resolution or \"No resolution provided\"\n    )\n# Custom GraphQL exceptions that can be raised in resolvers",
+        "detail": "app.graphqlSchema.error_types",
+        "documentation": {}
+    },
+    {
         "label": "IsAuthenticated",
         "kind": 6,
         "importPath": "app.graphqlSchema.permissions",
         "description": "app.graphqlSchema.permissions",
-        "peekOfCode": "class IsAuthenticated:\n    message = \"Authentication required\"\n    def has_permission(self, source, info: Info, **kwargs) -> bool:\n        return bool(info.context.get(\"user\"))",
+        "peekOfCode": "class IsAuthenticated(BasePermission):\n    message = \"Authentication required\"\n    def has_permission(self, _: Any, info: Info, **kwargs) -> bool:\n        return bool(info.context.get(\"user\"))",
         "detail": "app.graphqlSchema.permissions",
+        "documentation": {}
+    },
+    {
+        "label": "create_graphql_error_response",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "peekOfCode": "def create_graphql_error_response(\n    message: str, \n    resolution: str = \"No resolution provided\"\n) -> dict:\n    \"\"\"\n    Create GraphQL error response matching REST API error structure exactly\n    \"\"\"\n    return {\n        \"is_success\": False,\n        \"error\": ErrorDetail(",
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_graphql_success_response",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "peekOfCode": "def create_graphql_success_response(\n    message: str,\n    data: Any,\n    meta_data: Optional[MetaData] = None\n) -> dict:\n    \"\"\"\n    Create GraphQL success response matching REST API structure exactly\n    \"\"\"\n    return {\n        \"is_success\": True,",
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_signup_response",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "peekOfCode": "def create_signup_response(\n    user_data: dict,\n    message: str = \"User has registered successfully\"\n) -> SignUpResponse:\n    \"\"\"\n    Create signup response matching REST API structure\n    \"\"\"\n    try:\n        data = UserData(\n            id=user_data[\"id\"],",
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_signin_response",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "peekOfCode": "def create_signin_response(\n    user_data: dict,\n    message: str = \"Login successful\"\n) -> SignInResponse:\n    \"\"\"\n    Create signin response matching REST API structure\n    \"\"\"\n    try:\n        data = UserLoginData(\n            id=user_data[\"id\"],",
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_profile_response",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "peekOfCode": "def create_profile_response(\n    user_data: dict,\n    message: str = \"Profile retrieved successfully\"\n) -> ProfileResponse:\n    \"\"\"\n    Create profile response matching REST API structure\n    \"\"\"\n    try:\n        data = UserProfileData(\n            id=user_data[\"id\"],",
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_error_response_for_signup",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "peekOfCode": "def create_error_response_for_signup(\n    message: str,\n    resolution: str = \"No resolution provided\"\n) -> SignUpResponse:\n    \"\"\"Create error response for signup\"\"\"\n    return SignUpResponse(\n        is_success=False,\n        error=ErrorDetail(message=message, resolution=resolution)\n    )\ndef create_error_response_for_signin(",
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_error_response_for_signin",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "peekOfCode": "def create_error_response_for_signin(\n    message: str,\n    resolution: str = \"No resolution provided\"\n) -> SignInResponse:\n    \"\"\"Create error response for signin\"\"\"\n    return SignInResponse(\n        is_success=False,\n        error=ErrorDetail(message=message, resolution=resolution)\n    )\ndef create_error_response_for_profile(",
+        "detail": "app.graphqlSchema.response_handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_error_response_for_profile",
+        "kind": 2,
+        "importPath": "app.graphqlSchema.response_handler",
+        "description": "app.graphqlSchema.response_handler",
+        "peekOfCode": "def create_error_response_for_profile(\n    message: str,\n    resolution: str = \"No resolution provided\"\n) -> ProfileResponse:\n    \"\"\"Create error response for profile\"\"\"\n    return ProfileResponse(\n        is_success=False,\n        error=ErrorDetail(message=message, resolution=resolution)\n    )",
+        "detail": "app.graphqlSchema.response_handler",
         "documentation": {}
     },
     {
@@ -2036,7 +2776,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserCreateResponse(BaseModel):\n    # id: int\n    # phone :str\n    name :str\n    photoUrl: str | None = None\n    role : UserRoleEnum\n    access_token:str\n    # password :str\n    class Config:\n        orm_mode = True",
+        "peekOfCode": "class UserCreateResponse(BaseModel):\n    id: int\n    userName: str\n    name :str\n    photoUrl: str | None = None\n    role : UserRoleEnum\n    points: int\n    rankLevel: int\n    access_token:str\n    class Config:",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },
@@ -2279,7 +3019,7 @@
         "kind": 5,
         "importPath": "app.main",
         "description": "app.main",
-        "peekOfCode": "app = FastAPI()\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:5173\", \"http://localhost:3000\"],  # Replace with your frontend URL\n    allow_credentials=True,\n    allow_methods=[\"*\"],  # Allow all methods (GET, POST, etc.)\n    allow_headers=[\"*\"],  # Allow all headers\n)\n# # If you want to automatically initialize your DB on startup,\n@app.on_event(\"startup\")",
+        "peekOfCode": "app = FastAPI()\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:5173\", \"http://localhost:3000\", \"http://192.168.0.115:3000\"],  # Replace with your frontend URL\n    allow_credentials=True,\n    allow_methods=[\"*\"],  # Allow all methods (GET, POST, etc.)\n    allow_headers=[\"*\"],  # Allow all headers\n)\n# # If you want to automatically initialize your DB on startup,\n@app.on_event(\"startup\")",
         "detail": "app.main",
         "documentation": {}
     }
