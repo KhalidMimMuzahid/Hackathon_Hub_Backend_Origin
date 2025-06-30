@@ -26,4 +26,6 @@ starlette==0.45.3
 typing_extensions==4.12.2
 uvicorn==0.34.0
 strawberry-graphql[fastapi]==0.224.0
+alembic==1.13.1
+psycopg2-binary==2.9.9
 # websockets==15.0.1

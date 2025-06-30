@@ -1,4 +1,4 @@
-from pydantic import BaseModel, field_validator, Field
+from pydantic import BaseModel, field_validator, Field, model_validator
 from app.exceptions.handler import CustomError
 from enum import Enum
 import re
@@ -65,6 +65,17 @@ class UserLoginRequest(BaseModel):
     phoneOrUserName: str
     password: str
 
+
+    @model_validator(mode="before")
+    @classmethod
+    def validate_required_fields(cls, values):
+        if "phoneOrUserName" not in values or not str(values.get("phoneOrUserName", "")).strip():
+            raise CustomError(status_code=422, message="phoneOrUserName field is required")
+
+        if "password" not in values or not str(values.get("password", "")).strip():
+            raise CustomError(status_code=422, message="password field is required")
+        return values
+    
     @field_validator("phoneOrUserName")
     @classmethod
     def validate_identifier(cls, value):

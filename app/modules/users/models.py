@@ -32,9 +32,10 @@ class User(Base):
 
 
     # Reverse Relation
-    # userSkills 
+    # userSkills
     # userBadges
     # userInterests
+    uploaded_files = relationship("FileModel", back_populates="uploader")
 
     def __repr__(self):
         return f"<User id={self.id} userName={self.userName} points={self.points}>"

@@ -1,0 +1,56 @@
+from sqlalchemy import Column, Integer, String, ForeignKey, Enum, Text
+from sqlalchemy.orm import relationship
+from app.database import Base
+import enum
+
+
+class AchievementRuleEnum(str, enum.Enum):
+    r_01_min_point_on_whole_project = "r_01_min___point_on_whole_project"
+    r_02_min_module_completion = "r_02_min___module_completion"
+    r_03_be_one_of_first_players_on_module = "r_03_be_one_of_the_first___player_on_module___"
+    r_04_be_one_of_first_players_on_project = "r_04_be_one_of_the_first___players_on_the_project"
+    r_05_earn_min_half_point_each_module = "r_05_earn_min_half_point_in_each_module"
+    r_06_min_point_on_module = "r_06_min___point_on_module___"
+
+
+class AchievementForEnum(str, enum.Enum):
+    individual = "individual"
+    team = "team"
+
+
+class Achievement(Base):
+    __tablename__ = "achievements"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    project = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    
+    title = Column(String(255), nullable=False)
+    photoUrl = Column(String(255), nullable=False)
+    
+    descriptionBeforeUncocked = Column(Text, nullable=True)
+    descriptionAfterUncocked = Column(Text, nullable=True)
+    
+    rule = Column(Enum(AchievementRuleEnum), nullable=False)
+    achievementFor = Column(Enum(AchievementForEnum), nullable=False)
+
+    # Rule-specific fields
+    r_01_minPoint = Column(Integer, nullable=True)
+
+    r_02_totalModuleCompletion = Column(Integer, nullable=True)
+
+    r_03_firstNthPlayer = Column(Integer, nullable=True)
+    r_03_module = Column(Integer, ForeignKey("modules.id"), nullable=True)
+
+    r_04_firstNthPlayer = Column(Integer, nullable=True)
+
+    r_06_minPoint = Column(Integer, nullable=True)
+    r_06_module = Column(Integer, ForeignKey("modules.id"), nullable=True)
+
+    # Relationships
+    project_ref = relationship("Project", backref="achievements")
+    r_03_module_ref = relationship("Module", foreign_keys=[r_03_module], lazy="joined")
+    r_06_module_ref = relationship("Module", foreign_keys=[r_06_module], lazy="joined")
+
+    def __repr__(self):
+        return f"<Achievement id={self.id} title={self.title} rule={self.rule}>"
