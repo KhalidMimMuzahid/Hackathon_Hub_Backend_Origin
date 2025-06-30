@@ -2,8 +2,8 @@
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.modules.users.schemas import (UserCreateRequest, UserCreateResponse,
-    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse)
-from app.modules.users.services import create_user, login_user, check_logged_in_status_service
+    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse)
+from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username
 from app.database import get_db 
 from app.responses.handler import create_response
 from app.responses.models import Response
@@ -34,3 +34,16 @@ async def check_logged_in_status(request: Request, db: AsyncSession = Depends(ge
     auth=request.state.user
     result= await check_logged_in_status_service(db, auth)
     return create_response(result=result, pydantic_model=UserLoggedInStatusResponse, message="User authenticate successfully")
+
+
+@user_router.post("/change_username", response_model=Response[ChangeUsernameResponse])
+async def change_username_(
+    request: Request, 
+    body: ChangeUsernameRequest,
+    db: AsyncSession = Depends(get_db)
+):
+    auth=request.state.user
+    result = await change_username(db=db, username=body.username, auth=auth)
+    return create_response(result=result, pydantic_model=ChangeUsernameResponse, message="username has changed successfully")
+
+

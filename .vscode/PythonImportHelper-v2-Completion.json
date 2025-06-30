@@ -2181,6 +2181,14 @@
         "documentation": {}
     },
     {
+        "label": "change_username",
+        "importPath": "app.modules.users.services",
+        "description": "app.modules.users.services",
+        "isExtraImport": true,
+        "detail": "app.modules.users.services",
+        "documentation": {}
+    },
+    {
         "label": "AsyncSession",
         "importPath": "sqlalchemy.ext.asyncio",
         "description": "sqlalchemy.ext.asyncio",
@@ -2761,6 +2769,22 @@
     },
     {
         "label": "UserLogInResponse",
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.users.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ChangeUsernameRequest",
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.users.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ChangeUsernameResponse",
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
         "isExtraImport": true,
@@ -3790,7 +3814,7 @@
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class ProfilePrivacy(enum.Enum):\n    public = \"public\"\n    loggedin_user = \"loggedin-user\"\nclass User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String(50), unique=True, nullable=False)\n    phone = Column(String(20), unique=True, nullable=False)\n    passwordHash = Column(String(128), nullable=False)\n    phoneVerified = Column(Boolean, default=False)",
+        "peekOfCode": "class ProfilePrivacy(enum.Enum):\n    public = \"public\"\n    loggedin_user = \"loggedin-user\"\nclass User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String(20), unique=True, nullable=False) #editable by the user\n    phone = Column(String(20), unique=True, nullable=False)\n    passwordHash = Column(String(128), nullable=False)\n    phoneVerified = Column(Boolean, default=False)",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -3799,7 +3823,7 @@
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String(50), unique=True, nullable=False)\n    phone = Column(String(20), unique=True, nullable=False)\n    passwordHash = Column(String(128), nullable=False)\n    phoneVerified = Column(Boolean, default=False)\n    isBanned = Column(Boolean, default=False)\n    name = Column(String(25), nullable=False)\n    contactInfo = Column(Text, nullable=True)",
+        "peekOfCode": "class User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String(20), unique=True, nullable=False) #editable by the user\n    phone = Column(String(20), unique=True, nullable=False)\n    passwordHash = Column(String(128), nullable=False)\n    phoneVerified = Column(Boolean, default=False)\n    isBanned = Column(Boolean, default=False)\n    name = Column(String(25), nullable=False) #editable by the user\n    contactInfo = Column(Text, nullable=True) #editable by the user",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -3863,6 +3887,24 @@
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
         "peekOfCode": "class UserLoggedInStatusResponse(BaseModel):\n    id: int\n    userName: str\n    name :str\n    photoUrl: str | None = None\n    role : UserRoleEnum\n    points: int\n    rankLevel: int\n    access_token:str\n    class Config:",
+        "detail": "app.modules.users.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ChangeUsernameRequest",
+        "kind": 6,
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
+        "peekOfCode": "class ChangeUsernameRequest(BaseModel):\n    username :str\n    @model_validator(mode=\"before\")\n    @classmethod\n    def validate_required_fields(cls, values):\n        if \"username\" not in values or not str(values.get(\"username\", \"\")).strip():\n            raise CustomError(status_code=422, message=\"username field is required\")\n        return values\n    @field_validator(\"username\")\n    @classmethod",
+        "detail": "app.modules.users.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ChangeUsernameResponse",
+        "kind": 6,
+        "importPath": "app.modules.users.schemas",
+        "description": "app.modules.users.schemas",
+        "peekOfCode": "class ChangeUsernameResponse(BaseModel):\n    id: int\n    userName: str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"  # This will ignore any extra fields (like \"password\")",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },

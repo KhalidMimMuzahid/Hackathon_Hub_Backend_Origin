@@ -77,3 +77,27 @@ async def check_logged_in_status_service(db: AsyncSession, auth: TAuth):
     login_data = model_to_dict(user_data)
     login_data["access_token"] = access_token
     return login_data
+
+
+
+async def change_username(db: AsyncSession, username: str, auth: TAuth):
+    user_id = auth["id"]
+
+    # Check if the username already exists
+    existing_user = await db.execute(select(User).where(User.userName == username))
+    if existing_user.scalar():
+        raise CustomError(status_code=409, message="Username already taken")
+
+    # Get current user
+    result = await db.execute(select(User).where(User.id == user_id))
+    user = result.scalar_one_or_none()
+
+    if not user:
+        raise CustomError(status_code=404, message="User not found")
+
+    # Update username
+    user.userName = username
+    await db.commit()
+    await db.refresh(user)
+
+    return user

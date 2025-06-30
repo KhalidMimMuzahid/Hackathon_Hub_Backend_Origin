@@ -121,3 +121,29 @@ class UserLoggedInStatusResponse(BaseModel):
         orm_mode = True
         extra = "ignore"  # This will ignore any extra fields (like "password")
 
+
+class ChangeUsernameRequest(BaseModel):
+    username :str
+
+    @model_validator(mode="before")
+    @classmethod
+    def validate_required_fields(cls, values):
+        if "username" not in values or not str(values.get("username", "")).strip():
+            raise CustomError(status_code=422, message="username field is required")
+        return values
+    @field_validator("username")
+    @classmethod
+    def validate_username(cls, value):
+        if len(value) < 5 or len(value) > 20:
+            raise CustomError(status_code=422, message="Username must be 5–20 characters long")
+        if not value.isalnum():
+            raise CustomError(status_code=422, message="Username can only contain alphanumeric characters (letters and numbers)")
+        return value
+    
+
+class ChangeUsernameResponse(BaseModel):
+    id: int
+    userName: str
+    class Config:
+        orm_mode = True
+        extra = "ignore"  # This will ignore any extra fields (like "password")
