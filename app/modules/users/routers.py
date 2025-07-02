@@ -1,9 +1,9 @@
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Form, UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.modules.users.schemas import (UserCreateRequest, UserCreateResponse,
-    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse)
-from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username
+    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse, ProfileUpdateRequest, UserProfileUpdateResponse)
+from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username, update_user_profile
 from app.database import get_db 
 from app.responses.handler import create_response
 from app.responses.models import Response
@@ -36,7 +36,7 @@ async def check_logged_in_status(request: Request, db: AsyncSession = Depends(ge
     return create_response(result=result, pydantic_model=UserLoggedInStatusResponse, message="User authenticate successfully")
 
 
-@user_router.post("/change_username", response_model=Response[ChangeUsernameResponse])
+@user_router.put("/change_username", response_model=Response[ChangeUsernameResponse])
 async def change_username_(
     request: Request, 
     body: ChangeUsernameRequest,
@@ -47,3 +47,32 @@ async def change_username_(
     return create_response(result=result, pydantic_model=ChangeUsernameResponse, message="username has changed successfully")
 
 
+@user_router.put("/update_user_profile"
+                    # , response_model=Response[UserProfileUpdateResponse]
+                    )
+async def update_user_profile_(
+    request: Request,
+    name: str = Form(...),
+    contactInfo: str = Form(...),
+    profilePhoto: UploadFile = File(None),  # user profile photo
+    profilePrivacy:str = Form(...),
+    bio:str = Form(...),
+    db: AsyncSession = Depends(get_db),
+):
+    photos={
+        "profilePhoto": profilePhoto,
+    }
+    auth=request.state.user
+    # Remove None values before passing to service
+    photos = {key: file for key, file in photos.items() if file is not None}
+    result = await update_user_profile(
+        db=db,
+        name=name,
+        contactInfo=contactInfo,
+        profilePrivacy=profilePrivacy,
+        bio=bio,
+        photos=photos,
+        auth=auth
+    )
+    return result
+    # return create_response(result=result, pydantic_model=UserProfileUpdateResponse, message="profile updated successfully")

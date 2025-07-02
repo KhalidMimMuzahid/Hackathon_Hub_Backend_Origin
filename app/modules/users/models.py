@@ -10,7 +10,7 @@ class UserRole(enum.Enum):
 
 class ProfilePrivacy(enum.Enum):
     public = "public"
-    loggedin_user = "loggedin-user"
+    loggedin_user = "loggedin_user"
 
 
 class User(Base):
@@ -35,7 +35,7 @@ class User(Base):
     # userSkills
     # userBadges
     # userInterests
-    uploaded_files = relationship("FileModel", back_populates="uploader")
+
 
     def __repr__(self):
         return f"<User id={self.id} userName={self.userName} points={self.points}>"

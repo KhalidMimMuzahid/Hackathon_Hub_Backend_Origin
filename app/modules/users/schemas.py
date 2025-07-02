@@ -8,6 +8,9 @@ class UserRoleEnum(str, Enum):
     user = "user"
     moderator = "moderator"
 
+class ProfilePrivacyEnum(str, Enum):
+    public = "public"
+    loggedin_user = "loggedin_user"
 
 class UserCreateRequest(BaseModel):
     phone :str
@@ -144,6 +147,22 @@ class ChangeUsernameRequest(BaseModel):
 class ChangeUsernameResponse(BaseModel):
     id: int
     userName: str
+    class Config:
+        orm_mode = True
+        extra = "ignore"  # This will ignore any extra fields (like "password")
+
+
+class ProfileUpdateRequest(BaseModel):
+    pass
+
+
+class UserProfileUpdateResponse(BaseModel):
+    id: int
+    # userName: str
+    contactInfo :str
+    photoUrl: str | None = None
+    bio : str
+    profilePrivacy: ProfilePrivacyEnum
     class Config:
         orm_mode = True
         extra = "ignore"  # This will ignore any extra fields (like "password")

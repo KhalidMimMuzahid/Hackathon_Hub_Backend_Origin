@@ -1,4 +1,5 @@
 
+from fastapi import UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from app.modules.users.models import User
@@ -9,7 +10,7 @@ from app.utils.model_to_dict import model_to_dict
 from app.modules.users.utils import generate_unique_username
 from app.common.types import TAuth
 # from app.modules.users.utils import make_html_body
-
+from app.modules.files.services import upload_file
 
 
 async def create_user(db: AsyncSession, phone :str, name :str, password :str):
@@ -97,6 +98,47 @@ async def change_username(db: AsyncSession, username: str, auth: TAuth):
 
     # Update username
     user.userName = username
+    await db.commit()
+    await db.refresh(user)
+
+    return user
+
+
+async def update_user_profile(
+    db: AsyncSession,
+    name:str,
+    contactInfo:str,
+    profilePrivacy: str,
+    bio:str,
+    photos: dict[str, UploadFile],  # Receive dictionary of files
+    auth: TAuth
+):
+    user_id = auth["id"]
+    # Fetch the vehicle from the database
+    user_result = await db.execute(select(User).where(User.id == user_id))
+    user = user_result.scalar_one_or_none()
+
+    if not user:
+        raise CustomError(message="user not found", status_code=404, resolution="token is invalid")
+
+    # Update name
+    user.name = name
+    user.contactInfo = contactInfo
+    user.profilePrivacy = profilePrivacy
+    user.bio = bio
+
+    if photos.get("profilePhoto"):
+        # read_photo = await photos["photo"].read()
+        photo_file= photos.get("profilePhoto")
+        uploaded_file = await upload_file(db=db, file=photo_file)
+        url= uploaded_file["url"]
+        user.photoUrl= url  # will be link
+    # if photos.get("coverPhoto"):
+    #     photo_file= photos.get("coverPhoto")
+    #     uploaded_file = await upload_file(db=db, file=photo_file)
+    #     url= uploaded_file["url"]
+    #     user.coverPhotoUrl = url # will be link
+
     await db.commit()
     await db.refresh(user)
 
