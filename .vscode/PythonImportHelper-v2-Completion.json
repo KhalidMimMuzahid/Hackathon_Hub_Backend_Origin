@@ -1033,6 +1033,150 @@
         "documentation": {}
     },
     {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Boolean",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Table",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Boolean",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
         "label": "ForeignKey",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
@@ -1292,6 +1436,30 @@
     },
     {
         "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
         "importPath": "app.database",
         "description": "app.database",
         "isExtraImport": true,
@@ -2712,6 +2880,22 @@
         "documentation": {}
     },
     {
+        "label": "UUID",
+        "importPath": "sqlalchemy.dialects.postgresql",
+        "description": "sqlalchemy.dialects.postgresql",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.dialects.postgresql",
+        "documentation": {}
+    },
+    {
+        "label": "UUID",
+        "importPath": "sqlalchemy.dialects.postgresql",
+        "description": "sqlalchemy.dialects.postgresql",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.dialects.postgresql",
+        "documentation": {}
+    },
+    {
         "label": "get_file_service",
         "importPath": "app.modules.files.services",
         "description": "app.modules.files.services",
@@ -2826,6 +3010,22 @@
     },
     {
         "label": "declarative_base",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "relationship",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "relationship",
         "importPath": "sqlalchemy.orm",
         "description": "sqlalchemy.orm",
         "isExtraImport": true,
@@ -4039,6 +4239,87 @@
         "description": "app.modules.projects.models",
         "peekOfCode": "Base = declarative_base()\n# Enums\nclass ProjectPrivacy(enum.Enum):\n    public = \"public\"\n    private = \"private\"\nclass DifficultyLevel(enum.Enum):\n    easy = \"easy\"\n    medium = \"medium\"\n    hard = \"hard\"\nclass Project(Base):",
         "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmittedViaEnum",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForModule.models",
+        "description": "app.modules.submissions.submissionForModule.models",
+        "peekOfCode": "class SubmittedViaEnum(str, enum.Enum):\n    user = \"user\"\n    team = \"team\"\n# Enum for status\nclass SubmissionStatusEnum(str, enum.Enum):\n    started = \"started\"\n    pending = \"pending\"\n    approved = \"approved\"\n    rejected = \"rejected\"\nclass SubmissionForModule(Base):",
+        "detail": "app.modules.submissions.submissionForModule.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmissionStatusEnum",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForModule.models",
+        "description": "app.modules.submissions.submissionForModule.models",
+        "peekOfCode": "class SubmissionStatusEnum(str, enum.Enum):\n    started = \"started\"\n    pending = \"pending\"\n    approved = \"approved\"\n    rejected = \"rejected\"\nclass SubmissionForModule(Base):\n    __tablename__ = \"submissionForModules\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)",
+        "detail": "app.modules.submissions.submissionForModule.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmissionForModule",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForModule.models",
+        "description": "app.modules.submissions.submissionForModule.models",
+        "peekOfCode": "class SubmissionForModule(Base):\n    __tablename__ = \"submissionForModules\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    user = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=True)\n    # team = Column(Integer, ForeignKey(\"teams.id\", ondelete=\"CASCADE\"), nullable=True)\n    submittedVia = Column(Enum(SubmittedViaEnum), nullable=False)\n    submittedByUserId = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=False)\n    comment = Column(String, nullable=True)",
+        "detail": "app.modules.submissions.submissionForModule.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmissionStatusEnum",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForProject.models",
+        "description": "app.modules.submissions.submissionForProject.models",
+        "peekOfCode": "class SubmissionStatusEnum(str, enum.Enum):\n    started = \"started\"\n    pending = \"pending\"\n    approved = \"approved\"\n    rejected = \"rejected\"\nclass SubmittedViaEnum(str, enum.Enum):\n    user = \"user\"\n    team = \"team\"\nclass SubmissionForProject(Base):\n    __tablename__ = \"submissionForProjects\"",
+        "detail": "app.modules.submissions.submissionForProject.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmittedViaEnum",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForProject.models",
+        "description": "app.modules.submissions.submissionForProject.models",
+        "peekOfCode": "class SubmittedViaEnum(str, enum.Enum):\n    user = \"user\"\n    team = \"team\"\nclass SubmissionForProject(Base):\n    __tablename__ = \"submissionForProjects\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    user = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=True)\n    # team = Column(Integer, ForeignKey(\"teams.id\", ondelete=\"CASCADE\"), nullable=True)\n    submittedVia = Column(Enum(SubmittedViaEnum), nullable=False)",
+        "detail": "app.modules.submissions.submissionForProject.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmissionForProject",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForProject.models",
+        "description": "app.modules.submissions.submissionForProject.models",
+        "peekOfCode": "class SubmissionForProject(Base):\n    __tablename__ = \"submissionForProjects\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    user = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=True)\n    # team = Column(Integer, ForeignKey(\"teams.id\", ondelete=\"CASCADE\"), nullable=True)\n    submittedVia = Column(Enum(SubmittedViaEnum), nullable=False)\n    submittedByUserId = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=False)\n    comment = Column(String, nullable=True)\n    status = Column(Enum(SubmissionStatusEnum), default=SubmissionStatusEnum.started, nullable=False)",
+        "detail": "app.modules.submissions.submissionForProject.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmissionTypeEnum",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForSubmittal.models",
+        "description": "app.modules.submissions.submissionForSubmittal.models",
+        "peekOfCode": "class SubmissionTypeEnum(str, enum.Enum):\n    text = \"text\"\n    link = \"link\"\n    file = \"file\"\nclass SubmittedViaEnum(str, enum.Enum):\n    user = \"user\"\n    team = \"team\"\nclass SubmissionForSubmittal(Base):\n    __tablename__ = \"submissionForSubmittals\"\n    id = Column(Integer, primary_key=True, index=True)",
+        "detail": "app.modules.submissions.submissionForSubmittal.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmittedViaEnum",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForSubmittal.models",
+        "description": "app.modules.submissions.submissionForSubmittal.models",
+        "peekOfCode": "class SubmittedViaEnum(str, enum.Enum):\n    user = \"user\"\n    team = \"team\"\nclass SubmissionForSubmittal(Base):\n    __tablename__ = \"submissionForSubmittals\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    submittal = Column(Integer, ForeignKey(\"submittals.id\", ondelete=\"CASCADE\"), nullable=False)\n    type = Column(Enum(SubmissionTypeEnum), nullable=False)\n    text = Column(String, nullable=True)",
+        "detail": "app.modules.submissions.submissionForSubmittal.models",
+        "documentation": {}
+    },
+    {
+        "label": "SubmissionForSubmittal",
+        "kind": 6,
+        "importPath": "app.modules.submissions.submissionForSubmittal.models",
+        "description": "app.modules.submissions.submissionForSubmittal.models",
+        "peekOfCode": "class SubmissionForSubmittal(Base):\n    __tablename__ = \"submissionForSubmittals\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    submittal = Column(Integer, ForeignKey(\"submittals.id\", ondelete=\"CASCADE\"), nullable=False)\n    type = Column(Enum(SubmissionTypeEnum), nullable=False)\n    text = Column(String, nullable=True)\n    link = Column(String, nullable=True)\n    file = Column(String, nullable=True)\n    user = Column(Integer, ForeignKey(\"users.id\", ondelete=\"CASCADE\"), nullable=True)",
+        "detail": "app.modules.submissions.submissionForSubmittal.models",
         "documentation": {}
     },
     {
