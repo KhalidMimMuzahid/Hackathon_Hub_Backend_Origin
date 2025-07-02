@@ -1,5 +1,6 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, Text, Enum
+from sqlalchemy import Column, Integer, String, ForeignKey, Text, DateTime ,Enum
 from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
 from app.database import Base
 import enum
 
@@ -15,15 +16,18 @@ class Reward(Base):
     id = Column(Integer, primary_key=True, index=True)
 
     project = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    
     title = Column(String(255), nullable=False)
 
-    rewardFor = Column(Enum(RewardForEnum), nullable=False)
+
 
     photoUrl = Column(String(255), nullable=True)
     description = Column(Text, nullable=True)
-
+    rewardFor = Column(Enum(RewardForEnum), nullable=False)
     # Relationships
     project_ref = relationship("Project", backref="rewards")
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     def __repr__(self):
         return f"<Reward id={self.id} title={self.title} for={self.rewardFor}>"

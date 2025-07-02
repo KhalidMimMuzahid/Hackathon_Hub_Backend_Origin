@@ -1,5 +1,5 @@
 from sqlalchemy import (
-    Column, Integer, String, Text, Enum, Boolean
+    Column, Integer, String, Text, Enum, DateTime
 )
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.ext.declarative import declarative_base
@@ -33,8 +33,8 @@ class Project(Base):
     points = Column(Integer, nullable=False, default=0)
     keywords = Column(ARRAY(String), default=[])
     notePinnedForModules = Column(Text, nullable=True)
-    createdAt = Column(Text, server_default=func.now())
-    updatedAt = Column(Text, onupdate=func.now())
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     def __repr__(self):
         return f"<Project id={self.id} title={self.title}>"

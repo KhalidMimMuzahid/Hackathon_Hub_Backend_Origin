@@ -1,5 +1,6 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, Enum, Text
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Enum, Text
 from sqlalchemy.orm import relationship
+from sqlalchemy.sql import func
 from app.database import Base
 import enum
 
@@ -51,6 +52,10 @@ class Achievement(Base):
     project_ref = relationship("Project", backref="achievements")
     r_03_module_ref = relationship("Module", foreign_keys=[r_03_module], lazy="joined")
     r_06_module_ref = relationship("Module", foreign_keys=[r_06_module], lazy="joined")
+
+
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     def __repr__(self):
         return f"<Achievement id={self.id} title={self.title} rule={self.rule}>"

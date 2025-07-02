@@ -35,6 +35,8 @@ class User(Base):
     # userSkills
     # userBadges
     # userInterests
+    # createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    # updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
 
     def __repr__(self):

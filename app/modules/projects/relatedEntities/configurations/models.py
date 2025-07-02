@@ -1,6 +1,7 @@
-from sqlalchemy import Column, Integer, Boolean, Enum, ForeignKey
+from sqlalchemy import Column, Integer, Boolean, DateTime, Enum, ForeignKey
 from sqlalchemy.orm import relationship
 from app.database import Base
+from sqlalchemy.sql import func
 import enum
 
 # Enum for point share options
@@ -27,6 +28,9 @@ class Configuration(Base):
 
     # Optional: Relationship to Project
     project_ref = relationship("Project", backref="configuration", uselist=False)
+    
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     def __repr__(self):
         return f"<Configuration id={self.id} project={self.project} team={self.team} pointShare={self.pointShare}>"

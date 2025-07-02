@@ -21,5 +21,8 @@ class Arrangement(Base):
     # Optional: Relationship with Project
     project_ref = relationship("Project", backref="arrangements")
 
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
+
     def __repr__(self):
         return f"<Arrangement id={self.id} project={self.project} location={self.eventLocation}>"
