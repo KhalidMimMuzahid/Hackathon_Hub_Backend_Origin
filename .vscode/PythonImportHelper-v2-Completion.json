@@ -16,6 +16,54 @@
         "documentation": {}
     },
     {
+        "label": "Sequence",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Union",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Sequence",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Union",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Sequence",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Union",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "List",
         "importPath": "typing",
         "description": "typing",
@@ -333,6 +381,30 @@
         "description": "typing",
         "isExtraImport": true,
         "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "op",
+        "importPath": "alembic",
+        "description": "alembic",
+        "isExtraImport": true,
+        "detail": "alembic",
+        "documentation": {}
+    },
+    {
+        "label": "op",
+        "importPath": "alembic",
+        "description": "alembic",
+        "isExtraImport": true,
+        "detail": "alembic",
+        "documentation": {}
+    },
+    {
+        "label": "op",
+        "importPath": "alembic",
+        "description": "alembic",
+        "isExtraImport": true,
+        "detail": "alembic",
         "documentation": {}
     },
     {
@@ -1401,6 +1473,15 @@
         "documentation": {}
     },
     {
+        "label": "os,",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os.",
+        "description": "os.",
+        "detail": "os.",
+        "documentation": {}
+    },
+    {
         "label": "fileConfig",
         "importPath": "logging.config",
         "description": "logging.config",
@@ -1409,24 +1490,6 @@
         "documentation": {}
     },
     {
-        "label": "os",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "os",
-        "description": "os",
-        "detail": "os",
-        "documentation": {}
-    },
-    {
-        "label": "sys",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "sys",
-        "description": "sys",
-        "detail": "sys",
-        "documentation": {}
-    },
-    {
         "label": "Base",
         "importPath": "app.database",
         "description": "app.database",
@@ -1460,6 +1523,14 @@
     },
     {
         "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
         "importPath": "app.database",
         "description": "app.database",
         "isExtraImport": true,
@@ -1656,54 +1727,6 @@
         "description": "app.database",
         "isExtraImport": true,
         "detail": "app.database",
-        "documentation": {}
-    },
-    {
-        "label": "User",
-        "importPath": "app.modules.users.models",
-        "description": "app.modules.users.models",
-        "isExtraImport": true,
-        "detail": "app.modules.users.models",
-        "documentation": {}
-    },
-    {
-        "label": "User",
-        "importPath": "app.modules.users.models",
-        "description": "app.modules.users.models",
-        "isExtraImport": true,
-        "detail": "app.modules.users.models",
-        "documentation": {}
-    },
-    {
-        "label": "User",
-        "importPath": "app.modules.users.models",
-        "description": "app.modules.users.models",
-        "isExtraImport": true,
-        "detail": "app.modules.users.models",
-        "documentation": {}
-    },
-    {
-        "label": "User",
-        "importPath": "app.modules.users.models",
-        "description": "app.modules.users.models",
-        "isExtraImport": true,
-        "detail": "app.modules.users.models",
-        "documentation": {}
-    },
-    {
-        "label": "File",
-        "importPath": "app.modules.files.models",
-        "description": "app.modules.files.models",
-        "isExtraImport": true,
-        "detail": "app.modules.files.models",
-        "documentation": {}
-    },
-    {
-        "label": "File",
-        "importPath": "app.modules.files.models",
-        "description": "app.modules.files.models",
-        "isExtraImport": true,
-        "detail": "app.modules.files.models",
         "documentation": {}
     },
     {
@@ -2124,6 +2147,15 @@
         "documentation": {}
     },
     {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
         "label": "decode_access_token",
         "importPath": "app.utils.manage_auth",
         "description": "app.utils.manage_auth",
@@ -2371,6 +2403,39 @@
         "importPath": "strawberry",
         "description": "strawberry",
         "detail": "strawberry",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.users.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.users.models",
+        "description": "app.modules.users.models",
+        "detail": "app.modules.users.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "app.modules.users.models",
+        "description": "app.modules.users.models",
+        "isExtraImport": true,
+        "detail": "app.modules.users.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "app.modules.users.models",
+        "description": "app.modules.users.models",
+        "isExtraImport": true,
+        "detail": "app.modules.users.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "app.modules.users.models",
+        "description": "app.modules.users.models",
+        "isExtraImport": true,
+        "detail": "app.modules.users.models",
         "documentation": {}
     },
     {
@@ -2968,6 +3033,23 @@
         "documentation": {}
     },
     {
+        "label": "app.modules.files.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.files.models",
+        "description": "app.modules.files.models",
+        "detail": "app.modules.files.models",
+        "documentation": {}
+    },
+    {
+        "label": "File",
+        "importPath": "app.modules.files.models",
+        "description": "app.modules.files.models",
+        "isExtraImport": true,
+        "detail": "app.modules.files.models",
+        "documentation": {}
+    },
+    {
         "label": "base64",
         "kind": 6,
         "isExtraImport": true,
@@ -3034,14 +3116,6 @@
     },
     {
         "label": "relationship",
-        "importPath": "sqlalchemy.orm",
-        "description": "sqlalchemy.orm",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.orm",
-        "documentation": {}
-    },
-    {
-        "label": "declarative_base",
         "importPath": "sqlalchemy.orm",
         "description": "sqlalchemy.orm",
         "isExtraImport": true,
@@ -3126,14 +3200,6 @@
         "description": "sqlalchemy.orm",
         "isExtraImport": true,
         "detail": "sqlalchemy.orm",
-        "documentation": {}
-    },
-    {
-        "label": "declarative_base",
-        "importPath": "sqlalchemy.ext.declarative",
-        "description": "sqlalchemy.ext.declarative",
-        "isExtraImport": true,
-        "detail": "sqlalchemy.ext.declarative",
         "documentation": {}
     },
     {
@@ -3440,6 +3506,87 @@
         "documentation": {}
     },
     {
+        "label": "app.modules.projects.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.arrangements.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.arrangements.models",
+        "description": "app.modules.projects.relatedEntities.arrangements.models",
+        "detail": "app.modules.projects.relatedEntities.arrangements.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.configurations.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.configurations.models",
+        "description": "app.modules.projects.relatedEntities.configurations.models",
+        "detail": "app.modules.projects.relatedEntities.configurations.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.rewards.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.rewards.models",
+        "description": "app.modules.projects.relatedEntities.rewards.models",
+        "detail": "app.modules.projects.relatedEntities.rewards.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.achievements.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.achievements.models",
+        "description": "app.modules.projects.relatedEntities.achievements.models",
+        "detail": "app.modules.projects.relatedEntities.achievements.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.modules.relatedEntities.standard.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.modules.relatedEntities.standard.models",
+        "description": "app.modules.projects.relatedEntities.modules.relatedEntities.standard.models",
+        "detail": "app.modules.projects.relatedEntities.modules.relatedEntities.standard.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
+        "description": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
+        "detail": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
+        "description": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
+        "detail": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.modules.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.modules.models",
+        "description": "app.modules.projects.relatedEntities.modules.models",
+        "detail": "app.modules.projects.relatedEntities.modules.models",
+        "documentation": {}
+    },
+    {
         "label": "CORSMiddleware",
         "importPath": "fastapi.middleware.cors",
         "description": "fastapi.middleware.cors",
@@ -3474,19 +3621,73 @@
     {
         "label": "upgrade",
         "kind": 2,
-        "importPath": "alembic.versions.8e99c4d29842_add_files_table_for_blob_storage",
-        "description": "alembic.versions.8e99c4d29842_add_files_table_for_blob_storage",
-        "peekOfCode": "def upgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.add_column('files', sa.Column('file', sa.LargeBinary(), nullable=True))\n    op.add_column('files', sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=True))\n    op.alter_column('files', 'id',\n               existing_type=sa.INTEGER(),\n               type_=sa.UUID(),\n               existing_nullable=False)\n    op.drop_constraint('files_stored_filename_key', 'files', type_='unique')\n    op.drop_index('ix_files_id', table_name='files')",
-        "detail": "alembic.versions.8e99c4d29842_add_files_table_for_blob_storage",
+        "importPath": "alembic.versions.04c91c9b5451_",
+        "description": "alembic.versions.04c91c9b5451_",
+        "peekOfCode": "def upgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###\ndef downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###",
+        "detail": "alembic.versions.04c91c9b5451_",
         "documentation": {}
     },
     {
         "label": "downgrade",
         "kind": 2,
-        "importPath": "alembic.versions.8e99c4d29842_add_files_table_for_blob_storage",
-        "description": "alembic.versions.8e99c4d29842_add_files_table_for_blob_storage",
-        "peekOfCode": "def downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.alter_column('users', 'userName',\n               existing_type=sa.String(length=20),\n               type_=sa.VARCHAR(length=50),\n               existing_nullable=False)\n    op.add_column('files', sa.Column('mime_type', sa.VARCHAR(length=100), autoincrement=False, nullable=False))\n    op.add_column('files', sa.Column('file_size', sa.BIGINT(), autoincrement=False, nullable=False))\n    op.add_column('files', sa.Column('stored_filename', sa.VARCHAR(length=255), autoincrement=False, nullable=False))\n    op.add_column('files', sa.Column('file_extension', sa.VARCHAR(length=10), autoincrement=False, nullable=False))",
-        "detail": "alembic.versions.8e99c4d29842_add_files_table_for_blob_storage",
+        "importPath": "alembic.versions.04c91c9b5451_",
+        "description": "alembic.versions.04c91c9b5451_",
+        "peekOfCode": "def downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###",
+        "detail": "alembic.versions.04c91c9b5451_",
+        "documentation": {}
+    },
+    {
+        "label": "upgrade",
+        "kind": 2,
+        "importPath": "alembic.versions.2a688fccd9e9_sync_all_project_user_models",
+        "description": "alembic.versions.2a688fccd9e9_sync_all_project_user_models",
+        "peekOfCode": "def upgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###\ndef downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###",
+        "detail": "alembic.versions.2a688fccd9e9_sync_all_project_user_models",
+        "documentation": {}
+    },
+    {
+        "label": "downgrade",
+        "kind": 2,
+        "importPath": "alembic.versions.2a688fccd9e9_sync_all_project_user_models",
+        "description": "alembic.versions.2a688fccd9e9_sync_all_project_user_models",
+        "peekOfCode": "def downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###",
+        "detail": "alembic.versions.2a688fccd9e9_sync_all_project_user_models",
+        "documentation": {}
+    },
+    {
+        "label": "upgrade",
+        "kind": 2,
+        "importPath": "alembic.versions.39ed850f3f5f_",
+        "description": "alembic.versions.39ed850f3f5f_",
+        "peekOfCode": "def upgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###\ndef downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###",
+        "detail": "alembic.versions.39ed850f3f5f_",
+        "documentation": {}
+    },
+    {
+        "label": "downgrade",
+        "kind": 2,
+        "importPath": "alembic.versions.39ed850f3f5f_",
+        "description": "alembic.versions.39ed850f3f5f_",
+        "peekOfCode": "def downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###",
+        "detail": "alembic.versions.39ed850f3f5f_",
+        "documentation": {}
+    },
+    {
+        "label": "upgrade",
+        "kind": 2,
+        "importPath": "alembic.versions.ed09a73e5130_sync_all_project_user_models",
+        "description": "alembic.versions.ed09a73e5130_sync_all_project_user_models",
+        "peekOfCode": "def upgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.create_table('projects',\n    sa.Column('id', sa.Integer(), nullable=False),\n    sa.Column('title', sa.String(length=255), nullable=False),\n    sa.Column('description', sa.Text(), nullable=False),\n    sa.Column('photoUrl', sa.String(length=255), nullable=True),\n    sa.Column('category', sa.String(length=100), nullable=False),\n    sa.Column('supportEmail', sa.String(length=100), nullable=False),\n    sa.Column('privacy', sa.Enum('public', 'private', name='projectprivacy'), nullable=False),",
+        "detail": "alembic.versions.ed09a73e5130_sync_all_project_user_models",
+        "documentation": {}
+    },
+    {
+        "label": "downgrade",
+        "kind": 2,
+        "importPath": "alembic.versions.ed09a73e5130_sync_all_project_user_models",
+        "description": "alembic.versions.ed09a73e5130_sync_all_project_user_models",
+        "peekOfCode": "def downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    op.drop_index(op.f('ix_submittals_id'), table_name='submittals')\n    op.drop_table('submittals')\n    op.drop_index(op.f('ix_standards_id'), table_name='standards')\n    op.drop_table('standards')\n    op.drop_index(op.f('ix_requirements_id'), table_name='requirements')\n    op.drop_table('requirements')\n    op.drop_index(op.f('ix_achievements_id'), table_name='achievements')\n    op.drop_table('achievements')",
+        "detail": "alembic.versions.ed09a73e5130_sync_all_project_user_models",
         "documentation": {}
     },
     {
@@ -3494,7 +3695,7 @@
         "kind": 2,
         "importPath": "alembic.env",
         "description": "alembic.env",
-        "peekOfCode": "def run_migrations_offline() -> None:\n    \"\"\"Run migrations in 'offline' mode.\n    This configures the context with just a URL\n    and not an Engine, though an Engine is acceptable\n    here as well.  By skipping the Engine creation\n    we don't even need a DBAPI to be available.\n    Calls to context.execute() here emit the given string to the\n    script output.\n    \"\"\"\n    url = config.get_main_option(\"sqlalchemy.url\")",
+        "peekOfCode": "def run_migrations_offline():\n    url = config.get_main_option(\"sqlalchemy.url\")\n    context.configure(\n        url=url, target_metadata=target_metadata,\n        literal_binds=True, dialect_opts={\"paramstyle\": \"named\"}\n    )\n    with context.begin_transaction():\n        context.run_migrations()\ndef run_migrations_online():\n    connectable = engine_from_config(",
         "detail": "alembic.env",
         "documentation": {}
     },
@@ -3503,7 +3704,16 @@
         "kind": 2,
         "importPath": "alembic.env",
         "description": "alembic.env",
-        "peekOfCode": "def run_migrations_online() -> None:\n    \"\"\"Run migrations in 'online' mode.\n    In this scenario we need to create an Engine\n    and associate a connection with the context.\n    \"\"\"\n    connectable = engine_from_config(\n        config.get_section(config.config_ini_section, {}),\n        prefix=\"sqlalchemy.\",\n        poolclass=pool.NullPool,\n    )",
+        "peekOfCode": "def run_migrations_online():\n    connectable = engine_from_config(\n        config.get_section(config.config_ini_section),\n        prefix=\"sqlalchemy.\", poolclass=pool.NullPool\n    )\n    with connectable.connect() as conn:\n        context.configure(connection=conn, target_metadata=target_metadata)\n        with context.begin_transaction():\n            context.run_migrations()\nif context.is_offline_mode():",
+        "detail": "alembic.env",
+        "documentation": {}
+    },
+    {
+        "label": "sync_url",
+        "kind": 5,
+        "importPath": "alembic.env",
+        "description": "alembic.env",
+        "peekOfCode": "sync_url = f\"postgresql://{Config.DB_USER}:{Config.DB_PASS}@{Config.DB_HOST}:{Config.DB_PORT}/{Config.DB_NAME}\"\nconfig = context.config\nconfig.set_main_option(\"sqlalchemy.url\", sync_url)\n# logging\nif config.config_file_name is not None:\n    fileConfig(config.config_file_name)\ntarget_metadata = Base.metadata\ndef run_migrations_offline():\n    url = config.get_main_option(\"sqlalchemy.url\")\n    context.configure(",
         "detail": "alembic.env",
         "documentation": {}
     },
@@ -3512,16 +3722,7 @@
         "kind": 5,
         "importPath": "alembic.env",
         "description": "alembic.env",
-        "peekOfCode": "config = context.config\n# Set the database URL from environment variable (sync version for alembic)\nfrom app.config import Config\nsync_database_url = (\n    f\"postgresql://\"\n    f\"{Config.DB_USER}:\"\n    f\"{Config.DB_PASS}@\"\n    f\"{Config.DB_HOST}:\"\n    f\"{Config.DB_PORT}/\"\n    f\"{Config.DB_NAME}\"",
-        "detail": "alembic.env",
-        "documentation": {}
-    },
-    {
-        "label": "sync_database_url",
-        "kind": 5,
-        "importPath": "alembic.env",
-        "description": "alembic.env",
-        "peekOfCode": "sync_database_url = (\n    f\"postgresql://\"\n    f\"{Config.DB_USER}:\"\n    f\"{Config.DB_PASS}@\"\n    f\"{Config.DB_HOST}:\"\n    f\"{Config.DB_PORT}/\"\n    f\"{Config.DB_NAME}\"\n)\nconfig.set_main_option(\"sqlalchemy.url\", sync_database_url)\n# Interpret the config file for Python logging.",
+        "peekOfCode": "config = context.config\nconfig.set_main_option(\"sqlalchemy.url\", sync_url)\n# logging\nif config.config_file_name is not None:\n    fileConfig(config.config_file_name)\ntarget_metadata = Base.metadata\ndef run_migrations_offline():\n    url = config.get_main_option(\"sqlalchemy.url\")\n    context.configure(\n        url=url, target_metadata=target_metadata,",
         "detail": "alembic.env",
         "documentation": {}
     },
@@ -3530,7 +3731,7 @@
         "kind": 5,
         "importPath": "alembic.env",
         "description": "alembic.env",
-        "peekOfCode": "target_metadata = Base.metadata\n# other values from the config, defined by the needs of env.py,\n# can be acquired:\n# my_important_option = config.get_main_option(\"my_important_option\")\n# ... etc.\ndef run_migrations_offline() -> None:\n    \"\"\"Run migrations in 'offline' mode.\n    This configures the context with just a URL\n    and not an Engine, though an Engine is acceptable\n    here as well.  By skipping the Engine creation",
+        "peekOfCode": "target_metadata = Base.metadata\ndef run_migrations_offline():\n    url = config.get_main_option(\"sqlalchemy.url\")\n    context.configure(\n        url=url, target_metadata=target_metadata,\n        literal_binds=True, dialect_opts={\"paramstyle\": \"named\"}\n    )\n    with context.begin_transaction():\n        context.run_migrations()\ndef run_migrations_online():",
         "detail": "alembic.env",
         "documentation": {}
     },
@@ -4273,15 +4474,6 @@
         "documentation": {}
     },
     {
-        "label": "Base",
-        "kind": 5,
-        "importPath": "app.modules.projects.models",
-        "description": "app.modules.projects.models",
-        "peekOfCode": "Base = declarative_base()\n# Enums\nclass ProjectPrivacy(enum.Enum):\n    public = \"public\"\n    private = \"private\"\nclass DifficultyLevel(enum.Enum):\n    easy = \"easy\"\n    medium = \"medium\"\n    hard = \"hard\"\nclass Project(Base):",
-        "detail": "app.modules.projects.models",
-        "documentation": {}
-    },
-    {
         "label": "SubmittedViaEnum",
         "kind": 6,
         "importPath": "app.modules.submissions.submissionForModule.models",
@@ -4718,7 +4910,7 @@
         "kind": 5,
         "importPath": "app.database",
         "description": "app.database",
-        "peekOfCode": "engine = create_async_engine(DATABASE_URL, echo=True)\nasync_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\n# async def close_db():\n#     await engine.dispose()\nasync def get_db():",
+        "peekOfCode": "engine = create_async_engine(DATABASE_URL, echo=True)\nasync_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\n# 3) import all your models *here*, so that they attach to Base.metadata\nimport app.modules.projects.models\nimport app.modules.users.models\nimport app.modules.files.models\nimport app.modules.projects.relatedEntities.arrangements.models\nimport app.modules.projects.relatedEntities.configurations.models\nimport app.modules.projects.relatedEntities.rewards.models",
         "detail": "app.database",
         "documentation": {}
     },
@@ -4727,7 +4919,7 @@
         "kind": 5,
         "importPath": "app.database",
         "description": "app.database",
-        "peekOfCode": "async_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\n# async def close_db():\n#     await engine.dispose()\nasync def get_db():\n    async with async_session() as session:",
+        "peekOfCode": "async_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)\nBase = declarative_base()\n# 3) import all your models *here*, so that they attach to Base.metadata\nimport app.modules.projects.models\nimport app.modules.users.models\nimport app.modules.files.models\nimport app.modules.projects.relatedEntities.arrangements.models\nimport app.modules.projects.relatedEntities.configurations.models\nimport app.modules.projects.relatedEntities.rewards.models\nimport app.modules.projects.relatedEntities.achievements.models",
         "detail": "app.database",
         "documentation": {}
     },
@@ -4736,7 +4928,7 @@
         "kind": 5,
         "importPath": "app.database",
         "description": "app.database",
-        "peekOfCode": "Base = declarative_base()\nasync def init_db():\n    async with engine.begin() as conn:\n        # This will create all tables which do not yet exist.\n        await conn.run_sync(Base.metadata.create_all)\n# async def close_db():\n#     await engine.dispose()\nasync def get_db():\n    async with async_session() as session:\n        yield session",
+        "peekOfCode": "Base = declarative_base()\n# 3) import all your models *here*, so that they attach to Base.metadata\nimport app.modules.projects.models\nimport app.modules.users.models\nimport app.modules.files.models\nimport app.modules.projects.relatedEntities.arrangements.models\nimport app.modules.projects.relatedEntities.configurations.models\nimport app.modules.projects.relatedEntities.rewards.models\nimport app.modules.projects.relatedEntities.achievements.models\nimport app.modules.projects.relatedEntities.modules.relatedEntities.standard.models",
         "detail": "app.database",
         "documentation": {}
     },

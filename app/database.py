@@ -27,6 +27,18 @@ engine = create_async_engine(DATABASE_URL, echo=True)
 async_session = sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
 Base = declarative_base()
 
+# 3) import all your models *here*, so that they attach to Base.metadata
+import app.modules.projects.models
+import app.modules.users.models
+import app.modules.files.models
+import app.modules.projects.relatedEntities.arrangements.models
+import app.modules.projects.relatedEntities.configurations.models
+import app.modules.projects.relatedEntities.rewards.models
+import app.modules.projects.relatedEntities.achievements.models
+import app.modules.projects.relatedEntities.modules.relatedEntities.standard.models
+import app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models
+import app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models
+import app.modules.projects.relatedEntities.modules.models
 
 
 async def init_db():

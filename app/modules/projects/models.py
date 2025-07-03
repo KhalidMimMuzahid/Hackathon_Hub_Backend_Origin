@@ -2,13 +2,11 @@ from sqlalchemy import (
     Column, Integer, String, Text, Enum, ForeignKey, DateTime
 )
 from sqlalchemy.dialects.postgresql import ARRAY
-from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.sql import func
-from sqlalchemy.orm import declarative_base
 from sqlalchemy.orm import relationship
+from app.database import Base
 import enum
 
-Base = declarative_base()
 
 # Enums
 class ProjectPrivacy(enum.Enum):
