@@ -1,10 +1,11 @@
 from sqlalchemy import (
-    Column, Integer, String, Text, Enum, DateTime
+    Column, Integer, String, Text, Enum, ForeignKey, DateTime
 )
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.sql import func
 from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import relationship
 import enum
 
 Base = declarative_base()
@@ -33,8 +34,20 @@ class Project(Base):
     points = Column(Integer, nullable=False, default=0)
     keywords = Column(ARRAY(String), default=[])
     notePinnedForModules = Column(Text, nullable=True)
+    createdByUserId = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     createdAt = Column(DateTime(timezone=True), server_default=func.now())
     updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
+
+
+    # Relationship 
+    createdBy = relationship("User", back_populates="projects")
+
+    #Reverse Relationship
+    modules = relationship("Module", back_populates="project", cascade="all, delete")
+    achievements = relationship("Achievement", back_populates="project", cascade="all, delete")
+    arrangements = relationship("Arrangement", back_populates="project", cascade="all, delete-orphan")
+    configuration = relationship("Configuration", back_populates="project", uselist=False, cascade="all, delete-orphan")
+    rewards = relationship("Reward", back_populates="project", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f"<Project id={self.id} title={self.title}>"

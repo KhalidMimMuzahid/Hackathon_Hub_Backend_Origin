@@ -24,13 +24,12 @@ class Achievement(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    project = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
     
     title = Column(String(255), nullable=False)
     photoUrl = Column(String(255), nullable=False)
     
-    descriptionBeforeUncocked = Column(Text, nullable=True)
-    descriptionAfterUncocked = Column(Text, nullable=True)
+    descriptionBeforeUnLocked = Column(Text, nullable=True)
+    descriptionAfterUnLocked = Column(Text, nullable=True)
     
     rule = Column(Enum(AchievementRuleEnum), nullable=False)
     achievementFor = Column(Enum(AchievementForEnum), nullable=False)
@@ -41,17 +40,22 @@ class Achievement(Base):
     r_02_totalModuleCompletion = Column(Integer, nullable=True)
 
     r_03_firstNthPlayer = Column(Integer, nullable=True)
-    r_03_module = Column(Integer, ForeignKey("modules.id"), nullable=True)
+    r_03_moduleId = Column(Integer, ForeignKey("modules.id"), nullable=True)
 
     r_04_firstNthPlayer = Column(Integer, nullable=True)
 
     r_06_minPoint = Column(Integer, nullable=True)
-    r_06_module = Column(Integer, ForeignKey("modules.id"), nullable=True)
+    r_06_moduleId = Column(Integer, ForeignKey("modules.id"), nullable=True)
 
+
+    projectId = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    
     # Relationships
-    project_ref = relationship("Project", backref="achievements")
-    r_03_module_ref = relationship("Module", foreign_keys=[r_03_module], lazy="joined")
-    r_06_module_ref = relationship("Module", foreign_keys=[r_06_module], lazy="joined")
+    project = relationship("Project", back_populates="achievements")
+    r_03_module = relationship("Module", foreign_keys=[r_03_moduleId], back_populates="r_03_achievements", lazy="joined")
+    r_06_module = relationship("Module", foreign_keys=[r_06_moduleId], back_populates="r_06_achievements", lazy="joined")
+
+
 
 
     createdAt = Column(DateTime(timezone=True), server_default=func.now())

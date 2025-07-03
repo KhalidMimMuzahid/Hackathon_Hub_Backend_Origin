@@ -14,7 +14,7 @@ class Configuration(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    project = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    projectId = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
     
     guestViewable = Column(Boolean, default=False)
     enabledDiscussion = Column(Boolean, default=False)
@@ -26,8 +26,9 @@ class Configuration(Base):
 
     pointShare = Column(Enum(PointShareType), default=PointShareType.individual)
 
-    # Optional: Relationship to Project
-    project_ref = relationship("Project", backref="configuration", uselist=False)
+    # Relationship
+    project = relationship("Project", back_populates="configuration")
+
     
     createdAt = Column(DateTime(timezone=True), server_default=func.now())
     updatedAt = Column(DateTime(timezone=True), onupdate=func.now())

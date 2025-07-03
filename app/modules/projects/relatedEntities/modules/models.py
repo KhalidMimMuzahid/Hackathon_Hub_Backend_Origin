@@ -17,7 +17,7 @@ class Module(Base):
     __tablename__ = "modules"
 
     id = Column(Integer, primary_key=True, index=True)
-    project = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    projectId = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
 
     title = Column(String, nullable=False)
     description = Column(String, nullable=True)
@@ -33,8 +33,16 @@ class Module(Base):
     has_locked = Column(Boolean, default=False)
     message_to_show_after_completion = Column(String, nullable=True)
 
-    # Optional: Establish a relationship if needed
-    project = relationship("Project", back_populates="modules")  # Make sure Project model has `modules = relationship(...)`
-    
+    # Relationships 
+    project = relationship("Project", back_populates="modules")
+    r_03_achievements = relationship("Achievement", foreign_keys="Achievement.r_03_moduleId", back_populates="r_03_module", cascade="all, delete")
+    r_06_achievements = relationship("Achievement", foreign_keys="Achievement.r_06_moduleId", back_populates="r_06_module", cascade="all, delete")
+
+    #Reverse Relationship
+    requirements = relationship("Requirement",back_populates="module",cascade="all, delete-orphan")
+    submittals = relationship("Submittal", back_populates="module", cascade="all, delete-orphan")
+    standard = relationship("Standard",back_populates="module",uselist=False,cascade="all, delete-orphan")
+
+
     createdAt = Column(DateTime(timezone=True), server_default=func.now())
     updatedAt = Column(DateTime(timezone=True), onupdate=func.now())

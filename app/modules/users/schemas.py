@@ -10,7 +10,7 @@ class UserRoleEnum(str, Enum):
 
 class ProfilePrivacyEnum(str, Enum):
     public = "public"
-    loggedin_user = "loggedin_user"
+    private = "private"
 
 class UserCreateRequest(BaseModel):
     phone :str

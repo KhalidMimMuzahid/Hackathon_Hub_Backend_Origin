@@ -15,7 +15,7 @@ class Reward(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    project = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    projectId = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
     
     title = Column(String(255), nullable=False)
 
@@ -24,8 +24,11 @@ class Reward(Base):
     photoUrl = Column(String(255), nullable=True)
     description = Column(Text, nullable=True)
     rewardFor = Column(Enum(RewardForEnum), nullable=False)
+
     # Relationships
-    project_ref = relationship("Project", backref="rewards")
+    project = relationship("Project", back_populates="rewards")
+
+
     createdAt = Column(DateTime(timezone=True), server_default=func.now())
     updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 

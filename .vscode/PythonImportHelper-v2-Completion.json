@@ -1025,6 +1025,14 @@
         "documentation": {}
     },
     {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
         "label": "DateTime",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
@@ -1314,6 +1322,14 @@
     },
     {
         "label": "Boolean",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
         "isExtraImport": true,
@@ -2832,6 +2848,14 @@
         "documentation": {}
     },
     {
+        "label": "func",
+        "importPath": "sqlalchemy.sql",
+        "description": "sqlalchemy.sql",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.sql",
+        "documentation": {}
+    },
+    {
         "label": "UUID",
         "importPath": "sqlalchemy.dialects.postgresql",
         "description": "sqlalchemy.dialects.postgresql",
@@ -3010,6 +3034,14 @@
     },
     {
         "label": "declarative_base",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "relationship",
         "importPath": "sqlalchemy.orm",
         "description": "sqlalchemy.orm",
         "isExtraImport": true,
@@ -4084,7 +4116,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.achievements.models",
         "description": "app.modules.projects.relatedEntities.achievements.models",
-        "peekOfCode": "class AchievementForEnum(str, enum.Enum):\n    individual = \"individual\"\n    team = \"team\"\nclass Achievement(Base):\n    __tablename__ = \"achievements\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=False)\n    descriptionBeforeUncocked = Column(Text, nullable=True)",
+        "peekOfCode": "class AchievementForEnum(str, enum.Enum):\n    individual = \"individual\"\n    team = \"team\"\nclass Achievement(Base):\n    __tablename__ = \"achievements\"\n    id = Column(Integer, primary_key=True, index=True)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=False)\n    descriptionBeforeUnLocked = Column(Text, nullable=True)\n    descriptionAfterUnLocked = Column(Text, nullable=True)",
         "detail": "app.modules.projects.relatedEntities.achievements.models",
         "documentation": {}
     },
@@ -4093,7 +4125,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.achievements.models",
         "description": "app.modules.projects.relatedEntities.achievements.models",
-        "peekOfCode": "class Achievement(Base):\n    __tablename__ = \"achievements\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=False)\n    descriptionBeforeUncocked = Column(Text, nullable=True)\n    descriptionAfterUncocked = Column(Text, nullable=True)\n    rule = Column(Enum(AchievementRuleEnum), nullable=False)\n    achievementFor = Column(Enum(AchievementForEnum), nullable=False)",
+        "peekOfCode": "class Achievement(Base):\n    __tablename__ = \"achievements\"\n    id = Column(Integer, primary_key=True, index=True)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=False)\n    descriptionBeforeUnLocked = Column(Text, nullable=True)\n    descriptionAfterUnLocked = Column(Text, nullable=True)\n    rule = Column(Enum(AchievementRuleEnum), nullable=False)\n    achievementFor = Column(Enum(AchievementForEnum), nullable=False)\n    # Rule-specific fields",
         "detail": "app.modules.projects.relatedEntities.achievements.models",
         "documentation": {}
     },
@@ -4102,7 +4134,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.arrangements.models",
         "description": "app.modules.projects.relatedEntities.arrangements.models",
-        "peekOfCode": "class Arrangement(Base):\n    __tablename__ = \"arrangements\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    eventStartsOn = Column(DateTime, nullable=False)\n    eventEndsOn = Column(DateTime, nullable=False)\n    eventLocation = Column(String(255), nullable=False)\n    latitude = Column(Integer, nullable=True)\n    longitude = Column(Integer, nullable=True)\n    publishedOn = Column(DateTime, server_default=func.now())",
+        "peekOfCode": "class Arrangement(Base):\n    __tablename__ = \"arrangements\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    eventStartsOn = Column(DateTime, nullable=False)\n    eventEndsOn = Column(DateTime, nullable=False)\n    eventLocation = Column(String(255), nullable=False)\n    latitude = Column(Integer, nullable=True)\n    longitude = Column(Integer, nullable=True)\n    publishedOn = Column(DateTime, server_default=func.now())",
         "detail": "app.modules.projects.relatedEntities.arrangements.models",
         "documentation": {}
     },
@@ -4111,7 +4143,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.configurations.models",
         "description": "app.modules.projects.relatedEntities.configurations.models",
-        "peekOfCode": "class PointShareType(str, enum.Enum):\n    individual = \"individual\"\n    shared = \"shared\"\nclass Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)",
+        "peekOfCode": "class PointShareType(str, enum.Enum):\n    individual = \"individual\"\n    shared = \"shared\"\nclass Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)",
         "detail": "app.modules.projects.relatedEntities.configurations.models",
         "documentation": {}
     },
@@ -4120,7 +4152,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.configurations.models",
         "description": "app.modules.projects.relatedEntities.configurations.models",
-        "peekOfCode": "class Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)\n    team = Column(Boolean, default=False)\n    teamSizeMin = Column(Integer, nullable=True)\n    teamSizeMax = Column(Integer, nullable=True)",
+        "peekOfCode": "class Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)\n    team = Column(Boolean, default=False)\n    teamSizeMin = Column(Integer, nullable=True)\n    teamSizeMax = Column(Integer, nullable=True)",
         "detail": "app.modules.projects.relatedEntities.configurations.models",
         "documentation": {}
     },
@@ -4129,7 +4161,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
         "description": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
-        "peekOfCode": "class RequirementType(enum.Enum):\n    text = \"text\"\n    link = \"link\"\n    file = \"file\"\nclass Requirement(Base):\n    __tablename__ = \"requirements\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    requirement_no = Column(Integer, nullable=False)\n    title = Column(String, nullable=False)",
+        "peekOfCode": "class RequirementType(enum.Enum):\n    text = \"text\"\n    link = \"link\"\n    file = \"file\"\nclass Requirement(Base):\n    __tablename__ = \"requirements\"\n    id = Column(Integer, primary_key=True, index=True)\n    moduleId = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    requirement_no = Column(Integer, nullable=False)\n    title = Column(String, nullable=False)",
         "detail": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
         "documentation": {}
     },
@@ -4138,7 +4170,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
         "description": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
-        "peekOfCode": "class Requirement(Base):\n    __tablename__ = \"requirements\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    requirement_no = Column(Integer, nullable=False)\n    title = Column(String, nullable=False)\n    type = Column(Enum(RequirementType), nullable=False)\n    text = Column(String, nullable=True)\n    link = Column(String, nullable=True)\n    file = Column(String, nullable=True)",
+        "peekOfCode": "class Requirement(Base):\n    __tablename__ = \"requirements\"\n    id = Column(Integer, primary_key=True, index=True)\n    moduleId = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    requirement_no = Column(Integer, nullable=False)\n    title = Column(String, nullable=False)\n    type = Column(Enum(RequirementType), nullable=False)\n    text = Column(String, nullable=True)\n    link = Column(String, nullable=True)\n    file = Column(String, nullable=True)",
         "detail": "app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models",
         "documentation": {}
     },
@@ -4147,7 +4179,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.modules.relatedEntities.standard.models",
         "description": "app.modules.projects.relatedEntities.modules.relatedEntities.standard.models",
-        "peekOfCode": "class Standard(Base):\n    __tablename__ = \"standards\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String, nullable=False)\n    description = Column(String, nullable=True)\n    photo_url = Column(String, nullable=True)\n    # Relationship (optional, if you want bidirectional access)\n    module = relationship(\"Module\", back_populates=\"standards\")",
+        "peekOfCode": "class Standard(Base):\n    __tablename__ = \"standards\"\n    id = Column(Integer, primary_key=True, index=True)\n    moduleId = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String, nullable=False)\n    description = Column(String, nullable=True)\n    photo_url = Column(String, nullable=True)\n    # Relationship (optional, if you want bidirectional access)\n    module = relationship(\"Module\", back_populates=\"standard\")",
         "detail": "app.modules.projects.relatedEntities.modules.relatedEntities.standard.models",
         "documentation": {}
     },
@@ -4156,7 +4188,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
         "description": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
-        "peekOfCode": "class SubmittalType(enum.Enum):\n    text = \"text\"\n    link = \"link\"\n    file = \"file\"\nclass Submittal(Base):\n    __tablename__ = \"submittals\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    requirement_no = Column(Integer, nullable=False)\n    title = Column(String, nullable=False)",
+        "peekOfCode": "class SubmittalType(enum.Enum):\n    text = \"text\"\n    link = \"link\"\n    file = \"file\"\nclass Submittal(Base):\n    __tablename__ = \"submittals\"\n    id = Column(Integer, primary_key=True, index=True)\n    moduleId = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    requirement_no = Column(Integer, nullable=False)\n    title = Column(String, nullable=False)",
         "detail": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
         "documentation": {}
     },
@@ -4165,7 +4197,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
         "description": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
-        "peekOfCode": "class Submittal(Base):\n    __tablename__ = \"submittals\"\n    id = Column(Integer, primary_key=True, index=True)\n    module = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    requirement_no = Column(Integer, nullable=False)\n    title = Column(String, nullable=False)\n    type = Column(Enum(SubmittalType), nullable=False)\n    text = Column(String, nullable=True)\n    link = Column(String, nullable=True)\n    file = Column(String, nullable=True)",
+        "peekOfCode": "class Submittal(Base):\n    __tablename__ = \"submittals\"\n    id = Column(Integer, primary_key=True, index=True)\n    moduleId = Column(Integer, ForeignKey(\"modules.id\", ondelete=\"CASCADE\"), nullable=False)\n    requirement_no = Column(Integer, nullable=False)\n    title = Column(String, nullable=False)\n    type = Column(Enum(SubmittalType), nullable=False)\n    text = Column(String, nullable=True)\n    link = Column(String, nullable=True)\n    file = Column(String, nullable=True)",
         "detail": "app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models",
         "documentation": {}
     },
@@ -4174,7 +4206,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.modules.models",
         "description": "app.modules.projects.relatedEntities.modules.models",
-        "peekOfCode": "class ModuleCategory(str, enum.Enum):\n    standard = \"standard\"\n    quiz = \"quiz\"\n    polls = \"polls\"\nclass Module(Base):\n    __tablename__ = \"modules\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String, nullable=False)\n    description = Column(String, nullable=True)",
+        "peekOfCode": "class ModuleCategory(str, enum.Enum):\n    standard = \"standard\"\n    quiz = \"quiz\"\n    polls = \"polls\"\nclass Module(Base):\n    __tablename__ = \"modules\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String, nullable=False)\n    description = Column(String, nullable=True)",
         "detail": "app.modules.projects.relatedEntities.modules.models",
         "documentation": {}
     },
@@ -4183,7 +4215,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.modules.models",
         "description": "app.modules.projects.relatedEntities.modules.models",
-        "peekOfCode": "class Module(Base):\n    __tablename__ = \"modules\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String, nullable=False)\n    description = Column(String, nullable=True)\n    photo_url = Column(String, nullable=True)\n    category = Column(Enum(ModuleCategory), nullable=False)\n    points = Column(Integer, nullable=False)\n    published_on = Column(DateTime(timezone=True), server_default=func.now())",
+        "peekOfCode": "class Module(Base):\n    __tablename__ = \"modules\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String, nullable=False)\n    description = Column(String, nullable=True)\n    photo_url = Column(String, nullable=True)\n    category = Column(Enum(ModuleCategory), nullable=False)\n    points = Column(Integer, nullable=False)\n    published_on = Column(DateTime(timezone=True), server_default=func.now())",
         "detail": "app.modules.projects.relatedEntities.modules.models",
         "documentation": {}
     },
@@ -4192,7 +4224,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.rewards.models",
         "description": "app.modules.projects.relatedEntities.rewards.models",
-        "peekOfCode": "class RewardForEnum(str, enum.Enum):\n    individual = \"individual\"\n    team = \"team\"\nclass Reward(Base):\n    __tablename__ = \"rewards\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=True)\n    description = Column(Text, nullable=True)",
+        "peekOfCode": "class RewardForEnum(str, enum.Enum):\n    individual = \"individual\"\n    team = \"team\"\nclass Reward(Base):\n    __tablename__ = \"rewards\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=True)\n    description = Column(Text, nullable=True)",
         "detail": "app.modules.projects.relatedEntities.rewards.models",
         "documentation": {}
     },
@@ -4201,7 +4233,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.rewards.models",
         "description": "app.modules.projects.relatedEntities.rewards.models",
-        "peekOfCode": "class Reward(Base):\n    __tablename__ = \"rewards\"\n    id = Column(Integer, primary_key=True, index=True)\n    project = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=True)\n    description = Column(Text, nullable=True)\n    rewardFor = Column(Enum(RewardForEnum), nullable=False)\n    # Relationships\n    project_ref = relationship(\"Project\", backref=\"rewards\")",
+        "peekOfCode": "class Reward(Base):\n    __tablename__ = \"rewards\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=True)\n    description = Column(Text, nullable=True)\n    rewardFor = Column(Enum(RewardForEnum), nullable=False)\n    # Relationships\n    project = relationship(\"Project\", back_populates=\"rewards\")",
         "detail": "app.modules.projects.relatedEntities.rewards.models",
         "documentation": {}
     },
@@ -4354,7 +4386,7 @@
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class UserRole(enum.Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\nclass ProfilePrivacy(enum.Enum):\n    public = \"public\"\n    loggedin_user = \"loggedin_user\"\nclass User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)",
+        "peekOfCode": "class UserRole(enum.Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\nclass ProfilePrivacy(enum.Enum):\n    public = \"public\"\n    private = \"private\"\nclass User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -4363,7 +4395,7 @@
         "kind": 6,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
-        "peekOfCode": "class ProfilePrivacy(enum.Enum):\n    public = \"public\"\n    loggedin_user = \"loggedin_user\"\nclass User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String(20), unique=True, nullable=False) #editable by the user\n    phone = Column(String(20), unique=True, nullable=False)\n    passwordHash = Column(String(128), nullable=False)\n    phoneVerified = Column(Boolean, default=False)",
+        "peekOfCode": "class ProfilePrivacy(enum.Enum):\n    public = \"public\"\n    private = \"private\"\nclass User(Base):\n    __tablename__ = 'users'\n    id = Column(Integer, primary_key=True, index=True)\n    userName = Column(String(20), unique=True, nullable=False) #editable by the user\n    phone = Column(String(20), unique=True, nullable=False)\n    passwordHash = Column(String(128), nullable=False)\n    phoneVerified = Column(Boolean, default=False)",
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -4390,7 +4422,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class UserRoleEnum(str, Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\nclass ProfilePrivacyEnum(str, Enum):\n    public = \"public\"\n    loggedin_user = \"loggedin_user\"\nclass UserCreateRequest(BaseModel):\n    phone :str\n    name :str",
+        "peekOfCode": "class UserRoleEnum(str, Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\nclass ProfilePrivacyEnum(str, Enum):\n    public = \"public\"\n    private = \"private\"\nclass UserCreateRequest(BaseModel):\n    phone :str\n    name :str",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },
@@ -4399,7 +4431,7 @@
         "kind": 6,
         "importPath": "app.modules.users.schemas",
         "description": "app.modules.users.schemas",
-        "peekOfCode": "class ProfilePrivacyEnum(str, Enum):\n    public = \"public\"\n    loggedin_user = \"loggedin_user\"\nclass UserCreateRequest(BaseModel):\n    phone :str\n    name :str\n    password :str\n    @field_validator(\"password\")\n    @classmethod\n    def validate_password(cls, value):",
+        "peekOfCode": "class ProfilePrivacyEnum(str, Enum):\n    public = \"public\"\n    private = \"private\"\nclass UserCreateRequest(BaseModel):\n    phone :str\n    name :str\n    password :str\n    @field_validator(\"password\")\n    @classmethod\n    def validate_password(cls, value):",
         "detail": "app.modules.users.schemas",
         "documentation": {}
     },

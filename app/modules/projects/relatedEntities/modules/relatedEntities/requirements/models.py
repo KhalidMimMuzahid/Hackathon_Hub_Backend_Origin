@@ -13,7 +13,7 @@ class RequirementType(enum.Enum):
 class Requirement(Base):
     __tablename__ = "requirements"
     id = Column(Integer, primary_key=True, index=True)
-    module = Column(Integer, ForeignKey("modules.id", ondelete="CASCADE"), nullable=False)
+    moduleId = Column(Integer, ForeignKey("modules.id", ondelete="CASCADE"), nullable=False)
 
     requirement_no = Column(Integer, nullable=False)
     title = Column(String, nullable=False)

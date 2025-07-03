@@ -1,6 +1,7 @@
-from sqlalchemy import Column, Integer, String, Boolean, Text, Enum
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, Text, Enum
 from sqlalchemy.orm import relationship
 from app.database import Base
+from sqlalchemy.sql import func
 import enum
 
 class UserRole(enum.Enum):
@@ -10,7 +11,7 @@ class UserRole(enum.Enum):
 
 class ProfilePrivacy(enum.Enum):
     public = "public"
-    loggedin_user = "loggedin_user"
+    private = "private"
 
 
 class User(Base):
@@ -32,11 +33,13 @@ class User(Base):
 
 
     # Reverse Relation
+    projects = relationship("Project", back_populates="createdBy", cascade="all, delete")
+
     # userSkills
     # userBadges
     # userInterests
-    # createdAt = Column(DateTime(timezone=True), server_default=func.now())
-    # updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
 
     def __repr__(self):

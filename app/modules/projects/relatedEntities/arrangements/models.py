@@ -8,7 +8,7 @@ class Arrangement(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    project = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    projectId = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
     eventStartsOn = Column(DateTime, nullable=False)
     eventEndsOn = Column(DateTime, nullable=False)
     eventLocation = Column(String(255), nullable=False)
@@ -19,7 +19,7 @@ class Arrangement(Base):
     expiredOn = Column(DateTime, nullable=True)
 
     # Optional: Relationship with Project
-    project_ref = relationship("Project", backref="arrangements")
+    project = relationship("Project", back_populates="arrangements")
 
     createdAt = Column(DateTime(timezone=True), server_default=func.now())
     updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
