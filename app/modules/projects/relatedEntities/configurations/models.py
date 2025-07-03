@@ -13,9 +13,7 @@ class Configuration(Base):
     __tablename__ = "configurations"
 
     id = Column(Integer, primary_key=True, index=True)
-
-    projectId = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
-    
+    projectId = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), unique=True, nullable=False)
     guestViewable = Column(Boolean, default=False)
     enabledDiscussion = Column(Boolean, default=False)
     individual = Column(Boolean, default=True)

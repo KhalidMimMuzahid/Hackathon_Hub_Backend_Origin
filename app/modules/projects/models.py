@@ -34,10 +34,10 @@ class Project(Base):
     points = Column(Integer, nullable=False, default=0)
     keywords = Column(ARRAY(String), default=[])
     notePinnedForModules = Column(Text, nullable=True)
-    createdByUserId = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     createdAt = Column(DateTime(timezone=True), server_default=func.now())
     updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
+    createdByUserId = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
     # Relationship 
     createdBy = relationship("User", back_populates="projects")
@@ -45,7 +45,7 @@ class Project(Base):
     #Reverse Relationship
     modules = relationship("Module", back_populates="project", cascade="all, delete")
     achievements = relationship("Achievement", back_populates="project", cascade="all, delete")
-    arrangements = relationship("Arrangement", back_populates="project", cascade="all, delete-orphan")
+    arrangement = relationship("Arrangement",back_populates="project",uselist=False,cascade="all, delete-orphan")
     configuration = relationship("Configuration", back_populates="project", uselist=False, cascade="all, delete-orphan")
     rewards = relationship("Reward", back_populates="project", cascade="all, delete-orphan")
 

@@ -200,6 +200,14 @@
         "documentation": {}
     },
     {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "Type",
         "importPath": "typing",
         "description": "typing",
@@ -4134,7 +4142,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.arrangements.models",
         "description": "app.modules.projects.relatedEntities.arrangements.models",
-        "peekOfCode": "class Arrangement(Base):\n    __tablename__ = \"arrangements\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    eventStartsOn = Column(DateTime, nullable=False)\n    eventEndsOn = Column(DateTime, nullable=False)\n    eventLocation = Column(String(255), nullable=False)\n    latitude = Column(Integer, nullable=True)\n    longitude = Column(Integer, nullable=True)\n    publishedOn = Column(DateTime, server_default=func.now())",
+        "peekOfCode": "class Arrangement(Base):\n    __tablename__ = \"arrangements\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), unique=True, nullable=False)\n    eventStartsOn = Column(DateTime, nullable=False)\n    eventEndsOn = Column(DateTime, nullable=False)\n    eventLocation = Column(String(255), nullable=False)\n    latitude = Column(Integer, nullable=True)\n    longitude = Column(Integer, nullable=True)\n    publishedOn = Column(DateTime, server_default=func.now())",
         "detail": "app.modules.projects.relatedEntities.arrangements.models",
         "documentation": {}
     },
@@ -4143,7 +4151,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.configurations.models",
         "description": "app.modules.projects.relatedEntities.configurations.models",
-        "peekOfCode": "class PointShareType(str, enum.Enum):\n    individual = \"individual\"\n    shared = \"shared\"\nclass Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)",
+        "peekOfCode": "class PointShareType(str, enum.Enum):\n    individual = \"individual\"\n    shared = \"shared\"\nclass Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), unique=True, nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)",
         "detail": "app.modules.projects.relatedEntities.configurations.models",
         "documentation": {}
     },
@@ -4152,7 +4160,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.configurations.models",
         "description": "app.modules.projects.relatedEntities.configurations.models",
-        "peekOfCode": "class Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)\n    team = Column(Boolean, default=False)\n    teamSizeMin = Column(Integer, nullable=True)\n    teamSizeMax = Column(Integer, nullable=True)",
+        "peekOfCode": "class Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), unique=True, nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)\n    team = Column(Boolean, default=False)\n    teamSizeMin = Column(Integer, nullable=True)\n    teamSizeMax = Column(Integer, nullable=True)",
         "detail": "app.modules.projects.relatedEntities.configurations.models",
         "documentation": {}
     },

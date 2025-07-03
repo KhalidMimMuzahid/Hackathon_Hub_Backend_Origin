@@ -7,6 +7,7 @@ from app.modules.users.services import create_user, login_user, check_logged_in_
 from app.database import get_db 
 from app.responses.handler import create_response
 from app.responses.models import Response
+from typing import Optional
 user_router = APIRouter()
 
 
@@ -51,13 +52,24 @@ async def change_username_(
                     # , response_model=Response[UserProfileUpdateResponse]
                     )
 async def update_user_profile_(
+
+    # name: str = Form(...),
+    # contactInfo: str = Form(...),
+    # profilePhoto: UploadFile = File(None),  # user profile photo
+    # profilePrivacy:str = Form(...),
+    # bio:str = Form(...),
+
+
     request: Request,
-    name: str = Form(...),
-    contactInfo: str = Form(...),
-    profilePhoto: UploadFile = File(None),  # user profile photo
-    profilePrivacy:str = Form(...),
-    bio:str = Form(...),
+    name: Optional[str] = Form(None),
+    contactInfo: Optional[str] = Form(None),
+    profilePhoto: Optional[UploadFile] = File(None),
+    profilePrivacy: Optional[str] = Form(None),
+    bio: Optional[str] = Form(None),
     db: AsyncSession = Depends(get_db),
+
+
+
 ):
     photos={
         "profilePhoto": profilePhoto,
