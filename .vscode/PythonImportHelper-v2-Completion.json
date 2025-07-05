@@ -240,6 +240,46 @@
         "documentation": {}
     },
     {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "Type",
         "importPath": "typing",
         "description": "typing",
@@ -1706,6 +1746,14 @@
         "documentation": {}
     },
     {
+        "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
         "label": "Base",
         "importPath": "app.database",
         "description": "app.database",
@@ -1823,6 +1871,14 @@
         "isExtraImport": true,
         "importPath": "enum",
         "description": "enum",
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
         "detail": "enum",
         "documentation": {}
     },
@@ -2035,7 +2091,63 @@
         "documentation": {}
     },
     {
+        "label": "Form",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
         "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "File",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -2355,6 +2467,22 @@
         "documentation": {}
     },
     {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
         "label": "TAuth",
         "importPath": "app.common.types",
         "description": "app.common.types",
@@ -2505,6 +2633,62 @@
         "importPath": "re",
         "description": "re",
         "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "field_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "model_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
         "documentation": {}
     },
     {
@@ -2942,6 +3126,22 @@
         "documentation": {}
     },
     {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
         "label": "create_async_engine",
         "importPath": "sqlalchemy.ext.asyncio",
         "description": "sqlalchemy.ext.asyncio",
@@ -3217,6 +3417,14 @@
     },
     {
         "label": "get_file_service",
+        "importPath": "app.modules.files.services",
+        "description": "app.modules.files.services",
+        "isExtraImport": true,
+        "detail": "app.modules.files.services",
+        "documentation": {}
+    },
+    {
+        "label": "upload_file",
         "importPath": "app.modules.files.services",
         "description": "app.modules.files.services",
         "isExtraImport": true,
@@ -3546,6 +3754,14 @@
         "documentation": {}
     },
     {
+        "label": "get_auth",
+        "importPath": "app.utils.get_auth",
+        "description": "app.utils.get_auth",
+        "isExtraImport": true,
+        "detail": "app.utils.get_auth",
+        "documentation": {}
+    },
+    {
         "label": "check_user_access_api",
         "importPath": "app.utils.checkUserAccessApi",
         "description": "app.utils.checkUserAccessApi",
@@ -3575,6 +3791,47 @@
         "description": "app.modules.predefines.projectCategories.routers",
         "isExtraImport": true,
         "detail": "app.modules.predefines.projectCategories.routers",
+        "documentation": {}
+    },
+    {
+        "label": "create_project",
+        "importPath": "app.modules.projects.services",
+        "description": "app.modules.projects.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.services",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectPrivacy",
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "DifficultyLevel",
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "Project",
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.models",
         "documentation": {}
     },
     {
@@ -3724,6 +3981,14 @@
         "documentation": {}
     },
     {
+        "label": "project_router",
+        "importPath": "app.modules.projects.routers",
+        "description": "app.modules.projects.routers",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.routers",
+        "documentation": {}
+    },
+    {
         "label": "datetime",
         "importPath": "datetime",
         "description": "datetime",
@@ -3831,15 +4096,6 @@
         "importPath": "asyncpg",
         "description": "asyncpg",
         "detail": "asyncpg",
-        "documentation": {}
-    },
-    {
-        "label": "app.modules.projects.models",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "app.modules.projects.models",
-        "description": "app.modules.projects.models",
-        "detail": "app.modules.projects.models",
         "documentation": {}
     },
     {
@@ -4635,7 +4891,7 @@
         "kind": 6,
         "importPath": "app.modules.predefines.projectCategories.schemas",
         "description": "app.modules.predefines.projectCategories.schemas",
-        "peekOfCode": "class ProjectCategoryCreateRequest(BaseModel):\n    title: str = Field(..., min_length=3, max_length=100)\nclass ProjectCategoryCreateResponse(BaseModel):\n    id: int\n    title: str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"\nclass ProjectCategoryListResponse(ProjectCategoryCreateResponse):\n    # extra_field: str  # Add extra fields if needed",
+        "peekOfCode": "class ProjectCategoryCreateRequest(BaseModel):\n    title: str\n    @model_validator(mode=\"before\")\n    @classmethod\n    def validate_required_fields(cls, values):\n        if \"title\" not in values or not str(values.get(\"title\", \"\")):\n            raise CustomError(status_code=422, message=\"title field is required\")\n        return values\n    @field_validator(\"title\")\n    @classmethod",
         "detail": "app.modules.predefines.projectCategories.schemas",
         "documentation": {}
     },
@@ -4851,8 +5107,26 @@
         "kind": 5,
         "importPath": "app.modules.projects.routers",
         "description": "app.modules.projects.routers",
-        "peekOfCode": "project_router = APIRouter()\n@project_router.post(\"/create_project\"\n                    #  , response_model=Response[UserCreateResponse]\n                     )\nasync def register_user_(user:UserCreateRequest, db: AsyncSession = Depends(get_db)):\n    result =  await create_user(db= db, phone= user.phone, name=user.name, password=user.password)\n    return create_response(result=result, pydantic_model=UserCreateResponse, message=\"User has registered successfully\")",
+        "peekOfCode": "project_router = APIRouter()\n@project_router.post(\"/create_project\"\n                    #  , response_model=Response[UserCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,\n    db: AsyncSession = Depends(get_db),\n    title: str = Form(...),\n    description: str = Form(...),\n    category: str = Form(...),",
         "detail": "app.modules.projects.routers",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectPrivacy",
+        "kind": 6,
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "peekOfCode": "class ProjectPrivacy(Enum):\n    public = \"public\"\n    private = \"private\"\nclass DifficultyLevel(Enum):\n    easy = \"easy\"\n    medium = \"medium\"\n    hard = \"hard\"\n# class ProjectCreateRequest(BaseModel):\n#     title: str = Field(..., min_length=3, max_length=100)\n#     description: str = Field(..., min_length=10)",
+        "detail": "app.modules.projects.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "DifficultyLevel",
+        "kind": 6,
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "peekOfCode": "class DifficultyLevel(Enum):\n    easy = \"easy\"\n    medium = \"medium\"\n    hard = \"hard\"\n# class ProjectCreateRequest(BaseModel):\n#     title: str = Field(..., min_length=3, max_length=100)\n#     description: str = Field(..., min_length=10)\n#     thumbnailPhoto: Optional[UploadFile] = None  # For FastAPI file uploads\n#     category: str\n#     supportEmail: str",
+        "detail": "app.modules.projects.schemas",
         "documentation": {}
     },
     {
@@ -5139,7 +5413,7 @@
         "kind": 5,
         "importPath": "app.routes.router",
         "description": "app.routes.router",
-        "peekOfCode": "router = APIRouter()\n# calling a router depends on prefix\nrouter.include_router(user_router, prefix=\"/users\", tags=[\"Users\"])\nrouter.include_router(file_router, prefix=\"/files\", tags=[\"Files\"])\nrouter.include_router(predefines_router, prefix=\"/predefines\", tags=[\"Predefines\"])",
+        "peekOfCode": "router = APIRouter()\n# calling a router depends on prefix\nrouter.include_router(user_router, prefix=\"/users\", tags=[\"Users\"])\nrouter.include_router(predefines_router, prefix=\"/predefines\", tags=[\"Predefines\"])\nrouter.include_router(file_router, prefix=\"/files\", tags=[\"Files\"])\nrouter.include_router(project_router, prefix=\"/projects\", tags=[\"Projects\"])",
         "detail": "app.routes.router",
         "documentation": {}
     },

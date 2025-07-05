@@ -104,47 +104,6 @@ async def change_username(db: AsyncSession, username: str, auth: TAuth):
     return user
 
 
-# async def update_user_profile(
-#     db: AsyncSession,
-#     name:str,
-#     contactInfo:str,
-#     profilePrivacy: str,
-#     bio:str,
-#     photos: dict[str, UploadFile],  # Receive dictionary of files
-#     auth: TAuth
-# ):
-#     user_id = auth["id"]
-#     # Fetch the vehicle from the database
-#     user_result = await db.execute(select(User).where(User.id == user_id))
-#     user = user_result.scalar_one_or_none()
-
-#     if not user:
-#         raise CustomError(message="user not found", status_code=404, resolution="token is invalid")
-
-#     # Update name
-#     user.name = name
-#     user.contactInfo = contactInfo
-#     user.profilePrivacy = profilePrivacy
-#     user.bio = bio
-
-#     if photos.get("profilePhoto"):
-#         # read_photo = await photos["photo"].read()
-#         photo_file= photos.get("profilePhoto")
-#         uploaded_file = await upload_file(db=db, file=photo_file)
-#         url= uploaded_file["url"]
-#         user.photoUrl= url  # will be link
-#     # if photos.get("coverPhoto"):
-#     #     photo_file= photos.get("coverPhoto")
-#     #     uploaded_file = await upload_file(db=db, file=photo_file)
-#     #     url= uploaded_file["url"]
-#     #     user.coverPhotoUrl = url # will be link
-
-#     await db.commit()
-#     await db.refresh(user)
-
-#     return user
-
-
 
 async def update_user_profile(
     db: AsyncSession,
