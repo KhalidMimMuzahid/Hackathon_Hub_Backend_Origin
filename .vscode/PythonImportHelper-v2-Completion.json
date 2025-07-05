@@ -64,7 +64,7 @@
         "documentation": {}
     },
     {
-        "label": "List",
+        "label": "TypedDict",
         "importPath": "typing",
         "description": "typing",
         "isExtraImport": true,
@@ -72,31 +72,7 @@
         "documentation": {}
     },
     {
-        "label": "Dict",
-        "importPath": "typing",
-        "description": "typing",
-        "isExtraImport": true,
-        "detail": "typing",
-        "documentation": {}
-    },
-    {
-        "label": "Union",
-        "importPath": "typing",
-        "description": "typing",
-        "isExtraImport": true,
-        "detail": "typing",
-        "documentation": {}
-    },
-    {
-        "label": "Dict",
-        "importPath": "typing",
-        "description": "typing",
-        "isExtraImport": true,
-        "detail": "typing",
-        "documentation": {}
-    },
-    {
-        "label": "Any",
+        "label": "cast",
         "importPath": "typing",
         "description": "typing",
         "isExtraImport": true,
@@ -256,6 +232,14 @@
         "documentation": {}
     },
     {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "Type",
         "importPath": "typing",
         "description": "typing",
@@ -313,6 +297,30 @@
     },
     {
         "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Union",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "cast",
         "importPath": "typing",
         "description": "typing",
         "isExtraImport": true,
@@ -610,6 +618,46 @@
     },
     {
         "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
         "isExtraImport": true,
@@ -1562,6 +1610,22 @@
         "documentation": {}
     },
     {
+        "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
         "label": "Base",
         "importPath": "app.database",
         "description": "app.database",
@@ -1803,23 +1867,7 @@
         "documentation": {}
     },
     {
-        "label": "HTTPException",
-        "importPath": "fastapi",
-        "description": "fastapi",
-        "isExtraImport": true,
-        "detail": "fastapi",
-        "documentation": {}
-    },
-    {
         "label": "Security",
-        "importPath": "fastapi",
-        "description": "fastapi",
-        "isExtraImport": true,
-        "detail": "fastapi",
-        "documentation": {}
-    },
-    {
-        "label": "Depends",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -1979,6 +2027,38 @@
         "documentation": {}
     },
     {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
         "label": "Form",
         "importPath": "fastapi",
         "description": "fastapi",
@@ -2012,6 +2092,14 @@
     },
     {
         "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -2075,84 +2163,19 @@
         "documentation": {}
     },
     {
-        "label": "BaseModel",
-        "importPath": "pydantic",
-        "description": "pydantic",
+        "label": "urlparse",
+        "importPath": "urllib.parse",
+        "description": "urllib.parse",
         "isExtraImport": true,
-        "detail": "pydantic",
+        "detail": "urllib.parse",
         "documentation": {}
     },
     {
-        "label": "BaseModel",
-        "importPath": "pydantic",
-        "description": "pydantic",
+        "label": "quote_plus",
+        "importPath": "urllib.parse",
+        "description": "urllib.parse",
         "isExtraImport": true,
-        "detail": "pydantic",
-        "documentation": {}
-    },
-    {
-        "label": "BaseModel",
-        "importPath": "pydantic",
-        "description": "pydantic",
-        "isExtraImport": true,
-        "detail": "pydantic",
-        "documentation": {}
-    },
-    {
-        "label": "field_validator",
-        "importPath": "pydantic",
-        "description": "pydantic",
-        "isExtraImport": true,
-        "detail": "pydantic",
-        "documentation": {}
-    },
-    {
-        "label": "Field",
-        "importPath": "pydantic",
-        "description": "pydantic",
-        "isExtraImport": true,
-        "detail": "pydantic",
-        "documentation": {}
-    },
-    {
-        "label": "model_validator",
-        "importPath": "pydantic",
-        "description": "pydantic",
-        "isExtraImport": true,
-        "detail": "pydantic",
-        "documentation": {}
-    },
-    {
-        "label": "ValidationError",
-        "importPath": "pydantic",
-        "description": "pydantic",
-        "isExtraImport": true,
-        "detail": "pydantic",
-        "documentation": {}
-    },
-    {
-        "label": "BaseModel",
-        "importPath": "pydantic",
-        "description": "pydantic",
-        "isExtraImport": true,
-        "detail": "pydantic",
-        "documentation": {}
-    },
-    {
-        "label": "BaseModel",
-        "importPath": "pydantic",
-        "description": "pydantic",
-        "isExtraImport": true,
-        "detail": "pydantic",
-        "documentation": {}
-    },
-    {
-        "label": "os",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "os",
-        "description": "os",
-        "detail": "os",
+        "detail": "urllib.parse",
         "documentation": {}
     },
     {
@@ -2308,19 +2331,99 @@
         "documentation": {}
     },
     {
-        "label": "urlparse",
-        "importPath": "urllib.parse",
-        "description": "urllib.parse",
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "urllib.parse",
+        "detail": "app.exceptions.models",
         "documentation": {}
     },
     {
-        "label": "quote_plus",
-        "importPath": "urllib.parse",
-        "description": "urllib.parse",
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
         "isExtraImport": true,
-        "detail": "urllib.parse",
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "TAuth",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserRoleEnum",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserRoleEnum",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "TAuth",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "TAuth",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "TAuth",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserRoleEnum",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "TAuth",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "TAuth",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
+        "documentation": {}
+    },
+    {
+        "label": "UserRoleEnum",
+        "importPath": "app.common.types",
+        "description": "app.common.types",
+        "isExtraImport": true,
+        "detail": "app.common.types",
         "documentation": {}
     },
     {
@@ -2397,6 +2500,86 @@
         "documentation": {}
     },
     {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "field_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "model_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "ValidationError",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
         "label": "strawberry",
         "kind": 6,
         "isExtraImport": true,
@@ -2411,6 +2594,14 @@
         "isExtraImport": true,
         "importPath": "app.modules.users.models",
         "description": "app.modules.users.models",
+        "detail": "app.modules.users.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "app.modules.users.models",
+        "description": "app.modules.users.models",
+        "isExtraImport": true,
         "detail": "app.modules.users.models",
         "documentation": {}
     },
@@ -2727,6 +2918,22 @@
         "documentation": {}
     },
     {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
         "label": "create_async_engine",
         "importPath": "sqlalchemy.ext.asyncio",
         "description": "sqlalchemy.ext.asyncio",
@@ -2838,6 +3045,14 @@
         "importPath": "uuid",
         "description": "uuid",
         "detail": "uuid",
+        "documentation": {}
+    },
+    {
+        "label": "func",
+        "importPath": "sqlalchemy.sql",
+        "description": "sqlalchemy.sql",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.sql",
         "documentation": {}
     },
     {
@@ -3155,6 +3370,14 @@
         "documentation": {}
     },
     {
+        "label": "relationship",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
         "label": "declarative_base",
         "importPath": "sqlalchemy.orm",
         "description": "sqlalchemy.orm",
@@ -3200,6 +3423,126 @@
         "description": "sqlalchemy.orm",
         "isExtraImport": true,
         "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "Response",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
+        "label": "Response",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
+        "label": "Response",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
+        "label": "Response",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
+        "label": "MetaData",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
+        "label": "MetaData",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectCategoryCreateResponse",
+        "importPath": "app.modules.predefines.projectCategories.schemas",
+        "description": "app.modules.predefines.projectCategories.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.projectCategories.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectCategoryCreateRequest",
+        "importPath": "app.modules.predefines.projectCategories.schemas",
+        "description": "app.modules.predefines.projectCategories.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.projectCategories.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "create_project_category",
+        "importPath": "app.modules.predefines.projectCategories.services",
+        "description": "app.modules.predefines.projectCategories.services",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.projectCategories.services",
+        "documentation": {}
+    },
+    {
+        "label": "create_response",
+        "importPath": "app.responses.handler",
+        "description": "app.responses.handler",
+        "isExtraImport": true,
+        "detail": "app.responses.handler",
+        "documentation": {}
+    },
+    {
+        "label": "create_response",
+        "importPath": "app.responses.handler",
+        "description": "app.responses.handler",
+        "isExtraImport": true,
+        "detail": "app.responses.handler",
+        "documentation": {}
+    },
+    {
+        "label": "get_auth",
+        "importPath": "app.utils.get_auth",
+        "description": "app.utils.get_auth",
+        "isExtraImport": true,
+        "detail": "app.utils.get_auth",
+        "documentation": {}
+    },
+    {
+        "label": "check_user_access_api",
+        "importPath": "app.utils.checkUserAccessApi",
+        "description": "app.utils.checkUserAccessApi",
+        "isExtraImport": true,
+        "detail": "app.utils.checkUserAccessApi",
+        "documentation": {}
+    },
+    {
+        "label": "PredefinedProjectCategory",
+        "importPath": "app.modules.predefines.projectCategories.models",
+        "description": "app.modules.predefines.projectCategories.models",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.projectCategories.models",
+        "documentation": {}
+    },
+    {
+        "label": "project_category_router",
+        "importPath": "app.modules.predefines.projectCategories.routers",
+        "description": "app.modules.predefines.projectCategories.routers",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.projectCategories.routers",
         "documentation": {}
     },
     {
@@ -3275,46 +3618,6 @@
         "documentation": {}
     },
     {
-        "label": "create_response",
-        "importPath": "app.responses.handler",
-        "description": "app.responses.handler",
-        "isExtraImport": true,
-        "detail": "app.responses.handler",
-        "documentation": {}
-    },
-    {
-        "label": "Response",
-        "importPath": "app.responses.models",
-        "description": "app.responses.models",
-        "isExtraImport": true,
-        "detail": "app.responses.models",
-        "documentation": {}
-    },
-    {
-        "label": "Response",
-        "importPath": "app.responses.models",
-        "description": "app.responses.models",
-        "isExtraImport": true,
-        "detail": "app.responses.models",
-        "documentation": {}
-    },
-    {
-        "label": "MetaData",
-        "importPath": "app.responses.models",
-        "description": "app.responses.models",
-        "isExtraImport": true,
-        "detail": "app.responses.models",
-        "documentation": {}
-    },
-    {
-        "label": "MetaData",
-        "importPath": "app.responses.models",
-        "description": "app.responses.models",
-        "isExtraImport": true,
-        "detail": "app.responses.models",
-        "documentation": {}
-    },
-    {
         "label": "CustomError",
         "importPath": "app.exceptions.handler",
         "description": "app.exceptions.handler",
@@ -3344,30 +3647,6 @@
         "description": "app.modules.users.utils",
         "isExtraImport": true,
         "detail": "app.modules.users.utils",
-        "documentation": {}
-    },
-    {
-        "label": "TAuth",
-        "importPath": "app.common.types",
-        "description": "app.common.types",
-        "isExtraImport": true,
-        "detail": "app.common.types",
-        "documentation": {}
-    },
-    {
-        "label": "TAuth",
-        "importPath": "app.common.types",
-        "description": "app.common.types",
-        "isExtraImport": true,
-        "detail": "app.common.types",
-        "documentation": {}
-    },
-    {
-        "label": "UserRoleEnum",
-        "importPath": "app.common.types",
-        "description": "app.common.types",
-        "isExtraImport": true,
-        "detail": "app.common.types",
         "documentation": {}
     },
     {
@@ -3402,6 +3681,14 @@
         "description": "app.modules.files.routers",
         "isExtraImport": true,
         "detail": "app.modules.files.routers",
+        "documentation": {}
+    },
+    {
+        "label": "predefines_router",
+        "importPath": "app.modules.predefines.routers",
+        "description": "app.modules.predefines.routers",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.routers",
         "documentation": {}
     },
     {
@@ -3469,6 +3756,15 @@
         "description": "dotenv",
         "isExtraImport": true,
         "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
         "documentation": {}
     },
     {
@@ -3740,26 +4036,17 @@
         "kind": 6,
         "importPath": "app.common.types",
         "description": "app.common.types",
-        "peekOfCode": "class UserRoleEnum(str, Enum):\n    admin = \"admin\"\n    super_admin = \"super_admin\"\n# Define the authentication dictionary type\nTAuth = Dict[str, Union[str, UserRoleEnum]]",
+        "peekOfCode": "class UserRoleEnum(str, Enum):\n    admin = \"admin\"\n    user = \"user\"\n    moderator = \"moderator\"\n# Define a strict dictionary type using TypedDict\nclass TAuth(TypedDict):\n    phone: str\n    id: str\n    role: UserRoleEnum",
         "detail": "app.common.types",
         "documentation": {}
     },
     {
         "label": "TAuth",
-        "kind": 5,
+        "kind": 6,
         "importPath": "app.common.types",
         "description": "app.common.types",
-        "peekOfCode": "TAuth = Dict[str, Union[str, UserRoleEnum]]",
+        "peekOfCode": "class TAuth(TypedDict):\n    phone: str\n    id: str\n    role: UserRoleEnum",
         "detail": "app.common.types",
-        "documentation": {}
-    },
-    {
-        "label": "TokenData",
-        "kind": 6,
-        "importPath": "app.dependencies.authenticate_user",
-        "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "class TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(\n    request: Request, credentials: HTTPAuthorizationCredentials = Security(security)\n):\n    \"\"\"Middleware-style function for authenticating users before hitting the router.\"\"\"\n    path = urlparse(request.url.path).path  # Extract path without query parameters\n    print(\"path: \", path)",
-        "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
     {
@@ -3767,7 +4054,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define excluded routes that don't require authentication\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\",\n    \"/api/v1/files/get\",\n    \"/api/v1/files\"\n}\n# GraphQL routes that don't require authentication\nGRAPHQL_PUBLIC_OPERATIONS = {",
+        "peekOfCode": "security = HTTPBearer(auto_error=False)\n# Define public routes\nPUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\",\n    \"/api/v1/files/get\",\n    \"/api/v1/files\"\n}\nGRAPHQL_PUBLIC_OPERATIONS = {\n    \"signUp\",",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -3776,7 +4063,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\",\n    \"/api/v1/files/get\",\n    \"/api/v1/files\"\n}\n# GraphQL routes that don't require authentication\nGRAPHQL_PUBLIC_OPERATIONS = {\n    \"signUp\",\n    \"signIn\"",
+        "peekOfCode": "PUBLIC_ROUTES = {\n    \"/api/v1/users/register-user\",\n    \"/api/v1/users/login\",\n    \"/api/v1/files/get\",\n    \"/api/v1/files\"\n}\nGRAPHQL_PUBLIC_OPERATIONS = {\n    \"signUp\",\n    \"signIn\"\n}",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -3785,7 +4072,7 @@
         "kind": 5,
         "importPath": "app.dependencies.authenticate_user",
         "description": "app.dependencies.authenticate_user",
-        "peekOfCode": "GRAPHQL_PUBLIC_OPERATIONS = {\n    \"signUp\",\n    \"signIn\"\n}\n# Define the user payload structure\nclass TokenData(BaseModel):\n    phone: str\n    id: str\n    role: str\nasync def authenticate_user(",
+        "peekOfCode": "GRAPHQL_PUBLIC_OPERATIONS = {\n    \"signUp\",\n    \"signIn\"\n}\nasync def authenticate_user(\n    request: Request, credentials: HTTPAuthorizationCredentials = Security(security)\n):\n    path = urlparse(request.url.path).path\n    if path in PUBLIC_ROUTES:\n        return",
         "detail": "app.dependencies.authenticate_user",
         "documentation": {}
     },
@@ -4294,6 +4581,42 @@
         "documentation": {}
     },
     {
+        "label": "PredefinedProjectCategory",
+        "kind": 6,
+        "importPath": "app.modules.predefines.projectCategories.models",
+        "description": "app.modules.predefines.projectCategories.models",
+        "peekOfCode": "class PredefinedProjectCategory(Base):\n    __tablename__ = 'predefinedProjectCategories'\n    id = Column(Integer, primary_key=True)\n    title = Column(String(50), nullable=False, unique=True)\n    createdByUserId = Column(Integer, ForeignKey(\"users.id\"), nullable=False)\n    # One-way relationship to User\n    createdBy = relationship(\"User\", lazy=\"joined\")\n    createdAt = Column(DateTime(timezone=True), server_default=func.now())\n    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())",
+        "detail": "app.modules.predefines.projectCategories.models",
+        "documentation": {}
+    },
+    {
+        "label": "project_category_router",
+        "kind": 5,
+        "importPath": "app.modules.predefines.projectCategories.routers",
+        "description": "app.modules.predefines.projectCategories.routers",
+        "peekOfCode": "project_category_router = APIRouter()\n@project_category_router.post(\"/create_project_category\"\n                     , response_model=Response[ProjectCategoryCreateResponse]\n                     )\nasync def create_project_category_(request: Request,category: ProjectCategoryCreateRequest, db: AsyncSession = Depends(get_db)):\n    auth = get_auth(request)\n    # check_user_access_api(auth, \"all\")\n    check_user_access_api(auth, [UserRoleEnum.admin])\n    result =  await create_project_category(db= db, auth=auth, title=category.title)\n    return create_response(result=result, pydantic_model=ProjectCategoryCreateResponse, message=\"Project category has created successfully\")",
+        "detail": "app.modules.predefines.projectCategories.routers",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectCategoryCreateRequest",
+        "kind": 6,
+        "importPath": "app.modules.predefines.projectCategories.schemas",
+        "description": "app.modules.predefines.projectCategories.schemas",
+        "peekOfCode": "class ProjectCategoryCreateRequest(BaseModel):\n    title: str = Field(..., min_length=3, max_length=100)\nclass ProjectCategoryCreateResponse(BaseModel):\n    id: int\n    title: str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"",
+        "detail": "app.modules.predefines.projectCategories.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectCategoryCreateResponse",
+        "kind": 6,
+        "importPath": "app.modules.predefines.projectCategories.schemas",
+        "description": "app.modules.predefines.projectCategories.schemas",
+        "peekOfCode": "class ProjectCategoryCreateResponse(BaseModel):\n    id: int\n    title: str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"",
+        "detail": "app.modules.predefines.projectCategories.schemas",
+        "documentation": {}
+    },
+    {
         "label": "PredefinedSkillCategory",
         "kind": 6,
         "importPath": "app.modules.predefines.skillCategories.models",
@@ -4309,6 +4632,15 @@
         "description": "app.modules.predefines.skills.models",
         "peekOfCode": "class PredefinedSkill(Base):\n    __tablename__ = 'predefinedSkills'\n    id = Column(Integer, primary_key=True)\n    category= Column(String(50), nullable=False)\n    title = Column(String(50), nullable=False)\n    createdByUser = Column(Integer, ForeignKey('users.id'), nullable=False)",
         "detail": "app.modules.predefines.skills.models",
+        "documentation": {}
+    },
+    {
+        "label": "predefines_router",
+        "kind": 5,
+        "importPath": "app.modules.predefines.routers",
+        "description": "app.modules.predefines.routers",
+        "peekOfCode": "predefines_router = APIRouter()\n# calling a router depends on prefix\npredefines_router.include_router(project_category_router, prefix=\"/project_categories\")",
+        "detail": "app.modules.predefines.routers",
         "documentation": {}
     },
     {
@@ -4757,8 +5089,26 @@
         "kind": 5,
         "importPath": "app.routes.router",
         "description": "app.routes.router",
-        "peekOfCode": "router = APIRouter()\n# calling a router depends on prefix\nrouter.include_router(user_router, prefix=\"/users\", tags=[\"Users\"])\nrouter.include_router(file_router, prefix=\"/files\", tags=[\"Files\"])",
+        "peekOfCode": "router = APIRouter()\n# calling a router depends on prefix\nrouter.include_router(user_router, prefix=\"/users\", tags=[\"Users\"])\nrouter.include_router(file_router, prefix=\"/files\", tags=[\"Files\"])\nrouter.include_router(predefines_router, prefix=\"/predefines\", tags=[\"Predefines\"])",
         "detail": "app.routes.router",
+        "documentation": {}
+    },
+    {
+        "label": "check_user_access_api",
+        "kind": 2,
+        "importPath": "app.utils.checkUserAccessApi",
+        "description": "app.utils.checkUserAccessApi",
+        "peekOfCode": "def check_user_access_api(auth: TAuth, access_users: Union[List[UserRoleEnum], str]):\n    if access_users == \"all\":\n        return  # ✅ Everyone is allowed\n    if auth[\"role\"] in access_users:\n        return  # ✅ Role is allowed\n    # ❌ Access denied\n    raise CustomError(\n        message=\"You have no right to access this API\",\n        status_code=400\n    )",
+        "detail": "app.utils.checkUserAccessApi",
+        "documentation": {}
+    },
+    {
+        "label": "get_auth",
+        "kind": 2,
+        "importPath": "app.utils.get_auth",
+        "description": "app.utils.get_auth",
+        "peekOfCode": "def get_auth(request: Request) -> TAuth:\n    return cast(TAuth, request.state.user)",
+        "detail": "app.utils.get_auth",
         "documentation": {}
     },
     {

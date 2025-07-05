@@ -32,8 +32,6 @@ class Project(Base):
     points = Column(Integer, nullable=False, default=0)
     keywords = Column(ARRAY(String), default=[])
     notePinnedForModules = Column(Text, nullable=True)
-    createdAt = Column(DateTime(timezone=True), server_default=func.now())
-    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     createdByUserId = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
@@ -46,6 +44,9 @@ class Project(Base):
     arrangement = relationship("Arrangement",back_populates="project",uselist=False,cascade="all, delete-orphan")
     configuration = relationship("Configuration", back_populates="project", uselist=False, cascade="all, delete-orphan")
     rewards = relationship("Reward", back_populates="project", cascade="all, delete-orphan")
+    
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     def __repr__(self):
         return f"<Project id={self.id} title={self.title}>"
