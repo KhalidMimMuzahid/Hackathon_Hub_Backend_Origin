@@ -52,14 +52,6 @@ async def change_username_(
                     # , response_model=Response[UserProfileUpdateResponse]
                     )
 async def update_user_profile_(
-
-    # name: str = Form(...),
-    # contactInfo: str = Form(...),
-    # profilePhoto: UploadFile = File(None),  # user profile photo
-    # profilePrivacy:str = Form(...),
-    # bio:str = Form(...),
-
-
     request: Request,
     name: Optional[str] = Form(None),
     contactInfo: Optional[str] = Form(None),
@@ -67,9 +59,6 @@ async def update_user_profile_(
     profilePrivacy: Optional[str] = Form(None),
     bio: Optional[str] = Form(None),
     db: AsyncSession = Depends(get_db),
-
-
-
 ):
     photos={
         "profilePhoto": profilePhoto,

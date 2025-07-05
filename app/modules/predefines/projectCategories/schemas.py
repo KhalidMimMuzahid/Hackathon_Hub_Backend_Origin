@@ -12,3 +12,11 @@ class ProjectCategoryCreateResponse(BaseModel):
         extra = "ignore"
 
 
+
+
+class ProjectCategoryListResponse(ProjectCategoryCreateResponse):
+    # extra_field: str  # Add extra fields if needed
+    pass
+
+
+

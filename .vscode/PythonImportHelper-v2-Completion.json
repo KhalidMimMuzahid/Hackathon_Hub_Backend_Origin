@@ -2043,6 +2043,14 @@
         "documentation": {}
     },
     {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
         "label": "Depends",
         "importPath": "fastapi",
         "description": "fastapi",
@@ -3490,7 +3498,23 @@
         "documentation": {}
     },
     {
+        "label": "ProjectCategoryListResponse",
+        "importPath": "app.modules.predefines.projectCategories.schemas",
+        "description": "app.modules.predefines.projectCategories.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.projectCategories.schemas",
+        "documentation": {}
+    },
+    {
         "label": "create_project_category",
+        "importPath": "app.modules.predefines.projectCategories.services",
+        "description": "app.modules.predefines.projectCategories.services",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.projectCategories.services",
+        "documentation": {}
+    },
+    {
+        "label": "list_project_categories",
         "importPath": "app.modules.predefines.projectCategories.services",
         "description": "app.modules.predefines.projectCategories.services",
         "isExtraImport": true,
@@ -3535,6 +3559,14 @@
         "description": "app.modules.predefines.projectCategories.models",
         "isExtraImport": true,
         "detail": "app.modules.predefines.projectCategories.models",
+        "documentation": {}
+    },
+    {
+        "label": "query_builder",
+        "importPath": "app.utils.query_builder",
+        "description": "app.utils.query_builder",
+        "isExtraImport": true,
+        "detail": "app.utils.query_builder",
         "documentation": {}
     },
     {
@@ -4603,7 +4635,7 @@
         "kind": 6,
         "importPath": "app.modules.predefines.projectCategories.schemas",
         "description": "app.modules.predefines.projectCategories.schemas",
-        "peekOfCode": "class ProjectCategoryCreateRequest(BaseModel):\n    title: str = Field(..., min_length=3, max_length=100)\nclass ProjectCategoryCreateResponse(BaseModel):\n    id: int\n    title: str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"",
+        "peekOfCode": "class ProjectCategoryCreateRequest(BaseModel):\n    title: str = Field(..., min_length=3, max_length=100)\nclass ProjectCategoryCreateResponse(BaseModel):\n    id: int\n    title: str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"\nclass ProjectCategoryListResponse(ProjectCategoryCreateResponse):\n    # extra_field: str  # Add extra fields if needed",
         "detail": "app.modules.predefines.projectCategories.schemas",
         "documentation": {}
     },
@@ -4612,7 +4644,16 @@
         "kind": 6,
         "importPath": "app.modules.predefines.projectCategories.schemas",
         "description": "app.modules.predefines.projectCategories.schemas",
-        "peekOfCode": "class ProjectCategoryCreateResponse(BaseModel):\n    id: int\n    title: str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"",
+        "peekOfCode": "class ProjectCategoryCreateResponse(BaseModel):\n    id: int\n    title: str\n    class Config:\n        orm_mode = True\n        extra = \"ignore\"\nclass ProjectCategoryListResponse(ProjectCategoryCreateResponse):\n    # extra_field: str  # Add extra fields if needed\n    pass",
+        "detail": "app.modules.predefines.projectCategories.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectCategoryListResponse",
+        "kind": 6,
+        "importPath": "app.modules.predefines.projectCategories.schemas",
+        "description": "app.modules.predefines.projectCategories.schemas",
+        "peekOfCode": "class ProjectCategoryListResponse(ProjectCategoryCreateResponse):\n    # extra_field: str  # Add extra fields if needed\n    pass",
         "detail": "app.modules.predefines.projectCategories.schemas",
         "documentation": {}
     },
@@ -4803,6 +4844,15 @@
         "description": "app.modules.projects.models",
         "peekOfCode": "class Project(Base):\n    __tablename__ = \"projects\"\n    id = Column(Integer, primary_key=True, index=True)\n    title = Column(String(255), nullable=False)\n    description = Column(Text, nullable=False)\n    photoUrl = Column(String(255), nullable=True)\n    category = Column(String(100), nullable=False)\n    supportEmail = Column(String(100), nullable=False)\n    privacy = Column(Enum(ProjectPrivacy), nullable=False, default=ProjectPrivacy.public)\n    difficultyLevel = Column(Enum(DifficultyLevel), nullable=False)",
         "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "project_router",
+        "kind": 5,
+        "importPath": "app.modules.projects.routers",
+        "description": "app.modules.projects.routers",
+        "peekOfCode": "project_router = APIRouter()\n@project_router.post(\"/create_project\"\n                    #  , response_model=Response[UserCreateResponse]\n                     )\nasync def register_user_(user:UserCreateRequest, db: AsyncSession = Depends(get_db)):\n    result =  await create_user(db= db, phone= user.phone, name=user.name, password=user.password)\n    return create_response(result=result, pydantic_model=UserCreateResponse, message=\"User has registered successfully\")",
+        "detail": "app.modules.projects.routers",
         "documentation": {}
     },
     {

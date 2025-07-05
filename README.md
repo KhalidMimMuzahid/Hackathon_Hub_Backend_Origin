@@ -365,4 +365,23 @@ If you encounter any issues or have questions:
 
 ---
 
+
+
+
+promote user to admin (first admin): [psql inside Docker container]:
+List running containers:
+
+docker ps (you will see all running containers)
+
+docker exec -it <postgres_container_name_or_id> psql -U <your_postgres_user> -d <your_db_name>
+Run SQL:
+UPDATE users SET role = 'admin' WHERE phone = '+8801716204599';
+
+Confirm:
+SELECT id, phone, role FROM users WHERE role = 'admin';
+SELECT id, phone, role, "userName" FROM users WHERE "userName" = 'khalid';
+
+
+
+
 **Happy coding! 🚀**
