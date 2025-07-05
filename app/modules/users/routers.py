@@ -7,7 +7,7 @@ from app.modules.users.services import create_user, login_user, check_logged_in_
 from app.database import get_db 
 from app.responses.handler import create_response
 from app.responses.models import Response
-from typing import Optional
+from typing import Optional 
 user_router = APIRouter()
 
 
