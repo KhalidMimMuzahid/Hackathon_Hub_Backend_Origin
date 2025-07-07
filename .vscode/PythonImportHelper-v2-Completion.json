@@ -4162,6 +4162,14 @@
         "documentation": {}
     },
     {
+        "label": "get_arrangement",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.services",
+        "description": "app.modules.projects.relatedEntities.arrangements.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.services",
+        "documentation": {}
+    },
+    {
         "label": "datetime",
         "importPath": "datetime",
         "description": "datetime",
