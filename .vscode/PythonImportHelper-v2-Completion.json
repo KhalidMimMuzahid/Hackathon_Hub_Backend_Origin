@@ -2091,6 +2091,46 @@
         "documentation": {}
     },
     {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
         "label": "Form",
         "importPath": "fastapi",
         "description": "fastapi",
@@ -3874,6 +3914,14 @@
         "documentation": {}
     },
     {
+        "label": "projectConfiguration_router",
+        "importPath": "app.modules.projects.relatedEntities.configurations.routers",
+        "description": "app.modules.projects.relatedEntities.configurations.routers",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.configurations.routers",
+        "documentation": {}
+    },
+    {
         "label": "datetime",
         "importPath": "datetime",
         "description": "datetime",
@@ -4053,7 +4101,7 @@
         "documentation": {}
     },
     {
-        "label": "predefines_router",
+        "label": "predefine_router",
         "importPath": "app.modules.predefines.routers",
         "description": "app.modules.predefines.routers",
         "isExtraImport": true,
@@ -4996,11 +5044,11 @@
         "documentation": {}
     },
     {
-        "label": "predefines_router",
+        "label": "predefine_router",
         "kind": 5,
         "importPath": "app.modules.predefines.routers",
         "description": "app.modules.predefines.routers",
-        "peekOfCode": "predefines_router = APIRouter()\n# calling a router depends on prefix\npredefines_router.include_router(project_category_router, prefix=\"/project_categories\")",
+        "peekOfCode": "predefine_router = APIRouter()\n# calling a router depends on prefix\npredefine_router.include_router(project_category_router, prefix=\"/project_categories\")",
         "detail": "app.modules.predefines.routers",
         "documentation": {}
     },
@@ -5032,12 +5080,30 @@
         "documentation": {}
     },
     {
+        "label": "achievement_router",
+        "kind": 5,
+        "importPath": "app.modules.projects.relatedEntities.achievements.routers",
+        "description": "app.modules.projects.relatedEntities.achievements.routers",
+        "peekOfCode": "achievement_router = APIRouter()",
+        "detail": "app.modules.projects.relatedEntities.achievements.routers",
+        "documentation": {}
+    },
+    {
         "label": "Arrangement",
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.arrangements.models",
         "description": "app.modules.projects.relatedEntities.arrangements.models",
         "peekOfCode": "class Arrangement(Base):\n    __tablename__ = \"arrangements\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), unique=True, nullable=False)\n    eventStartsOn = Column(DateTime, nullable=False)\n    eventEndsOn = Column(DateTime, nullable=False)\n    eventLocation = Column(String(255), nullable=False)\n    latitude = Column(Integer, nullable=True)\n    longitude = Column(Integer, nullable=True)\n    publishedOn = Column(DateTime, server_default=func.now())",
         "detail": "app.modules.projects.relatedEntities.arrangements.models",
+        "documentation": {}
+    },
+    {
+        "label": "arrangement_router",
+        "kind": 5,
+        "importPath": "app.modules.projects.relatedEntities.arrangements.routers",
+        "description": "app.modules.projects.relatedEntities.arrangements.routers",
+        "peekOfCode": "arrangement_router = APIRouter()",
+        "detail": "app.modules.projects.relatedEntities.arrangements.routers",
         "documentation": {}
     },
     {
@@ -5056,6 +5122,15 @@
         "description": "app.modules.projects.relatedEntities.configurations.models",
         "peekOfCode": "class Configuration(Base):\n    __tablename__ = \"configurations\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), unique=True, nullable=False)\n    guestViewable = Column(Boolean, default=False)\n    enabledDiscussion = Column(Boolean, default=False)\n    individual = Column(Boolean, default=True)\n    team = Column(Boolean, default=False)\n    teamSizeMin = Column(Integer, nullable=True)\n    teamSizeMax = Column(Integer, nullable=True)",
         "detail": "app.modules.projects.relatedEntities.configurations.models",
+        "documentation": {}
+    },
+    {
+        "label": "projectConfiguration_router",
+        "kind": 5,
+        "importPath": "app.modules.projects.relatedEntities.configurations.routers",
+        "description": "app.modules.projects.relatedEntities.configurations.routers",
+        "peekOfCode": "projectConfiguration_router = APIRouter()",
+        "detail": "app.modules.projects.relatedEntities.configurations.routers",
         "documentation": {}
     },
     {
@@ -5122,6 +5197,15 @@
         "documentation": {}
     },
     {
+        "label": "module_router",
+        "kind": 5,
+        "importPath": "app.modules.projects.relatedEntities.modules.routers",
+        "description": "app.modules.projects.relatedEntities.modules.routers",
+        "peekOfCode": "module_router = APIRouter()",
+        "detail": "app.modules.projects.relatedEntities.modules.routers",
+        "documentation": {}
+    },
+    {
         "label": "RewardForEnum",
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.rewards.models",
@@ -5137,6 +5221,15 @@
         "description": "app.modules.projects.relatedEntities.rewards.models",
         "peekOfCode": "class Reward(Base):\n    __tablename__ = \"rewards\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), nullable=False)\n    title = Column(String(255), nullable=False)\n    photoUrl = Column(String(255), nullable=True)\n    description = Column(Text, nullable=True)\n    rewardFor = Column(Enum(RewardForEnum), nullable=False)\n    # Relationships\n    project = relationship(\"Project\", back_populates=\"rewards\")",
         "detail": "app.modules.projects.relatedEntities.rewards.models",
+        "documentation": {}
+    },
+    {
+        "label": "reward_router",
+        "kind": 5,
+        "importPath": "app.modules.projects.relatedEntities.rewards.routers",
+        "description": "app.modules.projects.relatedEntities.rewards.routers",
+        "peekOfCode": "reward_router = APIRouter()",
+        "detail": "app.modules.projects.relatedEntities.rewards.routers",
         "documentation": {}
     },
     {
@@ -5171,7 +5264,7 @@
         "kind": 5,
         "importPath": "app.modules.projects.routers",
         "description": "app.modules.projects.routers",
-        "peekOfCode": "project_router = APIRouter()\n@project_router.post(\"/create_project\"\n                     , response_model=Response[ProjectCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,\n    db: AsyncSession = Depends(get_db),\n    title: str = Form(...),\n    description: str = Form(...),\n    category: str = Form(...),",
+        "peekOfCode": "project_router = APIRouter()\nproject_router.include_router(projectConfiguration_router, prefix=\"/project_configurations\")\n@project_router.post(\"/create_project\"\n                     , response_model=Response[ProjectCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,\n    db: AsyncSession = Depends(get_db),\n    title: str = Form(...),\n    description: str = Form(...),",
         "detail": "app.modules.projects.routers",
         "documentation": {}
     },
@@ -5504,7 +5597,7 @@
         "kind": 5,
         "importPath": "app.routes.router",
         "description": "app.routes.router",
-        "peekOfCode": "router = APIRouter()\n# calling a router depends on prefix\nrouter.include_router(user_router, prefix=\"/users\", tags=[\"Users\"])\nrouter.include_router(predefines_router, prefix=\"/predefines\", tags=[\"Predefines\"])\nrouter.include_router(file_router, prefix=\"/files\", tags=[\"Files\"])\nrouter.include_router(project_router, prefix=\"/projects\", tags=[\"Projects\"])",
+        "peekOfCode": "router = APIRouter()\n# calling a router depends on prefix\nrouter.include_router(user_router, prefix=\"/users\", tags=[\"Users\"])\nrouter.include_router(predefine_router, prefix=\"/predefines\", tags=[\"Predefines\"])\nrouter.include_router(project_router, prefix=\"/projects\", tags=[\"Projects\"])\nrouter.include_router(file_router, prefix=\"/files\", tags=[\"Files\"])",
         "detail": "app.routes.router",
         "documentation": {}
     },
