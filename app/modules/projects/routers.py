@@ -1,24 +1,20 @@
 from fastapi import Form, Request, APIRouter, Depends, File, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
-# from app.modules.users.schemas import (UserCreateRequest, UserCreateResponse,
-#     UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse, ProfileUpdateRequest, UserProfileUpdateResponse)
-# from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username, update_user_profile
+from app.responses.models import Response
 from app.database import get_db 
 from app.utils.get_auth import get_auth
 from app.modules.projects.services import create_project
-from app.modules.projects.schemas import ProjectPrivacy, DifficultyLevel
-# from app.responses.handler import create_response
-# from app.responses.models import Response
-# from typing import Optional
+from app.modules.projects.schemas import ProjectPrivacy, DifficultyLevel, ProjectCreateResponse
 import json
 from typing import Optional
 from app.exceptions.models import CustomError
+from app.responses.handler import create_response
 project_router = APIRouter()
 
 
 
 @project_router.post("/create_project"
-                    #  , response_model=Response[UserCreateResponse]
+                     , response_model=Response[ProjectCreateResponse]
                      )
 async def create_project_async (
     request: Request,
@@ -66,8 +62,8 @@ async def create_project_async (
         notePinnedForModules=notePinnedForModules,
         photos=photos,
     )
-    return result
+    # return result
 
     # result =  await create_project(db= db, )
-    # return create_response(result=result, pydantic_model=UserCreateResponse, message="User has registered successfully")
+    return create_response(result=result, pydantic_model=ProjectCreateResponse, message="Project has created successfully")
 
