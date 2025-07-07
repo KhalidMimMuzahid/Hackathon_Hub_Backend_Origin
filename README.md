@@ -374,6 +374,9 @@ List running containers:
 docker ps (you will see all running containers)
 
 docker exec -it <postgres_container_name_or_id> psql -U <your_postgres_user> -d <your_db_name>
+
+example:    docker exec -it d251d6c5b3f8 psql -U postgres -d hub
+
 Run SQL:
 UPDATE users SET role = 'admin' WHERE phone = '+8801716204599';
 

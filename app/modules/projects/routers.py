@@ -10,9 +10,11 @@ from typing import Optional
 from app.exceptions.models import CustomError
 from app.responses.handler import create_response
 from app.modules.projects.relatedEntities.configurations.routers import projectConfiguration_router
+from app.modules.projects.relatedEntities.arrangements.routers import arrangement_router
 project_router = APIRouter()
 
 project_router.include_router(projectConfiguration_router, prefix="/project_configurations")
+project_router.include_router(arrangement_router, prefix="/project_arrangements")
 
 @project_router.post("/create_project"
                      , response_model=Response[ProjectCreateResponse]

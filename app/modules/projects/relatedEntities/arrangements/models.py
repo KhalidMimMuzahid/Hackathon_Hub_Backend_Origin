@@ -8,14 +8,14 @@ class Arrangement(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     projectId = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), unique=True, nullable=False)
-    eventStartsOn = Column(DateTime, nullable=False)
-    eventEndsOn = Column(DateTime, nullable=False)
-    eventLocation = Column(String(255), nullable=False)
+    eventStartsOn = Column(DateTime(timezone=True), nullable=True)
+    eventEndsOn = Column(DateTime(timezone=True), nullable=True)
+    eventLocation = Column(String(255), nullable=True)
     latitude = Column(Integer, nullable=True)
     longitude = Column(Integer, nullable=True)
 
-    publishedOn = Column(DateTime, server_default=func.now())
-    expiredOn = Column(DateTime, nullable=True)
+    publishedOn = Column(DateTime(timezone=True), server_default=func.now())
+    expiredOn = Column(DateTime(timezone=True), nullable=True)
 
     # Optional: Relationship with Project
     project = relationship("Project", back_populates="arrangement")

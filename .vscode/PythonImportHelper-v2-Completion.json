@@ -64,6 +64,22 @@
         "documentation": {}
     },
     {
+        "label": "Sequence",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Union",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "TypedDict",
         "importPath": "typing",
         "description": "typing",
@@ -445,6 +461,14 @@
         "description": "typing",
         "isExtraImport": true,
         "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "op",
+        "importPath": "alembic",
+        "description": "alembic",
+        "isExtraImport": true,
+        "detail": "alembic",
         "documentation": {}
     },
     {
@@ -1706,6 +1730,14 @@
         "documentation": {}
     },
     {
+        "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
         "label": "Base",
         "importPath": "app.database",
         "description": "app.database",
@@ -2132,6 +2164,22 @@
     },
     {
         "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -2587,6 +2635,22 @@
         "documentation": {}
     },
     {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
         "label": "TAuth",
         "importPath": "app.common.types",
         "description": "app.common.types",
@@ -2797,6 +2861,22 @@
     },
     {
         "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "model_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "field_validator",
         "importPath": "pydantic",
         "description": "pydantic",
         "isExtraImport": true,
@@ -3278,6 +3358,22 @@
         "documentation": {}
     },
     {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
         "label": "create_async_engine",
         "importPath": "sqlalchemy.ext.asyncio",
         "description": "sqlalchemy.ext.asyncio",
@@ -3616,6 +3712,14 @@
         "documentation": {}
     },
     {
+        "label": "select",
+        "importPath": "sqlalchemy.future",
+        "description": "sqlalchemy.future",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.future",
+        "documentation": {}
+    },
+    {
         "label": "app.modules.files.models",
         "kind": 6,
         "isExtraImport": true,
@@ -3842,6 +3946,14 @@
         "documentation": {}
     },
     {
+        "label": "Response",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
         "label": "MetaData",
         "importPath": "app.responses.models",
         "description": "app.responses.models",
@@ -3930,6 +4042,22 @@
         "documentation": {}
     },
     {
+        "label": "create_response",
+        "importPath": "app.responses.handler",
+        "description": "app.responses.handler",
+        "isExtraImport": true,
+        "detail": "app.responses.handler",
+        "documentation": {}
+    },
+    {
+        "label": "get_auth",
+        "importPath": "app.utils.get_auth",
+        "description": "app.utils.get_auth",
+        "isExtraImport": true,
+        "detail": "app.utils.get_auth",
+        "documentation": {}
+    },
+    {
         "label": "get_auth",
         "importPath": "app.utils.get_auth",
         "description": "app.utils.get_auth",
@@ -3994,7 +4122,55 @@
         "documentation": {}
     },
     {
+        "label": "ArrangementCreateRequest",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ArrangementCreateResponse",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ArrangementGetResponse",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ArrangementCreateRequest",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "create_arrangement",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.services",
+        "description": "app.modules.projects.relatedEntities.arrangements.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.services",
+        "documentation": {}
+    },
+    {
         "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timezone",
         "importPath": "datetime",
         "description": "datetime",
         "isExtraImport": true,
@@ -4031,6 +4207,81 @@
         "description": "datetime",
         "isExtraImport": true,
         "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.configurations.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.configurations.models",
+        "description": "app.modules.projects.relatedEntities.configurations.models",
+        "detail": "app.modules.projects.relatedEntities.configurations.models",
+        "documentation": {}
+    },
+    {
+        "label": "Configuration",
+        "importPath": "app.modules.projects.relatedEntities.configurations.models",
+        "description": "app.modules.projects.relatedEntities.configurations.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.configurations.models",
+        "documentation": {}
+    },
+    {
+        "label": "Configuration",
+        "importPath": "app.modules.projects.relatedEntities.configurations.models",
+        "description": "app.modules.projects.relatedEntities.configurations.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.configurations.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "Project",
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "Project",
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "Project",
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.arrangements.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.arrangements.models",
+        "description": "app.modules.projects.relatedEntities.arrangements.models",
+        "detail": "app.modules.projects.relatedEntities.arrangements.models",
+        "documentation": {}
+    },
+    {
+        "label": "Arrangement",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.models",
+        "description": "app.modules.projects.relatedEntities.arrangements.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.models",
         "documentation": {}
     },
     {
@@ -4079,48 +4330,6 @@
         "description": "app.modules.projects.relatedEntities.configurations.services",
         "isExtraImport": true,
         "detail": "app.modules.projects.relatedEntities.configurations.services",
-        "documentation": {}
-    },
-    {
-        "label": "app.modules.projects.relatedEntities.configurations.models",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "app.modules.projects.relatedEntities.configurations.models",
-        "description": "app.modules.projects.relatedEntities.configurations.models",
-        "detail": "app.modules.projects.relatedEntities.configurations.models",
-        "documentation": {}
-    },
-    {
-        "label": "Configuration",
-        "importPath": "app.modules.projects.relatedEntities.configurations.models",
-        "description": "app.modules.projects.relatedEntities.configurations.models",
-        "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.configurations.models",
-        "documentation": {}
-    },
-    {
-        "label": "app.modules.projects.models",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "app.modules.projects.models",
-        "description": "app.modules.projects.models",
-        "detail": "app.modules.projects.models",
-        "documentation": {}
-    },
-    {
-        "label": "Project",
-        "importPath": "app.modules.projects.models",
-        "description": "app.modules.projects.models",
-        "isExtraImport": true,
-        "detail": "app.modules.projects.models",
-        "documentation": {}
-    },
-    {
-        "label": "Project",
-        "importPath": "app.modules.projects.models",
-        "description": "app.modules.projects.models",
-        "isExtraImport": true,
-        "detail": "app.modules.projects.models",
         "documentation": {}
     },
     {
@@ -4193,6 +4402,14 @@
         "description": "app.modules.projects.relatedEntities.configurations.routers",
         "isExtraImport": true,
         "detail": "app.modules.projects.relatedEntities.configurations.routers",
+        "documentation": {}
+    },
+    {
+        "label": "arrangement_router",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.routers",
+        "description": "app.modules.projects.relatedEntities.arrangements.routers",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.routers",
         "documentation": {}
     },
     {
@@ -4444,15 +4661,6 @@
         "documentation": {}
     },
     {
-        "label": "app.modules.projects.relatedEntities.arrangements.models",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "app.modules.projects.relatedEntities.arrangements.models",
-        "description": "app.modules.projects.relatedEntities.arrangements.models",
-        "detail": "app.modules.projects.relatedEntities.arrangements.models",
-        "documentation": {}
-    },
-    {
         "label": "app.modules.projects.relatedEntities.rewards.models",
         "kind": 6,
         "isExtraImport": true,
@@ -4590,6 +4798,24 @@
         "description": "alembic.versions.39ed850f3f5f_",
         "peekOfCode": "def downgrade() -> None:\n    # ### commands auto generated by Alembic - please adjust! ###\n    pass\n    # ### end Alembic commands ###",
         "detail": "alembic.versions.39ed850f3f5f_",
+        "documentation": {}
+    },
+    {
+        "label": "upgrade",
+        "kind": 2,
+        "importPath": "alembic.versions.3e4ea6a0963b_change_datetime_columns_to_timestamp_",
+        "description": "alembic.versions.3e4ea6a0963b_change_datetime_columns_to_timestamp_",
+        "peekOfCode": "def upgrade():\n    op.alter_column('arrangements', 'eventStartsOn',\n        type_='TIMESTAMP WITH TIME ZONE',\n        existing_type='TIMESTAMP WITHOUT TIME ZONE'\n    )\n    op.alter_column('arrangements', 'eventEndsOn',\n        type_='TIMESTAMP WITH TIME ZONE',\n        existing_type='TIMESTAMP WITHOUT TIME ZONE'\n    )\n    op.alter_column('arrangements', 'publishedOn',",
+        "detail": "alembic.versions.3e4ea6a0963b_change_datetime_columns_to_timestamp_",
+        "documentation": {}
+    },
+    {
+        "label": "downgrade",
+        "kind": 2,
+        "importPath": "alembic.versions.3e4ea6a0963b_change_datetime_columns_to_timestamp_",
+        "description": "alembic.versions.3e4ea6a0963b_change_datetime_columns_to_timestamp_",
+        "peekOfCode": "def downgrade():\n    op.alter_column('arrangements', 'eventStartsOn',\n        type_='TIMESTAMP WITHOUT TIME ZONE',\n        existing_type='TIMESTAMP WITH TIME ZONE'\n    )\n    op.alter_column('arrangements', 'eventEndsOn',\n        type_='TIMESTAMP WITHOUT TIME ZONE',\n        existing_type='TIMESTAMP WITH TIME ZONE'\n    )\n    op.alter_column('arrangements', 'publishedOn',",
+        "detail": "alembic.versions.3e4ea6a0963b_change_datetime_columns_to_timestamp_",
         "documentation": {}
     },
     {
@@ -5317,7 +5543,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.arrangements.models",
         "description": "app.modules.projects.relatedEntities.arrangements.models",
-        "peekOfCode": "class Arrangement(Base):\n    __tablename__ = \"arrangements\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), unique=True, nullable=False)\n    eventStartsOn = Column(DateTime, nullable=False)\n    eventEndsOn = Column(DateTime, nullable=False)\n    eventLocation = Column(String(255), nullable=False)\n    latitude = Column(Integer, nullable=True)\n    longitude = Column(Integer, nullable=True)\n    publishedOn = Column(DateTime, server_default=func.now())",
+        "peekOfCode": "class Arrangement(Base):\n    __tablename__ = \"arrangements\"\n    id = Column(Integer, primary_key=True, index=True)\n    projectId = Column(Integer, ForeignKey(\"projects.id\", ondelete=\"CASCADE\"), unique=True, nullable=False)\n    eventStartsOn = Column(DateTime(timezone=True), nullable=True)\n    eventEndsOn = Column(DateTime(timezone=True), nullable=True)\n    eventLocation = Column(String(255), nullable=True)\n    latitude = Column(Integer, nullable=True)\n    longitude = Column(Integer, nullable=True)\n    publishedOn = Column(DateTime(timezone=True), server_default=func.now())",
         "detail": "app.modules.projects.relatedEntities.arrangements.models",
         "documentation": {}
     },
@@ -5326,7 +5552,7 @@
         "kind": 5,
         "importPath": "app.modules.projects.relatedEntities.arrangements.routers",
         "description": "app.modules.projects.relatedEntities.arrangements.routers",
-        "peekOfCode": "arrangement_router = APIRouter()",
+        "peekOfCode": "arrangement_router = APIRouter()\n@arrangement_router.post(\"/create_arrangement\"\n                     ,response_model=Response[ArrangementCreateResponse]\n                     )\nasync def create_arrangement_(\n    request: Request,\n    body: ArrangementCreateRequest,\n    db: AsyncSession = Depends(get_db),\n):\n    auth = get_auth(request)",
         "detail": "app.modules.projects.relatedEntities.arrangements.routers",
         "documentation": {}
     },
@@ -5335,7 +5561,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
         "description": "app.modules.projects.relatedEntities.arrangements.schemas",
-        "peekOfCode": "class ArrangementCreateRequest(BaseModel):\n    projectId: int\n    eventStartsOn: datetime\n    eventEndsOn: datetime\n    eventLocation: str\n    latitude: Optional[int] = None\n    longitude: Optional[int] = None\n    publishedOn: datetime\n    expiredOn: Optional[datetime] = None\n    class Config:",
+        "peekOfCode": "class ArrangementCreateRequest(BaseModel):\n    projectId: int\n    eventStartsOn: Optional[datetime] = None\n    eventEndsOn: Optional[datetime] = None\n    eventLocation: Optional[str] = None\n    latitude: Optional[int] = None\n    longitude: Optional[int] = None\n    publishedOn: Optional[datetime] = None\n    expiredOn: Optional[datetime] = None\n    @model_validator(mode=\"before\")",
         "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
         "documentation": {}
     },
@@ -5344,7 +5570,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
         "description": "app.modules.projects.relatedEntities.arrangements.schemas",
-        "peekOfCode": "class ArrangementCreateResponse(BaseModel):\n    id: int\n    projectId: int\n    eventStartsOn: datetime\n    eventEndsOn: datetime\n    eventLocation: str\n    latitude: Optional[int] = None\n    longitude: Optional[int] = None\n    publishedOn: datetime\n    expiredOn: Optional[datetime] = None",
+        "peekOfCode": "class ArrangementCreateResponse(BaseModel):\n    id: int\n    projectId: int\n    eventStartsOn:  Optional[datetime] = None\n    eventEndsOn:  Optional[datetime] = None\n    eventLocation: Optional[str] = None\n    latitude: Optional[int] = None\n    longitude: Optional[int] = None\n    publishedOn:  Optional[datetime] = None\n    expiredOn: Optional[datetime] = None",
         "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
         "documentation": {}
     },
@@ -5551,7 +5777,7 @@
         "kind": 5,
         "importPath": "app.modules.projects.routers",
         "description": "app.modules.projects.routers",
-        "peekOfCode": "project_router = APIRouter()\nproject_router.include_router(projectConfiguration_router, prefix=\"/project_configurations\")\n@project_router.post(\"/create_project\"\n                     , response_model=Response[ProjectCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,\n    db: AsyncSession = Depends(get_db),\n    title: str = Form(...),\n    description: str = Form(...),",
+        "peekOfCode": "project_router = APIRouter()\nproject_router.include_router(projectConfiguration_router, prefix=\"/project_configurations\")\nproject_router.include_router(arrangement_router, prefix=\"/project_arrangements\")\n@project_router.post(\"/create_project\"\n                     , response_model=Response[ProjectCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,\n    db: AsyncSession = Depends(get_db),\n    title: str = Form(...),",
         "detail": "app.modules.projects.routers",
         "documentation": {}
     },

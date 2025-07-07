@@ -117,7 +117,7 @@ async def update_user_profile(
     user_id = auth["id"]
 
     # Fetch the user from the database
-    user_result = await db.execute(select(User).where(User.id == user_id))
+    user_result = await db.execute(select(User).where(User.id == int(user_id)))
     user = user_result.scalar_one_or_none()
 
     if not user:
