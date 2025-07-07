@@ -2475,6 +2475,14 @@
         "documentation": {}
     },
     {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
         "label": "TAuth",
         "importPath": "app.common.types",
         "description": "app.common.types",
@@ -3440,6 +3448,14 @@
         "documentation": {}
     },
     {
+        "label": "select",
+        "importPath": "sqlalchemy.future",
+        "description": "sqlalchemy.future",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.future",
+        "documentation": {}
+    },
+    {
         "label": "app.modules.files.models",
         "kind": 6,
         "isExtraImport": true,
@@ -3770,6 +3786,14 @@
         "documentation": {}
     },
     {
+        "label": "PredefinedProjectCategory",
+        "importPath": "app.modules.predefines.projectCategories.models",
+        "description": "app.modules.predefines.projectCategories.models",
+        "isExtraImport": true,
+        "detail": "app.modules.predefines.projectCategories.models",
+        "documentation": {}
+    },
+    {
         "label": "query_builder",
         "importPath": "app.utils.query_builder",
         "description": "app.utils.query_builder",
@@ -3794,6 +3818,22 @@
         "documentation": {}
     },
     {
+        "label": "update_project",
+        "importPath": "app.modules.projects.services",
+        "description": "app.modules.projects.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.services",
+        "documentation": {}
+    },
+    {
+        "label": "get_project",
+        "importPath": "app.modules.projects.services",
+        "description": "app.modules.projects.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.services",
+        "documentation": {}
+    },
+    {
         "label": "ProjectPrivacy",
         "importPath": "app.modules.projects.schemas",
         "description": "app.modules.projects.schemas",
@@ -3811,6 +3851,22 @@
     },
     {
         "label": "ProjectCreateResponse",
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectUpdateResponse",
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectGetResponse",
         "importPath": "app.modules.projects.schemas",
         "description": "app.modules.projects.schemas",
         "isExtraImport": true,
@@ -5143,6 +5199,24 @@
         "importPath": "app.modules.projects.schemas",
         "description": "app.modules.projects.schemas",
         "peekOfCode": "class ProjectCreateResponse(BaseModel):\n    id: int\n    title: str\n    description: str\n    photoUrl: Optional[str] = None\n    category: str\n    supportEmail: str\n    privacy: str\n    difficultyLevel: str\n    points: int",
+        "detail": "app.modules.projects.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectUpdateResponse",
+        "kind": 6,
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "peekOfCode": "class ProjectUpdateResponse(ProjectCreateResponse):\n    pass\nclass ProjectGetResponse(ProjectCreateResponse):\n    pass",
+        "detail": "app.modules.projects.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectGetResponse",
+        "kind": 6,
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "peekOfCode": "class ProjectGetResponse(ProjectCreateResponse):\n    pass",
         "detail": "app.modules.projects.schemas",
         "documentation": {}
     },

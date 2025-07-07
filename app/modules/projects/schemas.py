@@ -30,3 +30,10 @@ class ProjectCreateResponse(BaseModel):
 
     class Config:
         orm_mode = True
+        extra = "ignore"  # This will ignore any extra fields
+
+
+class ProjectUpdateResponse(ProjectCreateResponse):
+    pass
+class ProjectGetResponse(ProjectCreateResponse):
+    pass
