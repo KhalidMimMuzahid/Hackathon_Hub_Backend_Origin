@@ -320,6 +320,38 @@
         "documentation": {}
     },
     {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "List",
         "importPath": "typing",
         "description": "typing",
@@ -1834,6 +1866,14 @@
         "documentation": {}
     },
     {
+        "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
         "label": "Base",
         "importPath": "app.database",
         "description": "app.database",
@@ -1967,6 +2007,22 @@
         "isExtraImport": true,
         "importPath": "enum",
         "description": "enum",
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
         "detail": "enum",
         "documentation": {}
     },
@@ -2323,7 +2379,55 @@
         "documentation": {}
     },
     {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Form",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
         "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "File",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -2779,6 +2883,30 @@
         "documentation": {}
     },
     {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
         "label": "TAuth",
         "importPath": "app.common.types",
         "description": "app.common.types",
@@ -2981,6 +3109,30 @@
     },
     {
         "label": "model_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "model_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "field_validator",
         "importPath": "pydantic",
         "description": "pydantic",
         "isExtraImport": true,
@@ -3542,6 +3694,22 @@
         "documentation": {}
     },
     {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
         "label": "create_async_engine",
         "importPath": "sqlalchemy.ext.asyncio",
         "description": "sqlalchemy.ext.asyncio",
@@ -3848,6 +4016,22 @@
         "documentation": {}
     },
     {
+        "label": "upload_file",
+        "importPath": "app.modules.files.services",
+        "description": "app.modules.files.services",
+        "isExtraImport": true,
+        "detail": "app.modules.files.services",
+        "documentation": {}
+    },
+    {
+        "label": "select",
+        "importPath": "sqlalchemy.future",
+        "description": "sqlalchemy.future",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.future",
+        "documentation": {}
+    },
+    {
         "label": "select",
         "importPath": "sqlalchemy.future",
         "description": "sqlalchemy.future",
@@ -4146,6 +4330,14 @@
         "documentation": {}
     },
     {
+        "label": "Response",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
         "label": "MetaData",
         "importPath": "app.responses.models",
         "description": "app.responses.models",
@@ -4250,6 +4442,22 @@
         "documentation": {}
     },
     {
+        "label": "create_response",
+        "importPath": "app.responses.handler",
+        "description": "app.responses.handler",
+        "isExtraImport": true,
+        "detail": "app.responses.handler",
+        "documentation": {}
+    },
+    {
+        "label": "get_auth",
+        "importPath": "app.utils.get_auth",
+        "description": "app.utils.get_auth",
+        "isExtraImport": true,
+        "detail": "app.utils.get_auth",
+        "documentation": {}
+    },
+    {
         "label": "get_auth",
         "importPath": "app.utils.get_auth",
         "description": "app.utils.get_auth",
@@ -4311,6 +4519,14 @@
         "description": "app.modules.predefines.projectCategories.models",
         "isExtraImport": true,
         "detail": "app.modules.predefines.projectCategories.models",
+        "documentation": {}
+    },
+    {
+        "label": "query_builder",
+        "importPath": "app.utils.query_builder",
+        "description": "app.utils.query_builder",
+        "isExtraImport": true,
+        "detail": "app.utils.query_builder",
         "documentation": {}
     },
     {
@@ -4434,6 +4650,14 @@
         "documentation": {}
     },
     {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
         "label": "timedelta",
         "importPath": "datetime",
         "description": "datetime",
@@ -4447,6 +4671,14 @@
         "isExtraImport": true,
         "importPath": "app.modules.projects.models",
         "description": "app.modules.projects.models",
+        "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "Project",
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "isExtraImport": true,
         "detail": "app.modules.projects.models",
         "documentation": {}
     },
@@ -4638,6 +4870,71 @@
         "documentation": {}
     },
     {
+        "label": "create_reward",
+        "importPath": "app.modules.projects.relatedEntities.rewards.services",
+        "description": "app.modules.projects.relatedEntities.rewards.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.rewards.services",
+        "documentation": {}
+    },
+    {
+        "label": "list_rewards",
+        "importPath": "app.modules.projects.relatedEntities.rewards.services",
+        "description": "app.modules.projects.relatedEntities.rewards.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.rewards.services",
+        "documentation": {}
+    },
+    {
+        "label": "RewardCreateRequest",
+        "importPath": "app.modules.projects.relatedEntities.rewards.schemas",
+        "description": "app.modules.projects.relatedEntities.rewards.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.rewards.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "RewardCreateResponse",
+        "importPath": "app.modules.projects.relatedEntities.rewards.schemas",
+        "description": "app.modules.projects.relatedEntities.rewards.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.rewards.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "RewardGetResponse",
+        "importPath": "app.modules.projects.relatedEntities.rewards.schemas",
+        "description": "app.modules.projects.relatedEntities.rewards.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.rewards.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "RewardCreateRequest",
+        "importPath": "app.modules.projects.relatedEntities.rewards.schemas",
+        "description": "app.modules.projects.relatedEntities.rewards.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.rewards.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.rewards.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.rewards.models",
+        "description": "app.modules.projects.relatedEntities.rewards.models",
+        "detail": "app.modules.projects.relatedEntities.rewards.models",
+        "documentation": {}
+    },
+    {
+        "label": "Reward",
+        "importPath": "app.modules.projects.relatedEntities.rewards.models",
+        "description": "app.modules.projects.relatedEntities.rewards.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.rewards.models",
+        "documentation": {}
+    },
+    {
         "label": "create_project",
         "importPath": "app.modules.projects.services",
         "description": "app.modules.projects.services",
@@ -4723,6 +5020,14 @@
         "description": "app.modules.projects.relatedEntities.achievements.routers",
         "isExtraImport": true,
         "detail": "app.modules.projects.relatedEntities.achievements.routers",
+        "documentation": {}
+    },
+    {
+        "label": "reward_router",
+        "importPath": "app.modules.projects.relatedEntities.rewards.routers",
+        "description": "app.modules.projects.relatedEntities.rewards.routers",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.rewards.routers",
         "documentation": {}
     },
     {
@@ -4971,15 +5276,6 @@
         "importPath": "asyncpg",
         "description": "asyncpg",
         "detail": "asyncpg",
-        "documentation": {}
-    },
-    {
-        "label": "app.modules.projects.relatedEntities.rewards.models",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "app.modules.projects.relatedEntities.rewards.models",
-        "description": "app.modules.projects.relatedEntities.rewards.models",
-        "detail": "app.modules.projects.relatedEntities.rewards.models",
         "documentation": {}
     },
     {
@@ -6090,8 +6386,44 @@
         "kind": 5,
         "importPath": "app.modules.projects.relatedEntities.rewards.routers",
         "description": "app.modules.projects.relatedEntities.rewards.routers",
-        "peekOfCode": "reward_router = APIRouter()",
+        "peekOfCode": "reward_router = APIRouter()\n@reward_router.post(\"/create_reward\"\n                     ,response_model=Response[RewardCreateResponse]\n                     )\nasync def create_reward_(\n    request: Request,\n    db: AsyncSession = Depends(get_db),\n    payload: str = Form(...),\n    thumbnailPhoto: Optional[UploadFile] = File(None),\n):",
         "detail": "app.modules.projects.relatedEntities.rewards.routers",
+        "documentation": {}
+    },
+    {
+        "label": "RewardForEnum",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.rewards.schemas",
+        "description": "app.modules.projects.relatedEntities.rewards.schemas",
+        "peekOfCode": "class RewardForEnum(Enum):\n    individual = \"individual\"\n    team = \"team\"\nclass RewardCreateRequest(BaseModel):\n    projectId: int\n    title: str\n    # photoUrl: Optional[str] = None\n    description: Optional[str] = None\n    rewardFor: RewardForEnum\n    @model_validator(mode=\"before\")",
+        "detail": "app.modules.projects.relatedEntities.rewards.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "RewardCreateRequest",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.rewards.schemas",
+        "description": "app.modules.projects.relatedEntities.rewards.schemas",
+        "peekOfCode": "class RewardCreateRequest(BaseModel):\n    projectId: int\n    title: str\n    # photoUrl: Optional[str] = None\n    description: Optional[str] = None\n    rewardFor: RewardForEnum\n    @model_validator(mode=\"before\")\n    @classmethod\n    def validate_fields(cls, values):\n        required_fields = [\"projectId\", \"title\", \"rewardFor\"]",
+        "detail": "app.modules.projects.relatedEntities.rewards.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "RewardCreateResponse",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.rewards.schemas",
+        "description": "app.modules.projects.relatedEntities.rewards.schemas",
+        "peekOfCode": "class RewardCreateResponse(BaseModel):\n    id: int\n    projectId: int\n    title: str\n    photoUrl: Optional[str] = None\n    description: Optional[str] = None\n    rewardFor: RewardForEnum\n    createdAt: datetime\n    updatedAt: Optional[datetime] = None\n    class Config:",
+        "detail": "app.modules.projects.relatedEntities.rewards.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "RewardGetResponse",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.rewards.schemas",
+        "description": "app.modules.projects.relatedEntities.rewards.schemas",
+        "peekOfCode": "class RewardGetResponse(RewardCreateResponse):\n    pass",
+        "detail": "app.modules.projects.relatedEntities.rewards.schemas",
         "documentation": {}
     },
     {
@@ -6126,7 +6458,7 @@
         "kind": 5,
         "importPath": "app.modules.projects.routers",
         "description": "app.modules.projects.routers",
-        "peekOfCode": "project_router = APIRouter()\nproject_router.include_router(projectConfiguration_router, prefix=\"/project_configurations\")\nproject_router.include_router(arrangement_router, prefix=\"/project_arrangements\")\nproject_router.include_router(achievement_router, prefix=\"/project_achievements\")\n@project_router.post(\"/create_project\"\n                     , response_model=Response[ProjectCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,\n    db: AsyncSession = Depends(get_db),",
+        "peekOfCode": "project_router = APIRouter()\nproject_router.include_router(projectConfiguration_router, prefix=\"/project_configurations\")\nproject_router.include_router(arrangement_router, prefix=\"/project_arrangements\")\nproject_router.include_router(achievement_router, prefix=\"/project_achievements\")\nproject_router.include_router(reward_router, prefix=\"/project_rewards\")\n@project_router.post(\"/create_project\"\n                     , response_model=Response[ProjectCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,",
         "detail": "app.modules.projects.routers",
         "documentation": {}
     },
