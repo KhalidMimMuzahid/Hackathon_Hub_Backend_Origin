@@ -38,16 +38,23 @@ async def create_achievement(
     if not isinstance(rule, str):
         raise CustomError(status_code=422, message=f"Invalid rule value: {rule}. Must be a string.")
 
+
     # Check if the rule is valid then check for related fields
-    # if rule == "r_01_min___point_on_whole_project":
-    #     if achievement_data.get("r_01_minPoint") is None:
-    #         raise CustomError(status_code=422, message="r_01_minPoint field is required for this rule")
-    # elif rule == "r_02_min___module_completion":
-    #     if achievement_data.get("r_02_totalModuleCompletion") is None:
-    #         raise CustomError(status_code=422, message="r_02_totalModuleCompletion field is required for this rule")
-    # elif rule == "r_04_be_one_of_the_first___players_on_the_project":
-    #     if achievement_data.get("r_04_firstNthPlayer") is None:
-    #         raise CustomError(status_code=422, message="r_04_firstNthPlayer field is required for this rule")
+    if rule == "r_01_min___point_on_whole_project":
+        if achievement_data.get("r_01_minPoint") is None:
+            raise CustomError(status_code=422, message="r_01_minPoint field is required for this rule")
+        achievement_data["r_02_totalModuleCompletion"] = None  # Ensure this field is not set for this rule
+        achievement_data["r_04_firstNthPlayer"] = None
+    elif rule == "r_02_min___module_completion":
+        if achievement_data.get("r_02_totalModuleCompletion") is None:
+            raise CustomError(status_code=422, message="r_02_totalModuleCompletion field is required for this rule")
+        achievement_data["r_01_minPoint"] = None  # Ensure this field is not set for this rule
+        achievement_data["r_04_firstNthPlayer"] = None
+    elif rule == "r_04_be_one_of_the_first___players_on_the_project":
+        if achievement_data.get("r_04_firstNthPlayer") is None:
+            raise CustomError(status_code=422, message="r_04_firstNthPlayer field is required for this rule")
+        achievement_data["r_01_minPoint"] = None  # Ensure this field is not set for this rule
+        achievement_data["r_02_totalModuleCompletion"] = None
     
     # if any rule is related to any DB field, then check if the field is present 
 
