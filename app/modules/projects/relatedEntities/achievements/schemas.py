@@ -110,3 +110,6 @@ class AchievementCreateResponse(BaseModel):
 
     class Config:
         orm_mode = True
+
+class AchievementGetResponse(AchievementCreateResponse):
+    pass

@@ -4322,6 +4322,14 @@
         "documentation": {}
     },
     {
+        "label": "query_builder",
+        "importPath": "app.utils.query_builder",
+        "description": "app.utils.query_builder",
+        "isExtraImport": true,
+        "detail": "app.utils.query_builder",
+        "documentation": {}
+    },
+    {
         "label": "project_category_router",
         "importPath": "app.modules.predefines.projectCategories.routers",
         "description": "app.modules.predefines.projectCategories.routers",
@@ -4346,6 +4354,14 @@
         "documentation": {}
     },
     {
+        "label": "AchievementGetResponse",
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
+        "documentation": {}
+    },
+    {
         "label": "AchievementCreateRequest",
         "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
         "description": "app.modules.projects.relatedEntities.achievements.schemas",
@@ -4355,6 +4371,14 @@
     },
     {
         "label": "create_achievement",
+        "importPath": "app.modules.projects.relatedEntities.achievements.services",
+        "description": "app.modules.projects.relatedEntities.achievements.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.achievements.services",
+        "documentation": {}
+    },
+    {
+        "label": "list_achievements",
         "importPath": "app.modules.projects.relatedEntities.achievements.services",
         "description": "app.modules.projects.relatedEntities.achievements.services",
         "isExtraImport": true,
@@ -5851,6 +5875,15 @@
         "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
         "description": "app.modules.projects.relatedEntities.achievements.schemas",
         "peekOfCode": "class AchievementCreateResponse(BaseModel):\n    id: int\n    projectId: int\n    title: str\n    photoUrl: Optional[str] = None\n    descriptionBeforeUnLocked: Optional[str] = None\n    descriptionAfterUnLocked: Optional[str] = None\n    rule: AchievementRuleEnum\n    achievementFor: AchievementForEnum\n    # Rule-specific fields",
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "AchievementGetResponse",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
+        "peekOfCode": "class AchievementGetResponse(AchievementCreateResponse):\n    pass",
         "detail": "app.modules.projects.relatedEntities.achievements.schemas",
         "documentation": {}
     },

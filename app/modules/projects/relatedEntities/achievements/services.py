@@ -1,4 +1,4 @@
-
+from app.utils.query_builder import  query_builder
 from fastapi import UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -75,3 +75,8 @@ async def create_achievement(
         raise CustomError(status_code=401, message="Something Went Wrong")
 
     return new_achievement
+
+
+async def list_achievements(db: AsyncSession,page, limit, project_id: int):
+    filters = {"projectId": project_id}  # Dynamic filters
+    return await query_builder(db, Achievement, filters, page, limit)

@@ -27,7 +27,7 @@ async def create_project_category_(request: Request,category: ProjectCategoryCre
 
 
 @project_category_router.get("/get_project_categories"
-                    #  , response_model=Response[list[ProjectCategoryListResponse]]
+                     , response_model=Response[list[ProjectCategoryListResponse]]
                      )
 async def list_project_categories_(page:int=1, limit:int=10, title:str=None, db: AsyncSession = Depends(get_db)):
     result =  await list_project_categories(db, page, limit, title )

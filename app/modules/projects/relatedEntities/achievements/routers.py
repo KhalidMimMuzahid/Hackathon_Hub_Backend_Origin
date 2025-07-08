@@ -4,9 +4,9 @@ import json
 import re
 from typing import Optional
 from app.modules.projects.relatedEntities.achievements.schemas import (AchievementCreateRequest,
-    AchievementCreateResponse)
+    AchievementCreateResponse, AchievementGetResponse)
 from app.exceptions.models import CustomError
-from app.modules.projects.relatedEntities.achievements.services import create_achievement
+from app.modules.projects.relatedEntities.achievements.services import create_achievement, list_achievements
 achievement_router = APIRouter()
 from app.database import get_db
 from app.utils.get_auth import get_auth
@@ -45,7 +45,12 @@ async def create_achievement_(
     )
     return create_response(result=result, pydantic_model=AchievementCreateResponse, message="Achievement has created successfully")
 
-    # Placeholder for actual implementation
-    # return {"message": "Achievement created successfully"}
 
 
+
+@achievement_router.get("/get_achievements"
+                     , response_model=Response[list[AchievementGetResponse]]
+                     )
+async def list_achievements_(project_id: int, page:int=1, limit:int=10, db: AsyncSession = Depends(get_db)):
+    result =  await list_achievements(db, page, limit, project_id )
+    return create_response(result=result["data"], pydantic_model=AchievementGetResponse, message="Achievements have retrieved successfully", meta_data=result["meta_data"] )
