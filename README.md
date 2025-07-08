@@ -1,4 +1,4 @@
-# OnChain FastAPI Application
+# OnChain FastAPI Application 
 
 A modern FastAPI application with GraphQL support, PostgreSQL database, and Docker containerization for blockchain/onchain development.
 
