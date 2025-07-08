@@ -264,6 +264,38 @@
         "documentation": {}
     },
     {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
         "label": "Optional",
         "importPath": "typing",
         "description": "typing",
@@ -1722,6 +1754,14 @@
         "documentation": {}
     },
     {
+        "label": "get_db",
+        "importPath": "app.database",
+        "description": "app.database",
+        "isExtraImport": true,
+        "detail": "app.database",
+        "documentation": {}
+    },
+    {
         "label": "Base",
         "importPath": "app.database",
         "description": "app.database",
@@ -1979,6 +2019,22 @@
         "documentation": {}
     },
     {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
+        "label": "Enum",
+        "importPath": "enum",
+        "description": "enum",
+        "isExtraImport": true,
+        "detail": "enum",
+        "documentation": {}
+    },
+    {
         "label": "Request",
         "importPath": "fastapi",
         "description": "fastapi",
@@ -2155,7 +2211,55 @@
         "documentation": {}
     },
     {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Form",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
         "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "File",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "UploadFile",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -2651,6 +2755,30 @@
         "documentation": {}
     },
     {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
+        "label": "CustomError",
+        "importPath": "app.exceptions.models",
+        "description": "app.exceptions.models",
+        "isExtraImport": true,
+        "detail": "app.exceptions.models",
+        "documentation": {}
+    },
+    {
         "label": "TAuth",
         "importPath": "app.common.types",
         "description": "app.common.types",
@@ -2853,6 +2981,30 @@
     },
     {
         "label": "model_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "model_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "field_validator",
         "importPath": "pydantic",
         "description": "pydantic",
         "isExtraImport": true,
@@ -3374,6 +3526,22 @@
         "documentation": {}
     },
     {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
+        "label": "AsyncSession",
+        "importPath": "sqlalchemy.ext.asyncio",
+        "description": "sqlalchemy.ext.asyncio",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.ext.asyncio",
+        "documentation": {}
+    },
+    {
         "label": "create_async_engine",
         "importPath": "sqlalchemy.ext.asyncio",
         "description": "sqlalchemy.ext.asyncio",
@@ -3672,6 +3840,22 @@
         "documentation": {}
     },
     {
+        "label": "upload_file",
+        "importPath": "app.modules.files.services",
+        "description": "app.modules.files.services",
+        "isExtraImport": true,
+        "detail": "app.modules.files.services",
+        "documentation": {}
+    },
+    {
+        "label": "select",
+        "importPath": "sqlalchemy.future",
+        "description": "sqlalchemy.future",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.future",
+        "documentation": {}
+    },
+    {
         "label": "select",
         "importPath": "sqlalchemy.future",
         "description": "sqlalchemy.future",
@@ -3954,6 +4138,14 @@
         "documentation": {}
     },
     {
+        "label": "Response",
+        "importPath": "app.responses.models",
+        "description": "app.responses.models",
+        "isExtraImport": true,
+        "detail": "app.responses.models",
+        "documentation": {}
+    },
+    {
         "label": "MetaData",
         "importPath": "app.responses.models",
         "description": "app.responses.models",
@@ -4050,6 +4242,22 @@
         "documentation": {}
     },
     {
+        "label": "create_response",
+        "importPath": "app.responses.handler",
+        "description": "app.responses.handler",
+        "isExtraImport": true,
+        "detail": "app.responses.handler",
+        "documentation": {}
+    },
+    {
+        "label": "get_auth",
+        "importPath": "app.utils.get_auth",
+        "description": "app.utils.get_auth",
+        "isExtraImport": true,
+        "detail": "app.utils.get_auth",
+        "documentation": {}
+    },
+    {
         "label": "get_auth",
         "importPath": "app.utils.get_auth",
         "description": "app.utils.get_auth",
@@ -4122,51 +4330,43 @@
         "documentation": {}
     },
     {
-        "label": "ArrangementCreateRequest",
-        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
-        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "label": "AchievementCreateRequest",
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
         "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
         "documentation": {}
     },
     {
-        "label": "ArrangementCreateResponse",
-        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
-        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "label": "AchievementCreateResponse",
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
         "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
         "documentation": {}
     },
     {
-        "label": "ArrangementGetResponse",
-        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
-        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "label": "AchievementCreateRequest",
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
         "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
         "documentation": {}
     },
     {
-        "label": "ArrangementCreateRequest",
-        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
-        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "label": "create_achievement",
+        "importPath": "app.modules.projects.relatedEntities.achievements.services",
+        "description": "app.modules.projects.relatedEntities.achievements.services",
         "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "detail": "app.modules.projects.relatedEntities.achievements.services",
         "documentation": {}
     },
     {
-        "label": "create_arrangement",
-        "importPath": "app.modules.projects.relatedEntities.arrangements.services",
-        "description": "app.modules.projects.relatedEntities.arrangements.services",
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
         "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.arrangements.services",
-        "documentation": {}
-    },
-    {
-        "label": "get_arrangement",
-        "importPath": "app.modules.projects.relatedEntities.arrangements.services",
-        "description": "app.modules.projects.relatedEntities.arrangements.services",
-        "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.arrangements.services",
+        "detail": "datetime",
         "documentation": {}
     },
     {
@@ -4218,31 +4418,6 @@
         "documentation": {}
     },
     {
-        "label": "app.modules.projects.relatedEntities.configurations.models",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "app.modules.projects.relatedEntities.configurations.models",
-        "description": "app.modules.projects.relatedEntities.configurations.models",
-        "detail": "app.modules.projects.relatedEntities.configurations.models",
-        "documentation": {}
-    },
-    {
-        "label": "Configuration",
-        "importPath": "app.modules.projects.relatedEntities.configurations.models",
-        "description": "app.modules.projects.relatedEntities.configurations.models",
-        "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.configurations.models",
-        "documentation": {}
-    },
-    {
-        "label": "Configuration",
-        "importPath": "app.modules.projects.relatedEntities.configurations.models",
-        "description": "app.modules.projects.relatedEntities.configurations.models",
-        "isExtraImport": true,
-        "detail": "app.modules.projects.relatedEntities.configurations.models",
-        "documentation": {}
-    },
-    {
         "label": "app.modules.projects.models",
         "kind": 6,
         "isExtraImport": true,
@@ -4273,6 +4448,104 @@
         "description": "app.modules.projects.models",
         "isExtraImport": true,
         "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "Project",
+        "importPath": "app.modules.projects.models",
+        "description": "app.modules.projects.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.models",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.achievements.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.achievements.models",
+        "description": "app.modules.projects.relatedEntities.achievements.models",
+        "detail": "app.modules.projects.relatedEntities.achievements.models",
+        "documentation": {}
+    },
+    {
+        "label": "Achievement",
+        "importPath": "app.modules.projects.relatedEntities.achievements.models",
+        "description": "app.modules.projects.relatedEntities.achievements.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.achievements.models",
+        "documentation": {}
+    },
+    {
+        "label": "ArrangementCreateRequest",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ArrangementCreateResponse",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ArrangementGetResponse",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ArrangementCreateRequest",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "description": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "create_arrangement",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.services",
+        "description": "app.modules.projects.relatedEntities.arrangements.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.services",
+        "documentation": {}
+    },
+    {
+        "label": "get_arrangement",
+        "importPath": "app.modules.projects.relatedEntities.arrangements.services",
+        "description": "app.modules.projects.relatedEntities.arrangements.services",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.arrangements.services",
+        "documentation": {}
+    },
+    {
+        "label": "app.modules.projects.relatedEntities.configurations.models",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "app.modules.projects.relatedEntities.configurations.models",
+        "description": "app.modules.projects.relatedEntities.configurations.models",
+        "detail": "app.modules.projects.relatedEntities.configurations.models",
+        "documentation": {}
+    },
+    {
+        "label": "Configuration",
+        "importPath": "app.modules.projects.relatedEntities.configurations.models",
+        "description": "app.modules.projects.relatedEntities.configurations.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.configurations.models",
+        "documentation": {}
+    },
+    {
+        "label": "Configuration",
+        "importPath": "app.modules.projects.relatedEntities.configurations.models",
+        "description": "app.modules.projects.relatedEntities.configurations.models",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.configurations.models",
         "documentation": {}
     },
     {
@@ -4418,6 +4691,14 @@
         "description": "app.modules.projects.relatedEntities.arrangements.routers",
         "isExtraImport": true,
         "detail": "app.modules.projects.relatedEntities.arrangements.routers",
+        "documentation": {}
+    },
+    {
+        "label": "achievement_router",
+        "importPath": "app.modules.projects.relatedEntities.achievements.routers",
+        "description": "app.modules.projects.relatedEntities.achievements.routers",
+        "isExtraImport": true,
+        "detail": "app.modules.projects.relatedEntities.achievements.routers",
         "documentation": {}
     },
     {
@@ -4675,15 +4956,6 @@
         "importPath": "app.modules.projects.relatedEntities.rewards.models",
         "description": "app.modules.projects.relatedEntities.rewards.models",
         "detail": "app.modules.projects.relatedEntities.rewards.models",
-        "documentation": {}
-    },
-    {
-        "label": "app.modules.projects.relatedEntities.achievements.models",
-        "kind": 6,
-        "isExtraImport": true,
-        "importPath": "app.modules.projects.relatedEntities.achievements.models",
-        "description": "app.modules.projects.relatedEntities.achievements.models",
-        "detail": "app.modules.projects.relatedEntities.achievements.models",
         "documentation": {}
     },
     {
@@ -5515,7 +5787,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.relatedEntities.achievements.models",
         "description": "app.modules.projects.relatedEntities.achievements.models",
-        "peekOfCode": "class AchievementRuleEnum(str, enum.Enum):\n    r_01_min_point_on_whole_project = \"r_01_min___point_on_whole_project\"\n    r_02_min_module_completion = \"r_02_min___module_completion\"\n    r_03_be_one_of_first_players_on_module = \"r_03_be_one_of_the_first___player_on_module___\"\n    r_04_be_one_of_first_players_on_project = \"r_04_be_one_of_the_first___players_on_the_project\"\n    r_05_earn_min_half_point_each_module = \"r_05_earn_min_half_point_in_each_module\"\n    r_06_min_point_on_module = \"r_06_min___point_on_module___\"\nclass AchievementForEnum(str, enum.Enum):\n    individual = \"individual\"\n    team = \"team\"",
+        "peekOfCode": "class AchievementRuleEnum(str, enum.Enum):\n    r_01_min___point_on_whole_project = \"r_01_min___point_on_whole_project\"\n    r_02_min___module_completion = \"r_02_min___module_completion\"\n    # r_03_be_one_of_the_first___player_on_module___ = \"r_03_be_one_of_the_first___player_on_module___\"\n    r_04_be_one_of_the_first___players_on_the_project = \"r_04_be_one_of_the_first___players_on_the_project\"\n    r_05_earn_min_half_point_in_each_module = \"r_05_earn_min_half_point_in_each_module\"\n    # r_06_min___point_on_module___ = \"r_06_min___point_on_module___\"\nclass AchievementForEnum(str, enum.Enum):\n    individual = \"individual\"\n    team = \"team\"",
         "detail": "app.modules.projects.relatedEntities.achievements.models",
         "documentation": {}
     },
@@ -5542,8 +5814,44 @@
         "kind": 5,
         "importPath": "app.modules.projects.relatedEntities.achievements.routers",
         "description": "app.modules.projects.relatedEntities.achievements.routers",
-        "peekOfCode": "achievement_router = APIRouter()",
+        "peekOfCode": "achievement_router = APIRouter()\nfrom app.database import get_db\nfrom app.utils.get_auth import get_auth\nfrom app.responses.models import Response\nfrom app.responses.handler import create_response\n@achievement_router.post(\"/create_achievement\"\n                     ,response_model=Response[AchievementCreateResponse]\n                     )\nasync def create_achievement_(\n    request: Request,",
         "detail": "app.modules.projects.relatedEntities.achievements.routers",
+        "documentation": {}
+    },
+    {
+        "label": "AchievementRuleEnum",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
+        "peekOfCode": "class AchievementRuleEnum(Enum):\n    r_01_min___point_on_whole_project = \"r_01_min___point_on_whole_project\"\n    r_02_min___module_completion = \"r_02_min___module_completion\"\n    # r_03_be_one_of_the_first___player_on_module___ = \"r_03_be_one_of_the_first___player_on_module___\"\n    r_04_be_one_of_the_first___players_on_the_project = \"r_04_be_one_of_the_first___players_on_the_project\"\n    r_05_earn_min_half_point_in_each_module = \"r_05_earn_min_half_point_in_each_module\"\n    # r_06_min___point_on_module___ = \"r_06_min___point_on_module___\"\nclass AchievementForEnum(Enum):\n    individual = \"individual\"\n    team = \"team\"",
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "AchievementForEnum",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
+        "peekOfCode": "class AchievementForEnum(Enum):\n    individual = \"individual\"\n    team = \"team\"\nclass AchievementCreateRequest(BaseModel):\n    projectId: int\n    title: str\n    # photoUrl: str\n    descriptionBeforeUnLocked: Optional[str] = None\n    descriptionAfterUnLocked: Optional[str] = None\n    rule: AchievementRuleEnum",
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "AchievementCreateRequest",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
+        "peekOfCode": "class AchievementCreateRequest(BaseModel):\n    projectId: int\n    title: str\n    # photoUrl: str\n    descriptionBeforeUnLocked: Optional[str] = None\n    descriptionAfterUnLocked: Optional[str] = None\n    rule: AchievementRuleEnum\n    achievementFor: AchievementForEnum\n    # Rule-specific fields\n    r_01_minPoint: Optional[int] = None",
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "AchievementCreateResponse",
+        "kind": 6,
+        "importPath": "app.modules.projects.relatedEntities.achievements.schemas",
+        "description": "app.modules.projects.relatedEntities.achievements.schemas",
+        "peekOfCode": "class AchievementCreateResponse(BaseModel):\n    id: int\n    projectId: int\n    title: str\n    photoUrl: Optional[str] = None\n    descriptionBeforeUnLocked: Optional[str] = None\n    descriptionAfterUnLocked: Optional[str] = None\n    rule: AchievementRuleEnum\n    achievementFor: AchievementForEnum\n    # Rule-specific fields",
+        "detail": "app.modules.projects.relatedEntities.achievements.schemas",
         "documentation": {}
     },
     {
@@ -5785,7 +6093,7 @@
         "kind": 5,
         "importPath": "app.modules.projects.routers",
         "description": "app.modules.projects.routers",
-        "peekOfCode": "project_router = APIRouter()\nproject_router.include_router(projectConfiguration_router, prefix=\"/project_configurations\")\nproject_router.include_router(arrangement_router, prefix=\"/project_arrangements\")\n@project_router.post(\"/create_project\"\n                     , response_model=Response[ProjectCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,\n    db: AsyncSession = Depends(get_db),\n    title: str = Form(...),",
+        "peekOfCode": "project_router = APIRouter()\nproject_router.include_router(projectConfiguration_router, prefix=\"/project_configurations\")\nproject_router.include_router(arrangement_router, prefix=\"/project_arrangements\")\nproject_router.include_router(achievement_router, prefix=\"/project_achievements\")\n@project_router.post(\"/create_project\"\n                     , response_model=Response[ProjectCreateResponse]\n                     )\nasync def create_project_async (\n    request: Request,\n    db: AsyncSession = Depends(get_db),",
         "detail": "app.modules.projects.routers",
         "documentation": {}
     },
@@ -5794,7 +6102,7 @@
         "kind": 6,
         "importPath": "app.modules.projects.schemas",
         "description": "app.modules.projects.schemas",
-        "peekOfCode": "class ProjectPrivacy(Enum):\n    public = \"public\"\n    private = \"private\"\nclass DifficultyLevel(Enum):\n    easy = \"easy\"\n    medium = \"medium\"\n    hard = \"hard\"\nclass ProjectCreateResponse(BaseModel):\n    id: int\n    title: str",
+        "peekOfCode": "class ProjectPrivacy(Enum):\n    public = \"public\"\n    private = \"private\"\nclass DifficultyLevel(Enum):\n    easy = \"easy\"\n    medium = \"medium\"\n    hard = \"hard\"\nclass ProjectCreateRequest(BaseModel):\n    title: str\n    description: str",
         "detail": "app.modules.projects.schemas",
         "documentation": {}
     },
@@ -5803,7 +6111,16 @@
         "kind": 6,
         "importPath": "app.modules.projects.schemas",
         "description": "app.modules.projects.schemas",
-        "peekOfCode": "class DifficultyLevel(Enum):\n    easy = \"easy\"\n    medium = \"medium\"\n    hard = \"hard\"\nclass ProjectCreateResponse(BaseModel):\n    id: int\n    title: str\n    description: str\n    photoUrl: Optional[str] = None\n    category: str",
+        "peekOfCode": "class DifficultyLevel(Enum):\n    easy = \"easy\"\n    medium = \"medium\"\n    hard = \"hard\"\nclass ProjectCreateRequest(BaseModel):\n    title: str\n    description: str\n    category: str\n    supportEmail: str\n    privacy: ProjectPrivacy",
+        "detail": "app.modules.projects.schemas",
+        "documentation": {}
+    },
+    {
+        "label": "ProjectCreateRequest",
+        "kind": 6,
+        "importPath": "app.modules.projects.schemas",
+        "description": "app.modules.projects.schemas",
+        "peekOfCode": "class ProjectCreateRequest(BaseModel):\n    title: str\n    description: str\n    category: str\n    supportEmail: str\n    privacy: ProjectPrivacy\n    difficultyLevel: DifficultyLevel\n    points: int\n    keywords: Optional[List[str]] = None\n    notePinnedForModules: Optional[str] = None",
         "detail": "app.modules.projects.schemas",
         "documentation": {}
     },

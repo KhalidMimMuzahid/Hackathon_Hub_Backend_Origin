@@ -12,6 +12,26 @@ class DifficultyLevel(Enum):
     medium = "medium"
     hard = "hard"
 
+
+class ProjectCreateRequest(BaseModel):
+    title: str
+    description: str
+    category: str
+    supportEmail: str
+    privacy: ProjectPrivacy
+    difficultyLevel: DifficultyLevel
+    points: int
+    keywords: Optional[List[str]] = None
+    notePinnedForModules: Optional[str] = None
+    thumbnailPhoto: Optional[str] = None
+    createdByUserId: int
+    
+    @classmethod
+    def validate_keywords(cls, v: Optional[List[str]]) -> Optional[List[str]]:
+        if v is not None and not isinstance(v, list):
+            raise ValueError("keywords must be a list of strings")
+        return v
+
 class ProjectCreateResponse(BaseModel):
     id: int
     title: str
