@@ -90,7 +90,7 @@ async def change_username(db: AsyncSession, username: str, auth: TAuth):
         raise CustomError(status_code=409, message="Username already taken")
 
     # Get current user
-    result = await db.execute(select(User).where(User.id == user_id))
+    result = await db.execute(select(User).where(User.id == int(user_id)))
     user = result.scalar_one_or_none()
 
     if not user:
