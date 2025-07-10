@@ -82,7 +82,7 @@ async def check_logged_in_status_service(db: AsyncSession, auth: TAuth):
 
 
 async def change_username(db: AsyncSession, username: str, auth: TAuth):
-    user_id = auth["id"]
+    user_id = int(auth["id"])
 
     # Check if the username already exists
     existing_user = await db.execute(select(User).where(User.userName == username))
@@ -114,7 +114,7 @@ async def update_user_profile(
     photos: dict[str, UploadFile] = {},
     auth: TAuth = None
 ):
-    user_id = auth["id"]
+    user_id = int(auth["id"])
 
     # Fetch the user from the database
     user_result = await db.execute(select(User).where(User.id == int(user_id)))
