@@ -54,6 +54,52 @@ async def create_reward(
 
 
 
+async def update_reward(
+    db: AsyncSession,
+    user_id: int,
+    reward_id: int,
+    body: RewardCreateRequest,
+    photos: dict[str, UploadFile] = {},
+):
+    # Check if user owns the project
+    query = select(Project.id).where((Project.id == body.projectId) & (Project.createdByUserId == user_id))
+    resultForExistingProject = await db.execute(query)
+    existingProject = resultForExistingProject.scalar_one_or_none()
+
+    if not existingProject:
+        raise CustomError(status_code=404, message="Project not found or you have no right to update it")
+
+    # Check if reward exists
+    query = select(Reward).where(Reward.id == reward_id)
+    result = await db.execute(query)
+    existing_reward = result.scalar_one_or_none()
+
+    if not existing_reward:
+        raise CustomError(status_code=404, message="Reward not found")
+
+    # Update reward
+    existing_reward.title = body.title
+    existing_reward.description = body.description
+    # Convert enum to string value for database
+    existing_reward.rewardFor = body.rewardFor.value if hasattr(body.rewardFor, 'value') else body.rewardFor
+
+    # Handle photo upload if provided
+    if photos and "thumbnailPhoto" in photos:
+        try:
+            photo_file = photos.get("thumbnailPhoto")
+            uploaded_file = await upload_file(db=db, file=photo_file)
+            if uploaded_file and "url" in uploaded_file:
+                existing_reward.photoUrl = uploaded_file["url"]
+        except Exception as e:
+            print(f"Error uploading reward photo: {e}")
+            # Continue without updating photo if upload fails
+
+    await db.commit()
+    await db.refresh(existing_reward)
+
+    return existing_reward
+
+
 async def list_rewards(db: AsyncSession,page, limit, project_id: int):
     filters = {"projectId": project_id}  # Dynamic filters
     return await query_builder(db, Reward, filters, page, limit)

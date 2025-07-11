@@ -62,15 +62,15 @@ async def update_project(
     db: AsyncSession,
     project_id: int,
     user_id: str,
-    title: str,
-    description: str,
-    category: str,
-    supportEmail: str,
-    privacy: str,
-    difficultyLevel: str,
-    points: int,
-    keywords: Optional[List[str]],
-    notePinnedForModules: Optional[str],
+    title: Optional[str] = None,
+    description: Optional[str] = None,
+    category: Optional[str] = None,
+    supportEmail: Optional[str] = None,
+    privacy: Optional[str] = None,
+    difficultyLevel: Optional[str] = None,
+    points: Optional[int] = None,
+    keywords: Optional[List[str]] = None,
+    notePinnedForModules: Optional[str] = None,
     photos: dict[str, UploadFile] = {},
 ):
     
@@ -84,10 +84,15 @@ async def update_project(
 
 
     # Upload photo if provided
-    if photos.get("thumbnailPhoto"):
-        photo_file = photos.get("thumbnailPhoto")
-        uploaded_file = await upload_file(db=db, file=photo_file)
-        existingProject.photoUrl = uploaded_file["url"]
+    if photos and photos.get("thumbnailPhoto"):
+        try:
+            photo_file = photos.get("thumbnailPhoto")
+            uploaded_file = await upload_file(db=db, file=photo_file)
+            if uploaded_file and "url" in uploaded_file:
+                existingProject.photoUrl = uploaded_file["url"]
+        except Exception as e:
+            print(f"Error uploading file: {e}")
+            # Continue without updating photo if upload fails
 
     if title:
         existingProject.title = title
@@ -109,10 +114,9 @@ async def update_project(
         existingProject.difficultyLevel = difficultyLevel
     if points:
         existingProject.points = points
-    if keywords:
-        for keyword in keywords:
-            if keyword not in existingProject.keywords:
-                existingProject.keywords.append(keyword)
+    if keywords is not None:
+        # Replace existing keywords with new ones
+        existingProject.keywords = keywords
     if notePinnedForModules:
         existingProject.notePinnedForModules = notePinnedForModules
 

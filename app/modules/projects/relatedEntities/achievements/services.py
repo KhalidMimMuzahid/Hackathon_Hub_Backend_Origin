@@ -77,6 +77,57 @@ async def create_achievement(
     return new_achievement
 
 
+async def update_achievement(
+    db: AsyncSession,
+    user_id: int,
+    achievement_id: int,
+    body: AchievementCreateRequest,
+    photos: dict = None,
+):
+    # Check if user owns the project
+    query = select(Project.id).where((Project.id == body.projectId) & (Project.createdByUserId == user_id))
+    resultForExistingProject = await db.execute(query)
+    existingProject = resultForExistingProject.scalar_one_or_none()
+
+    if not existingProject:
+        raise CustomError(status_code=404, message="Project not found or you have no right to update it")
+
+    # Check if achievement exists
+    query = select(Achievement).where(Achievement.id == achievement_id)
+    result = await db.execute(query)
+    existing_achievement = result.scalar_one_or_none()
+
+    if not existing_achievement:
+        raise CustomError(status_code=404, message="Achievement not found")
+
+    # Update achievement
+    existing_achievement.title = body.title
+    existing_achievement.descriptionBeforeUnLocked = body.descriptionBeforeUnLocked
+    existing_achievement.descriptionAfterUnLocked = body.descriptionAfterUnLocked
+    # Convert enum to string value for database
+    existing_achievement.rule = body.rule.value if hasattr(body.rule, 'value') else body.rule
+    existing_achievement.achievementFor = body.achievementFor.value if hasattr(body.achievementFor, 'value') else body.achievementFor
+    existing_achievement.r_01_minPoint = body.r_01_minPoint
+    existing_achievement.r_02_totalModuleCompletion = body.r_02_totalModuleCompletion
+    existing_achievement.r_04_firstNthPlayer = body.r_04_firstNthPlayer
+
+    # Handle photo upload if provided
+    if photos and "thumbnailPhoto" in photos:
+        try:
+            photo_file = photos["thumbnailPhoto"]
+            uploaded_file = await upload_file(db=db, file=photo_file)
+            if uploaded_file and "url" in uploaded_file:
+                existing_achievement.photoUrl = uploaded_file["url"]
+        except Exception as e:
+            print(f"Error uploading achievement photo: {e}")
+            # Continue without updating photo if upload fails
+
+    await db.commit()
+    await db.refresh(existing_achievement)
+
+    return existing_achievement
+
+
 async def list_achievements(db: AsyncSession,page, limit, project_id: int):
     filters = {"projectId": project_id}  # Dynamic filters
     return await query_builder(db, Achievement, filters, page, limit)

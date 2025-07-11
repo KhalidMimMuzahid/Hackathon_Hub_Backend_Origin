@@ -45,6 +45,43 @@ async def create_project_configuration(
     return new_configuration
 
 
+async def update_project_configuration(
+    db: AsyncSession,
+    user_id: int,
+    body: ProjectConfigurationCreateRequest,
+):
+    # Check if user owns the project
+    query = select(Project.id).where((Project.id == body.projectId) & (Project.createdByUserId == user_id))
+    resultForExistingProject = await db.execute(query)
+    existingProject = resultForExistingProject.scalar_one_or_none()
+
+    if not existingProject:
+        raise CustomError(status_code=404, message="Project not found or you have no right to update it")
+
+    # Check if configuration exists
+    query = select(Configuration).where(Configuration.projectId == body.projectId)
+    result = await db.execute(query)
+    existing_configuration = result.scalar_one_or_none()
+
+    if not existing_configuration:
+        raise CustomError(status_code=404, message="Project configuration not found")
+
+    # Update configuration
+    existing_configuration.guestViewable = body.guestViewable
+    existing_configuration.enabledDiscussion = body.enabledDiscussion
+    existing_configuration.individual = body.individual
+    existing_configuration.team = body.team
+    existing_configuration.teamSizeMin = body.teamSizeMin
+    existing_configuration.teamSizeMax = body.teamSizeMax
+    # Convert enum to string value for database
+    existing_configuration.pointShare = body.pointShare.value if hasattr(body.pointShare, 'value') else body.pointShare
+
+    await db.commit()
+    await db.refresh(existing_configuration)
+
+    return existing_configuration
+
+
 async def get_project_configuration(
     db: AsyncSession,
     project_id: int,

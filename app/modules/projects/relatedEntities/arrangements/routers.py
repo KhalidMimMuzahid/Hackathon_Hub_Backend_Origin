@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Request, Depends
 from app.responses.models import Response
 from app.modules.projects.relatedEntities.arrangements.schemas import ArrangementCreateRequest, ArrangementCreateResponse, ArrangementGetResponse
-from app.modules.projects.relatedEntities.arrangements.services import create_arrangement, get_arrangement
+from app.modules.projects.relatedEntities.arrangements.services import create_arrangement, get_arrangement, update_arrangement
 from app.database import get_db 
 from app.utils.get_auth import get_auth
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -20,6 +20,19 @@ async def create_arrangement_(
     result =  await create_arrangement(db= db, user_id= int(auth["id"]), body=body)
     return create_response(result=result, pydantic_model=ArrangementCreateResponse, message="Arrangement has created successfully")
 
+
+
+@arrangement_router.put("/update_arrangement"
+                     ,response_model=Response[ArrangementCreateResponse]
+                     )
+async def update_arrangement_(
+    request: Request,
+    body: ArrangementCreateRequest,
+    db: AsyncSession = Depends(get_db),
+):
+    auth = get_auth(request)
+    result =  await update_arrangement(db= db, user_id= int(auth["id"]), body=body)
+    return create_response(result=result, pydantic_model=ArrangementCreateResponse, message="Arrangement has updated successfully")
 
 
 @arrangement_router.get("/get_arrangement"

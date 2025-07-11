@@ -77,10 +77,12 @@ async def create_project_async (
 async def update_project_async (
     request: Request,
     db: AsyncSession = Depends(get_db),
-    project_id: int = Form(...),
+    id: Optional[int] = Form(None),  # Accept both id and project_id
+    project_id: Optional[int] = Form(None),
     title: Optional[str] = Form(None),
     description: Optional[str] = Form(None),
     category: Optional[str] = Form(None),
+    categoryId: Optional[int] = Form(None),  # Accept categoryId from frontend
     supportEmail: Optional[str] = Form(None),
     privacy: Optional[ProjectPrivacy] = Form(None),
     difficultyLevel:  Optional[ DifficultyLevel] = Form(None),
@@ -96,27 +98,51 @@ async def update_project_async (
     }
     # Remove None values before passing to service
     photos = {key: file for key, file in photos.items() if file is not None}
-    
+
+    # Determine the actual project_id (frontend sends 'id', backend expects 'project_id')
+    actual_project_id = id if id is not None else project_id
+    if actual_project_id is None:
+        raise CustomError(status_code=422, message="Project ID is required")
+
+    # Handle categoryId from frontend
+    if categoryId is not None and category is None:
+        # Get category name from categoryId
+        from app.modules.predefines.projectCategories.models import PredefinedProjectCategory
+        from sqlalchemy.future import select
+        try:
+            query = select(PredefinedProjectCategory.title).where(PredefinedProjectCategory.id == categoryId)
+            result = await db.execute(query)
+            category = result.scalar_one_or_none()
+        except:
+            category = None
+
     try:
         keywords_list = json.loads(keywords) if keywords else []
     except json.JSONDecodeError:
         raise CustomError(status_code=422, message="Invalid keywords format. Must be a valid JSON list of strings.")
-    result = await update_project(
-        db=db,
-        project_id=project_id,
-        user_id=auth["id"],
-        title=title,
-        description=description,
-        category=category.lower(),
-        supportEmail=supportEmail,
-        privacy=privacy.value,
-        difficultyLevel=difficultyLevel.value,
-        points=points,
-        keywords=keywords_list,
-        notePinnedForModules=notePinnedForModules,
-        photos=photos,
-    )
-    return create_response(result=result, pydantic_model=ProjectUpdateResponse, message="Project has updated successfully")
+
+    try:
+        result = await update_project(
+            db=db,
+            project_id=actual_project_id,
+            user_id=auth["id"],
+            title=title,
+            description=description,
+            category=category.lower() if category else None,
+            supportEmail=supportEmail,
+            privacy=privacy.value if privacy else None,
+            difficultyLevel=difficultyLevel.value if difficultyLevel else None,
+            points=points,
+            keywords=keywords_list,
+            notePinnedForModules=notePinnedForModules,
+            photos=photos,
+        )
+        return create_response(result=result, pydantic_model=ProjectUpdateResponse, message="Project has updated successfully")
+    except Exception as e:
+        print(f"Error in update_project_async: {e}")
+        import traceback
+        traceback.print_exc()
+        raise CustomError(status_code=500, message=f"Error updating project: {str(e)}")
 
 
 @project_router.get("/get_project"
