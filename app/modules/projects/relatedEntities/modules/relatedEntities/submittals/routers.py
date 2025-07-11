@@ -1,4 +1,4 @@
-from fastapi import Request, Depends, APIRouter
+from fastapi import Request, Depends, APIRouter, Body
 from sqlalchemy.ext.asyncio import AsyncSession
 import json
 from typing import Optional
@@ -21,14 +21,19 @@ submittal_router = APIRouter()
 @submittal_router.post("/create_submittal", response_model=Response[SubmittalCreateResponse])
 async def create_submittal_(
     request: Request,
-    submittal_data: SubmittalCreateRequest,
+    submittal_data: dict = Body(...),
     db: AsyncSession = Depends(get_db),
 ):
+    try:
+        validated_data = SubmittalCreateRequest(**submittal_data)
+    except Exception as e:
+        raise CustomError(status_code=422, message=f"Validation error: {str(e)}")
+
     auth = get_auth(request)
     result = await create_submittal(
         db=db,
         user_id=int(auth["id"]),
-        body=submittal_data
+        body=validated_data
     )
     return create_response(result=result, pydantic_model=SubmittalCreateResponse, message="Submittal has created successfully")
 
@@ -37,15 +42,20 @@ async def create_submittal_(
 async def update_submittal_(
     request: Request,
     submittal_id: int,
-    submittal_data: SubmittalUpdateRequest,
+    submittal_data: dict = Body(...),
     db: AsyncSession = Depends(get_db),
 ):
+    try:
+        validated_data = SubmittalUpdateRequest(**submittal_data)
+    except Exception as e:
+        raise CustomError(status_code=422, message=f"Validation error: {str(e)}")
+
     auth = get_auth(request)
     result = await update_submittal(
         db=db,
         user_id=int(auth["id"]),
         submittal_id=submittal_id,
-        body=submittal_data
+        body=validated_data
     )
     return create_response(result=result, pydantic_model=SubmittalCreateResponse, message="Submittal has updated successfully")
 

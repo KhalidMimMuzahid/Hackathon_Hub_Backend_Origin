@@ -1,4 +1,4 @@
-from fastapi import Request, Depends, APIRouter
+from fastapi import Request, Depends, APIRouter, Body
 from sqlalchemy.ext.asyncio import AsyncSession
 import json
 from typing import Optional
@@ -21,14 +21,19 @@ requirement_router = APIRouter()
 @requirement_router.post("/create_requirement", response_model=Response[RequirementCreateResponse])
 async def create_requirement_(
     request: Request,
-    requirement_data: RequirementCreateRequest,
+    requirement_data: dict = Body(...),
     db: AsyncSession = Depends(get_db),
 ):
+    try:
+        validated_data = RequirementCreateRequest(**requirement_data)
+    except Exception as e:
+        raise CustomError(status_code=422, message=f"Validation error: {str(e)}")
+
     auth = get_auth(request)
     result = await create_requirement(
         db=db,
         user_id=int(auth["id"]),
-        body=requirement_data
+        body=validated_data
     )
     return create_response(result=result, pydantic_model=RequirementCreateResponse, message="Requirement has created successfully")
 
@@ -37,15 +42,20 @@ async def create_requirement_(
 async def update_requirement_(
     request: Request,
     requirement_id: int,
-    requirement_data: RequirementUpdateRequest,
+    requirement_data: dict = Body(...),
     db: AsyncSession = Depends(get_db),
 ):
+    try:
+        validated_data = RequirementUpdateRequest(**requirement_data)
+    except Exception as e:
+        raise CustomError(status_code=422, message=f"Validation error: {str(e)}")
+
     auth = get_auth(request)
     result = await update_requirement(
         db=db,
         user_id=int(auth["id"]),
         requirement_id=requirement_id,
-        body=requirement_data
+        body=validated_data
     )
     return create_response(result=result, pydantic_model=RequirementCreateResponse, message="Requirement has updated successfully")
 
