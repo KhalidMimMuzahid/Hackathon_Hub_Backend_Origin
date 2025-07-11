@@ -190,3 +190,12 @@ class GetMyProfileResponse(BaseModel):
     class Config:
         orm_mode = True
         extra = "ignore"
+
+
+class UsernameAvailabilityResponse(BaseModel):
+    """Response for username availability check"""
+    available: bool
+    message: str
+
+    class Config:
+        orm_mode = True

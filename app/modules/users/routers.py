@@ -2,8 +2,8 @@
 from fastapi import APIRouter, Depends, Request, Form, UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.modules.users.schemas import (UserCreateRequest, UserCreateResponse,
-    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse, ProfileUpdateRequest, UserProfileUpdateResponse, GetMyProfileResponse)
-from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username, update_user_profile, get_my_profile_service
+    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse, ProfileUpdateRequest, UserProfileUpdateResponse, GetMyProfileResponse, UsernameAvailabilityResponse)
+from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username, update_user_profile, get_my_profile_service, check_username_availability
 from app.database import get_db 
 from app.responses.handler import create_response
 from app.responses.models import Response
@@ -45,9 +45,21 @@ async def get_user_profile(request: Request, db: AsyncSession = Depends(get_db))
     return create_response(result=result, pydantic_model=GetMyProfileResponse, message="Profile retrieved successfully")
 
 
+@user_router.get("/check-username-availability", response_model=Response[UsernameAvailabilityResponse])
+async def check_username_availability_(
+    username: str,
+    request: Request,
+    db: AsyncSession = Depends(get_db)
+):
+    """Check if a username is available"""
+    auth = request.state.user
+    result = await check_username_availability(db=db, username=username, auth=auth)
+    return create_response(result=result, pydantic_model=UsernameAvailabilityResponse, message="Username availability checked")
+
+
 @user_router.put("/change_username", response_model=Response[ChangeUsernameResponse])
 async def change_username_(
-    request: Request, 
+    request: Request,
     body: ChangeUsernameRequest,
     db: AsyncSession = Depends(get_db)
 ):

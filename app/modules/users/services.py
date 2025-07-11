@@ -174,3 +174,22 @@ async def get_my_profile_service(db: AsyncSession, auth: TAuth):
         profile_data["updatedAt"] = profile_data["updatedAt"].isoformat()
 
     return profile_data
+
+
+async def check_username_availability(db: AsyncSession, username: str, auth: TAuth = None):
+    """Check if a username is available"""
+    # Check if the username already exists
+    existing_user = await db.execute(select(User).where(User.userName == username))
+    existing_user_data = existing_user.scalar()
+
+    # If auth is provided, exclude current user from check
+    if auth and existing_user_data:
+        current_user_id = int(auth["id"])
+        if existing_user_data.id == current_user_id:
+            # Username belongs to current user, so it's "available" for them
+            return {"available": True, "message": "This is your current username"}
+
+    if existing_user_data:
+        return {"available": False, "message": "Username is already taken"}
+
+    return {"available": True, "message": "Username is available"}
