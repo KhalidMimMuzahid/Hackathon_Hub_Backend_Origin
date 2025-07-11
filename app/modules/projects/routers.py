@@ -13,6 +13,7 @@ from app.modules.projects.relatedEntities.configurations.routers import projectC
 from app.modules.projects.relatedEntities.arrangements.routers import arrangement_router
 from app.modules.projects.relatedEntities.achievements.routers import achievement_router
 from app.modules.projects.relatedEntities.rewards.routers import reward_router
+from app.modules.projects.relatedEntities.modules.routers import module_router
 project_router = APIRouter()
 
 
@@ -21,6 +22,7 @@ project_router.include_router(projectConfiguration_router, prefix="/project_conf
 project_router.include_router(arrangement_router, prefix="/project_arrangements")
 project_router.include_router(achievement_router, prefix="/project_achievements")
 project_router.include_router(reward_router, prefix="/project_rewards")
+project_router.include_router(module_router, prefix="/project_modules")
 
 @project_router.post("/create_project"
                      , response_model=Response[ProjectCreateResponse]
