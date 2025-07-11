@@ -143,3 +143,34 @@ async def update_user_profile(
     await db.refresh(user)
 
     return user
+
+
+async def get_my_profile_service(db: AsyncSession, auth: TAuth):
+    """Get comprehensive profile information for the authenticated user"""
+    user_id = int(auth["id"])
+
+    # Get user from database
+    result = await db.execute(select(User).where(User.id == user_id))
+    user = result.scalar_one_or_none()
+
+    if not user:
+        raise CustomError(status_code=404, message="User not found")
+
+    # Create new access token for the response
+    access_token = create_access_token({
+        "id": user.id,
+        "phone": user.phone,
+        "role": user.role.value
+    })
+
+    # Convert to dict and add access token
+    profile_data = model_to_dict(user)
+    profile_data["access_token"] = access_token
+
+    # Format datetime fields as strings if they exist
+    if profile_data.get("createdAt"):
+        profile_data["createdAt"] = profile_data["createdAt"].isoformat()
+    if profile_data.get("updatedAt"):
+        profile_data["updatedAt"] = profile_data["updatedAt"].isoformat()
+
+    return profile_data

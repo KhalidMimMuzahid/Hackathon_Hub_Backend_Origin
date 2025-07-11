@@ -2,8 +2,8 @@
 from fastapi import APIRouter, Depends, Request, Form, UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.modules.users.schemas import (UserCreateRequest, UserCreateResponse,
-    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse, ProfileUpdateRequest, UserProfileUpdateResponse)
-from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username, update_user_profile
+    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse, ProfileUpdateRequest, UserProfileUpdateResponse, GetMyProfileResponse)
+from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username, update_user_profile, get_my_profile_service
 from app.database import get_db 
 from app.responses.handler import create_response
 from app.responses.models import Response
@@ -35,6 +35,14 @@ async def check_logged_in_status(request: Request, db: AsyncSession = Depends(ge
     auth=request.state.user
     result= await check_logged_in_status_service(db, auth)
     return create_response(result=result, pydantic_model=UserLoggedInStatusResponse, message="User authenticate successfully")
+
+
+@user_router.get("/profile", response_model=Response[GetMyProfileResponse])
+async def get_user_profile(request: Request, db: AsyncSession = Depends(get_db)):
+    """Get current user's comprehensive profile information"""
+    auth = request.state.user
+    result = await get_my_profile_service(db, auth)
+    return create_response(result=result, pydantic_model=GetMyProfileResponse, message="Profile retrieved successfully")
 
 
 @user_router.put("/change_username", response_model=Response[ChangeUsernameResponse])

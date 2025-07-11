@@ -166,3 +166,27 @@ class UserProfileUpdateResponse(BaseModel):
     class Config:
         orm_mode = True
         extra = "ignore"  # This will ignore any extra fields (like "password")
+
+
+class GetMyProfileResponse(BaseModel):
+    """Comprehensive profile response with all user fields"""
+    id: int
+    userName: str
+    phone: str
+    name: str
+    contactInfo: str | None = None
+    photoUrl: str | None = None
+    role: UserRoleEnum
+    profilePrivacy: ProfilePrivacyEnum
+    bio: str | None = None
+    rankLevel: int
+    points: int
+    phoneVerified: bool
+    isBanned: bool
+    createdAt: str | None = None
+    updatedAt: str | None = None
+    access_token: str
+
+    class Config:
+        orm_mode = True
+        extra = "ignore"
