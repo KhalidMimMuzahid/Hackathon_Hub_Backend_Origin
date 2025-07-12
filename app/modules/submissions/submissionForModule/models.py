@@ -1,8 +1,6 @@
-import uuid
 from sqlalchemy import (
     Column, String, Enum, ForeignKey, Integer, Boolean, Table
 )
-from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from app.database import Base
 import enum
@@ -36,7 +34,7 @@ class SubmissionForModule(Base):
     comment = Column(String, nullable=True)
     status = Column(Enum(SubmissionStatusEnum), default=SubmissionStatusEnum.started, nullable=False)
 
-    startedByUserId = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=False)
+    startedByUserId = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=False)
     point = Column(Integer, nullable=True)
 
     lateSubmission = Column(Boolean, default=False)

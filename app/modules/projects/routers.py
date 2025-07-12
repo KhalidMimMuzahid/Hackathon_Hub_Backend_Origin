@@ -3,8 +3,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.responses.models import Response
 from app.database import get_db 
 from app.utils.get_auth import get_auth
-from app.modules.projects.services import create_project, update_project, get_project
-from app.modules.projects.schemas import ProjectPrivacy, DifficultyLevel, ProjectCreateResponse, ProjectUpdateResponse, ProjectGetResponse
+from app.modules.projects.services import create_project, update_project, get_project, get_projects_list
+from app.modules.projects.schemas import ProjectPrivacy, DifficultyLevel, ProjectCreateResponse, ProjectUpdateResponse, ProjectGetResponse, ProjectsListResponse
 import json
 from typing import Optional
 from app.exceptions.models import CustomError
@@ -156,3 +156,42 @@ async def get_project_(
 ):
     result = await get_project(db=db, project_id=project_id)
     return create_response(result=result, pydantic_model=ProjectUpdateResponse, message="Project has retrieved successfully")
+
+@project_router.get("/get_projects", response_model=Response[ProjectsListResponse])
+async def get_projects_(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    category: Optional[str] = None,
+    privacy: Optional[str] = None,
+    difficulty_level: Optional[str] = None,
+    created_by_user_id: Optional[int] = None,
+    keyword: Optional[str] = None,
+    page: int = 1,
+    limit: int = 10
+):
+    """
+    Get paginated list of projects with optional filtering
+    """
+    try:
+        auth = get_auth(request)
+        user_id = int(auth["id"])
+
+        result = await get_projects_list(
+            db=db,
+            user_id=user_id,
+            category=category,
+            privacy=privacy,
+            difficulty_level=difficulty_level,
+            created_by_user_id=created_by_user_id,
+            keyword=keyword,
+            page=page,
+            limit=limit
+        )
+
+        return create_response(
+            result=result,
+            pydantic_model=ProjectsListResponse,
+            message="Projects retrieved successfully"
+        )
+    except Exception as e:
+        raise CustomError(status_code=500, message=f"Error retrieving projects: {str(e)}")

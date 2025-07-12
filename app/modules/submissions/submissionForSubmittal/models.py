@@ -1,12 +1,14 @@
 import uuid
-from sqlalchemy import Column, String, Enum, ForeignKey, Integer
+from sqlalchemy import Column, String, Enum, ForeignKey, Integer, Boolean
 from app.database import Base
 import enum
 
-class SubmissionTypeEnum(str, enum.Enum):
-    text = "text"
-    link = "link"
-    file = "file"
+class SubmissionStatusEnum(str, enum.Enum):
+    started = "started"
+    submitted = "submitted"
+    completed = "completed"
+    graded = "graded"
+    failed = "failed"
 
 class SubmittedViaEnum(str, enum.Enum):
     user = "user"
@@ -16,22 +18,22 @@ class SubmissionForSubmittal(Base):
     __tablename__ = "submissionForSubmittals"
 
     id = Column(Integer, primary_key=True, index=True)
-    module = Column(Integer, ForeignKey("modules.id", ondelete="CASCADE"), nullable=False)
     submittal = Column(Integer, ForeignKey("submittals.id", ondelete="CASCADE"), nullable=False)
-
-    type = Column(Enum(SubmissionTypeEnum), nullable=False)
-
-    text = Column(String, nullable=True)
-    link = Column(String, nullable=True)
-    file = Column(String, nullable=True)
-
+    module = Column(Integer, ForeignKey("modules.id", ondelete="CASCADE"), nullable=False)
+    project = Column(Integer, ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
     user = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=True)
-    # team = Column(Integer, ForeignKey("teams.id", ondelete="CASCADE"), nullable=True)
 
     submittedVia = Column(Enum(SubmittedViaEnum), nullable=False)
     submittedByUserId = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
+    submissionText = Column(String, nullable=True)
+    submissionLink = Column(String, nullable=True)
+    submissionFile = Column(String, nullable=True)
+
     comment = Column(String, nullable=True)
+    status = Column(Enum(SubmissionStatusEnum), nullable=False)
+    point = Column(Integer, nullable=True)
+    lateSubmission = Column(Boolean, default=False, nullable=False)
 
     # Relationships (optional, for ORM ease)
     # module = relationship("Module")
