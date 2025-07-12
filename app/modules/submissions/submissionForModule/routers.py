@@ -100,7 +100,7 @@ async def get_my_module_submissions_(
         
         return create_response(
             result=result,
-            pydantic_model=list[SubmissionForModuleGetResponse],
+            pydantic_model=SubmissionForModuleGetResponse,
             message="Module submissions retrieved successfully"
         )
     except Exception as e:
