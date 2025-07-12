@@ -1,9 +1,9 @@
 import uuid
-from sqlalchemy import Column, String, Integer, Enum, ForeignKey
+import enum
+from sqlalchemy import Column, String, Integer, ForeignKey, Enum
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from app.database import Base
-import enum
 
 class SubmittalType(enum.Enum):
     text = "text"
@@ -20,9 +20,7 @@ class Submittal(Base):
     title = Column(String, nullable=False)
     type = Column(Enum(SubmittalType), nullable=False)
 
-    text = Column(String, nullable=True)
-    link = Column(String, nullable=True)
-    file = Column(String, nullable=True)
+
 
     # Relationship (optional, if needed in queries)
     module = relationship("Module", back_populates="submittals")

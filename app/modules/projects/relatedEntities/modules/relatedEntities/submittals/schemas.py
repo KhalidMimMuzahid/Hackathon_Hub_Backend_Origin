@@ -1,6 +1,5 @@
 from pydantic import BaseModel, model_validator, ValidationError
 from typing import Optional
-from enum import Enum
 from .models import SubmittalType
 
 
@@ -9,9 +8,6 @@ class SubmittalCreateRequest(BaseModel):
     requirement_no: int
     title: str
     type: SubmittalType
-    text: Optional[str] = None
-    link: Optional[str] = None
-    file: Optional[str] = None
 
     @model_validator(mode="before")
     @classmethod
@@ -46,9 +42,6 @@ class SubmittalCreateResponse(BaseModel):
     requirement_no: int
     title: str
     type: SubmittalType
-    text: Optional[str] = None
-    link: Optional[str] = None
-    file: Optional[str] = None
 
     class Config:
         orm_mode = True
@@ -62,9 +55,6 @@ class SubmittalUpdateRequest(BaseModel):
     requirement_no: Optional[int] = None
     title: Optional[str] = None
     type: Optional[SubmittalType] = None
-    text: Optional[str] = None
-    link: Optional[str] = None
-    file: Optional[str] = None
 
     @model_validator(mode="before")
     @classmethod

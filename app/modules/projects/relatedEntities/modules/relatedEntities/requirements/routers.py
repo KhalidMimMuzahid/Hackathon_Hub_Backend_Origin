@@ -1,4 +1,4 @@
-from fastapi import Request, Depends, APIRouter, Body
+from fastapi import Request, Depends, APIRouter, Body, Form, File, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 import json
 from typing import Optional
@@ -14,6 +14,7 @@ from app.modules.projects.relatedEntities.modules.relatedEntities.requirements.s
 from app.modules.projects.relatedEntities.modules.relatedEntities.requirements.schemas import (
     RequirementCreateRequest, RequirementCreateResponse, RequirementGetResponse, RequirementUpdateRequest
 )
+from app.modules.files.services import upload_file
 
 requirement_router = APIRouter()
 
@@ -21,15 +22,29 @@ requirement_router = APIRouter()
 @requirement_router.post("/create_requirement", response_model=Response[RequirementCreateResponse])
 async def create_requirement_(
     request: Request,
-    requirement_data: dict = Body(...),
     db: AsyncSession = Depends(get_db),
+    payload: str = Form(...),
+    file: Optional[UploadFile] = File(None),
 ):
+    data = {}
     try:
-        validated_data = RequirementCreateRequest(**requirement_data)
+        data = json.loads(payload)
+    except Exception as e:
+        raise CustomError(status_code=422, message="payload data validation failed")
+
+    try:
+        validated_data = RequirementCreateRequest(**data)
     except Exception as e:
         raise CustomError(status_code=422, message=f"Validation error: {str(e)}")
 
     auth = get_auth(request)
+
+    # Handle file upload if type is file and file is provided
+    if validated_data.type.value == "file" and file:
+        uploaded_file = await upload_file(db, file)
+        # Update the file field with the uploaded file URL
+        validated_data.file = uploaded_file["url"]
+
     result = await create_requirement(
         db=db,
         user_id=int(auth["id"]),
@@ -42,15 +57,29 @@ async def create_requirement_(
 async def update_requirement_(
     request: Request,
     requirement_id: int,
-    requirement_data: dict = Body(...),
     db: AsyncSession = Depends(get_db),
+    payload: str = Form(...),
+    file: Optional[UploadFile] = File(None),
 ):
+    data = {}
     try:
-        validated_data = RequirementUpdateRequest(**requirement_data)
+        data = json.loads(payload)
+    except Exception as e:
+        raise CustomError(status_code=422, message="payload data validation failed")
+
+    try:
+        validated_data = RequirementUpdateRequest(**data)
     except Exception as e:
         raise CustomError(status_code=422, message=f"Validation error: {str(e)}")
 
     auth = get_auth(request)
+
+    # Handle file upload if type is file and file is provided
+    if validated_data.type and validated_data.type.value == "file" and file:
+        uploaded_file = await upload_file(db, file)
+        # Update the file field with the uploaded file URL
+        validated_data.file = uploaded_file["url"]
+
     result = await update_requirement(
         db=db,
         user_id=int(auth["id"]),
