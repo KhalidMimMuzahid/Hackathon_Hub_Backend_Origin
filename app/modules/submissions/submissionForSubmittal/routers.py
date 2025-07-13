@@ -39,18 +39,25 @@ async def create_submission_(
         import json
         auth = get_auth(request)
         user_id = int(auth["id"])
-        
-        # Parse the JSON payload
-        submission_data = json.loads(payload)
+
+        # Parse and validate the JSON payload
+        data = {}
+        try:
+            data = json.loads(payload)
+        except Exception as e:
+            raise CustomError(status_code=422, message="payload data validation failed")
+
+        # Validate data using Pydantic schema
+        validated_data = SubmissionForSubmittalCreateRequest(**data)
         
         result = await create_submittal_submission(
             db=db,
             user_id=user_id,
-            submittal_id=submission_data["submittal_id"],
-            module_id=submission_data["module_id"],
-            project_id=submission_data["project_id"],
-            submission_text=submission_data.get("submission_text"),
-            submission_link=submission_data.get("submission_link"),
+            submittal_id=validated_data.submittal_id,
+            module_id=validated_data.module_id,
+            project_id=validated_data.project_id,
+            submission_text=validated_data.submission_text,
+            submission_link=validated_data.submission_link,
             submission_file=file
         )
         
@@ -157,7 +164,7 @@ async def get_my_submissions_(
         
         return create_response(
             result=result,
-            pydantic_model=list[SubmissionForSubmittalGetResponse],
+            pydantic_model=SubmissionForSubmittalGetResponse,
             message="Submittal submissions retrieved successfully"
         )
     except Exception as e:

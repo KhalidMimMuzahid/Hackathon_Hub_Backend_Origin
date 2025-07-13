@@ -6,7 +6,8 @@ from fastapi import UploadFile
 from app.exceptions.models import CustomError
 from .models import SubmissionForSubmittal, SubmissionStatusEnum, SubmittedViaEnum
 from app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models import Submittal
-from app.modules.submissions.submissionForModule.models import SubmissionForModule
+from app.modules.submissions.submissionForModule.models import SubmissionForModule, SubmissionStatusEnum as ModuleSubmissionStatusEnum
+from app.modules.submissions.submissionForProject.models import SubmissionForProject, SubmissionStatusEnum as ProjectSubmissionStatusEnum
 from app.modules.files.services import upload_file
 
 async def create_submittal_submission(
@@ -83,14 +84,17 @@ async def create_submittal_submission(
         submissionText=submission_text,
         submissionLink=submission_link,
         submissionFile=file_url,
-        status=SubmissionStatusEnum.submitted,
+        status=SubmissionStatusEnum.pending,
         lateSubmission=False
     )
     
     db.add(new_submission)
     await db.commit()
     await db.refresh(new_submission)
-    
+
+    # TODO: Add completion status logic later
+    # await _update_completion_status(db, user_id, module_id, project_id)
+
     return new_submission
 
 async def update_submittal_submission(
@@ -129,8 +133,102 @@ async def update_submittal_submission(
     
     await db.commit()
     await db.refresh(submission)
-    
+
     return submission
+
+
+async def _update_completion_status(
+    db: AsyncSession,
+    user_id: int,
+    module_id: int,
+    project_id: int
+):
+    """
+    Check and update module/project completion status after submittal submission
+    """
+    # Get all submittals for this module
+    submittals_query = select(Submittal).where(Submittal.moduleId == module_id)
+    submittals_result = await db.execute(submittals_query)
+    all_submittals = submittals_result.scalars().all()
+
+    if not all_submittals:
+        return
+
+    # Get all submittal submissions for this user and module
+    submissions_query = select(SubmissionForSubmittal).where(
+        and_(
+            SubmissionForSubmittal.user == user_id,
+            SubmissionForSubmittal.module == module_id,
+            SubmissionForSubmittal.status == SubmissionStatusEnum.submitted
+        )
+    )
+    submissions_result = await db.execute(submissions_query)
+    user_submissions = submissions_result.scalars().all()
+
+    # Check if all submittals are completed
+    submitted_submittal_ids = {sub.submittal for sub in user_submissions}
+    all_submittal_ids = {sub.id for sub in all_submittals}
+
+    if submitted_submittal_ids >= all_submittal_ids:
+        # All submittals completed, update module submission status
+        module_submission_query = select(SubmissionForModule).where(
+            and_(
+                SubmissionForModule.user == user_id,
+                SubmissionForModule.module == module_id
+            )
+        )
+        module_submission_result = await db.execute(module_submission_query)
+        module_submission = module_submission_result.scalar_one_or_none()
+
+        if module_submission and module_submission.status != ModuleSubmissionStatusEnum.approved:
+            module_submission.status = ModuleSubmissionStatusEnum.approved
+            await db.commit()
+
+            # Check if all modules in project are completed
+            await _check_project_completion(db, user_id, project_id)
+
+
+async def _check_project_completion(
+    db: AsyncSession,
+    user_id: int,
+    project_id: int
+):
+    """
+    Check if all modules in a project are completed and update project status
+    """
+    # Get all module submissions for this user and project
+    module_submissions_query = select(SubmissionForModule).where(
+        and_(
+            SubmissionForModule.user == user_id,
+            SubmissionForModule.project == project_id
+        )
+    )
+    module_submissions_result = await db.execute(module_submissions_query)
+    module_submissions = module_submissions_result.scalars().all()
+
+    if not module_submissions:
+        return
+
+    # Check if all modules are approved (completed)
+    all_completed = all(
+        sub.status == ModuleSubmissionStatusEnum.approved
+        for sub in module_submissions
+    )
+
+    if all_completed:
+        # Update project submission status
+        project_submission_query = select(SubmissionForProject).where(
+            and_(
+                SubmissionForProject.user == user_id,
+                SubmissionForProject.project == project_id
+            )
+        )
+        project_submission_result = await db.execute(project_submission_query)
+        project_submission = project_submission_result.scalar_one_or_none()
+
+        if project_submission and project_submission.status != ProjectSubmissionStatusEnum.approved:
+            project_submission.status = ProjectSubmissionStatusEnum.approved
+            await db.commit()
 
 async def get_user_submittal_submission(
     db: AsyncSession,

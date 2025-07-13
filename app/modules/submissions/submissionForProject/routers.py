@@ -96,7 +96,7 @@ async def get_my_project_submissions_(
         
         return create_response(
             result=result,
-            pydantic_model=list[SubmissionForProjectGetResponse],
+            pydantic_model=SubmissionForProjectGetResponse,
             message="Project submissions retrieved successfully"
         )
     except Exception as e:

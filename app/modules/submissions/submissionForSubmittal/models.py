@@ -5,10 +5,9 @@ import enum
 
 class SubmissionStatusEnum(str, enum.Enum):
     started = "started"
-    submitted = "submitted"
-    completed = "completed"
-    graded = "graded"
-    failed = "failed"
+    pending = "pending"
+    approved = "approved"
+    rejected = "rejected"
 
 class SubmittedViaEnum(str, enum.Enum):
     user = "user"

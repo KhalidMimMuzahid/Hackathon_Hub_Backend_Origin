@@ -25,8 +25,6 @@ async def create_achievement_(
     data = {}
     try:
         data = json.loads(payload)
-        # if thumbnailPhoto:
-        #     data["thumbnailPhoto"] = thumbnailPhoto.filename
     except Exception as e:
         raise CustomError(status_code=422, message="payload data validation failed")
     validated_data = AchievementCreateRequest(**data)
