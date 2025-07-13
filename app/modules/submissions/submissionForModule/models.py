@@ -1,6 +1,7 @@
 from sqlalchemy import (
-    Column, String, Enum, ForeignKey, Integer, Boolean, Table
+    Column, String, Enum, ForeignKey, Integer, Boolean, Table, DateTime
 )
+from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 from app.database import Base
 import enum
@@ -38,6 +39,9 @@ class SubmissionForModule(Base):
     point = Column(Integer, nullable=True)
 
     lateSubmission = Column(Boolean, default=False)
+
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     # Relationships
     # project = relationship("Project")

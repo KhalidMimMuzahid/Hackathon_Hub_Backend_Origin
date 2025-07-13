@@ -2,8 +2,9 @@ import uuid
 import enum
 from sqlalchemy import (
     Column, String, Enum, Integer, Boolean,
-    ForeignKey
+    ForeignKey, DateTime
 )
+from sqlalchemy.sql import func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from app.database import Base
@@ -36,6 +37,9 @@ class SubmissionForProject(Base):
 
     point = Column(Integer, nullable=True)
     lateSubmission = Column(Boolean, default=False)
+
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     # Relationships
     # project = relationship("Project")

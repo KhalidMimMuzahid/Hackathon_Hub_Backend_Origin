@@ -26,7 +26,9 @@ class SubmissionForSubmittalCreateResponse(BaseModel):
     status: str
     point: Optional[int] = None
     lateSubmission: bool
-    
+    createdAt: Optional[datetime] = None
+    updatedAt: Optional[datetime] = None
+
     class Config:
         from_attributes = True
 

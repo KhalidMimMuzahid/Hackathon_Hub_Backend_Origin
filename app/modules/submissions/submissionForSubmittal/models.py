@@ -1,5 +1,6 @@
 import uuid
-from sqlalchemy import Column, String, Enum, ForeignKey, Integer, Boolean
+from sqlalchemy import Column, String, Enum, ForeignKey, Integer, Boolean, DateTime
+from sqlalchemy.sql import func
 from app.database import Base
 import enum
 
@@ -33,6 +34,9 @@ class SubmissionForSubmittal(Base):
     status = Column(Enum(SubmissionStatusEnum), nullable=False)
     point = Column(Integer, nullable=True)
     lateSubmission = Column(Boolean, default=False, nullable=False)
+
+    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+    updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     # Relationships (optional, for ORM ease)
     # module = relationship("Module")
