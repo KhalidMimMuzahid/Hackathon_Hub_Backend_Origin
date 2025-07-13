@@ -6,13 +6,15 @@ from app.utils.get_auth import get_auth
 from app.responses.models import Response
 from app.responses.handler import create_response
 from app.exceptions.models import CustomError
-from .services import start_module, get_user_module_submission, get_user_module_submissions, update_module_submission
+from .services import start_module, get_user_module_submission, get_user_module_submissions, update_module_submission, complete_module
 from .schemas import (
-    SubmissionForModuleCreateRequest, 
+    SubmissionForModuleCreateRequest,
     SubmissionForModuleCreateResponse,
     SubmissionForModuleGetResponse,
     SubmissionForModuleUpdateRequest,
-    SubmissionForModuleUpdateResponse
+    SubmissionForModuleUpdateResponse,
+    SubmissionForModuleCompleteRequest,
+    SubmissionForModuleCompleteResponse
 )
 
 submission_for_module_router = APIRouter()
@@ -46,6 +48,36 @@ async def start_module_(
         if isinstance(e, CustomError):
             raise e
         raise CustomError(status_code=500, message=f"Error starting module: {str(e)}")
+
+@submission_for_module_router.post("/complete_module", response_model=Response[SubmissionForModuleCompleteResponse])
+async def complete_module_(
+    request: Request,
+    module_data: SubmissionForModuleCompleteRequest = Body(...),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Complete a module for the authenticated user (change status from 'started' to 'pending')
+    """
+    try:
+        auth = get_auth(request)
+        user_id = int(auth["id"])
+
+        result = await complete_module(
+            db=db,
+            user_id=user_id,
+            module_id=module_data.module_id,
+            project_id=module_data.project_id
+        )
+
+        return create_response(
+            result=result,
+            pydantic_model=SubmissionForModuleCompleteResponse,
+            message="Module completed successfully"
+        )
+    except Exception as e:
+        if isinstance(e, CustomError):
+            raise e
+        raise CustomError(status_code=500, message=f"Error completing module: {str(e)}")
 
 @submission_for_module_router.get("/get_module_submission", response_model=Response[SubmissionForModuleGetResponse])
 async def get_module_submission_(

@@ -103,6 +103,41 @@ async def get_user_module_submissions(
     result = await db.execute(query)
     return result.scalars().all()
 
+async def complete_module(
+    db: AsyncSession,
+    user_id: int,
+    module_id: int,
+    project_id: int
+) -> SubmissionForModule:
+    """
+    Complete a module for a user by changing status from 'started' to 'pending'
+    """
+    # Get user's module submission
+    query = select(SubmissionForModule).where(
+        and_(
+            SubmissionForModule.module == module_id,
+            SubmissionForModule.project == project_id,
+            SubmissionForModule.user == user_id
+        )
+    )
+    result = await db.execute(query)
+    submission = result.scalar_one_or_none()
+
+    if not submission:
+        raise CustomError(status_code=404, message="Module submission not found. Please start the module first.")
+
+    # Check if module is in 'started' status
+    if submission.status != SubmissionStatusEnum.started:
+        raise CustomError(status_code=400, message=f"Module cannot be completed. Current status: {submission.status}")
+
+    # Update status to pending
+    submission.status = SubmissionStatusEnum.pending
+
+    await db.commit()
+    await db.refresh(submission)
+
+    return submission
+
 async def update_module_submission(
     db: AsyncSession,
     submission_id: int,
@@ -117,10 +152,10 @@ async def update_module_submission(
     query = select(SubmissionForModule).where(SubmissionForModule.id == submission_id)
     result = await db.execute(query)
     submission = result.scalar_one_or_none()
-    
+
     if not submission:
         raise CustomError(status_code=404, message="Module submission not found")
-    
+
     # Update fields if provided
     if comment is not None:
         submission.comment = comment
@@ -130,8 +165,8 @@ async def update_module_submission(
         submission.point = point
     if late_submission is not None:
         submission.lateSubmission = late_submission
-    
+
     await db.commit()
     await db.refresh(submission)
-    
+
     return submission

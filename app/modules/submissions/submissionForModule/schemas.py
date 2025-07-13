@@ -36,3 +36,10 @@ class SubmissionForModuleUpdateRequest(BaseModel):
 
 class SubmissionForModuleUpdateResponse(SubmissionForModuleCreateResponse):
     pass
+
+class SubmissionForModuleCompleteRequest(BaseModel):
+    module_id: int
+    project_id: int
+
+class SubmissionForModuleCompleteResponse(SubmissionForModuleCreateResponse):
+    pass
