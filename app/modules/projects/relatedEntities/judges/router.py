@@ -95,7 +95,7 @@ async def remove_judge(
     """
     auth = get_auth(request)
     result = await remove_project_judge(db, judge_id, int(auth["id"]))
-    return create_response(result=result, pydantic_model=bool, message="Judge removed successfully")
+    return create_response(result=result, message="Judge removed successfully")
 
 @judgeRouter.post("/invitation/accept", response_model=Response[ProjectJudgeInvitationAcceptResponse])
 async def accept_invitation(

@@ -1,6 +1,5 @@
 
 from typing import Type, Union, List, Optional
-from sqlalchemy.orm import declarative_base, DeclarativeMeta
 from pydantic import ValidationError
 from app.responses.models import Response, MetaData
 from app.database import Base
@@ -9,11 +8,15 @@ from app.utils.model_to_dict import model_to_dict
 
 
 def create_response(message: str,
-                    result: Union[Base, List[Base], dict, List[dict], None], 
-                    pydantic_model: Optional[Type[declarative_base]] = None,
+                    result: Union[Base, List[Base], dict, List[dict], bool, None],
+                    pydantic_model: Optional[Type] = None,
                     meta_data: Optional[MetaData] = None
                     ) -> Response:
     if not result:
+        return Response(message=message, data=result, meta_data=meta_data)
+
+    # If no pydantic model is provided, return the result as-is
+    if pydantic_model is None:
         return Response(message=message, data=result, meta_data=meta_data)
 
     result_dict = None  # Placeholder

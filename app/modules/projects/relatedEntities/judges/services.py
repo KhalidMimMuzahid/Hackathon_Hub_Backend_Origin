@@ -6,12 +6,8 @@ from app.exceptions.models import CustomError
 from .models import ProjectJudge
 from .schemas import (
     ProjectJudgeCreateRequest,
-    ProjectJudgeCreateResponse,
     ProjectJudgeUpdateRequest,
-    ProjectJudgeUpdateResponse,
-    ProjectJudgeInvitationAcceptRequest,
-    ProjectJudgeInvitationAcceptResponse,
-    JudgeInvitationSummary
+    ProjectJudgeInvitationAcceptRequest
 )
 from app.modules.users.models import User
 from app.modules.projects.models import Project
@@ -27,7 +23,7 @@ async def get_project_by_id(db: AsyncSession, project_id: int) -> Project:
     result = await db.execute(select(Project).filter(Project.id == project_id))
     return result.scalar_one_or_none()
 
-async def create_project_judge( db: AsyncSession, body: ProjectJudgeCreateRequest, assigned_by_user_id: int) -> ProjectJudgeCreateResponse:
+async def create_project_judge( db: AsyncSession, body: ProjectJudgeCreateRequest, assigned_by_user_id: int) -> dict:
     """
     Create a new project judge assignment
     Only project creators and system admins can assign judges
@@ -79,7 +75,19 @@ async def create_project_judge( db: AsyncSession, body: ProjectJudgeCreateReques
     await db.commit()
     await db.refresh(project_judge)
     
-    return ProjectJudgeCreateResponse.model_validate(project_judge)
+    # Convert ORM object to dict for response
+    return {
+        "id": project_judge.id,
+        "projectId": project_judge.projectId,
+        "judgeUserId": project_judge.judgeUserId,
+        "assignedByUserId": project_judge.assignedByUserId,
+        "isActive": project_judge.isActive,
+        "canScoreModules": project_judge.canScoreModules,
+        "canViewAllSubmissions": project_judge.canViewAllSubmissions,
+        "invitationMessage": project_judge.invitationMessage,
+        "invitationAccepted": project_judge.invitationAccepted,
+        "createdAt": project_judge.createdAt
+    }
 
 async def get_project_judges(db: AsyncSession, project_id: int, user_id: int) -> List[dict]:
     """
@@ -110,11 +118,11 @@ async def get_project_judges(db: AsyncSession, project_id: int, user_id: int) ->
     if not (is_project_creator or is_admin or is_assigned_judge):
         raise CustomError(status_code=403, message="Access denied")
     
-    # Get all judges for the project
+    # Get all active judges for the project
     judges_result = await db.execute(select(ProjectJudge).filter(
         and_(
-            ProjectJudge.projectId == project_id
-            # ProjectJudge.isActive == True
+            ProjectJudge.projectId == project_id,
+            ProjectJudge.isActive == True
         )
     ))
     judges = judges_result.scalars().all()
@@ -143,7 +151,7 @@ async def get_project_judges(db: AsyncSession, project_id: int, user_id: int) ->
 
     return result
 
-async def update_project_judge(db: AsyncSession, judge_id: int, request: ProjectJudgeUpdateRequest, user_id: int) -> ProjectJudgeUpdateResponse:
+async def update_project_judge(db: AsyncSession, judge_id: int, request: ProjectJudgeUpdateRequest, user_id: int) -> dict:
     """
     Update a project judge assignment
     Only project creators and admins can update
@@ -174,9 +182,22 @@ async def update_project_judge(db: AsyncSession, judge_id: int, request: Project
     await db.commit()
     await db.refresh(project_judge)
 
-    return ProjectJudgeUpdateResponse.model_validate(project_judge)
+    # Convert ORM object to dict for response
+    return {
+        "id": project_judge.id,
+        "projectId": project_judge.projectId,
+        "judgeUserId": project_judge.judgeUserId,
+        "assignedByUserId": project_judge.assignedByUserId,
+        "isActive": project_judge.isActive,
+        "canScoreModules": project_judge.canScoreModules,
+        "canViewAllSubmissions": project_judge.canViewAllSubmissions,
+        "invitationMessage": project_judge.invitationMessage,
+        "invitationAccepted": project_judge.invitationAccepted,
+        "createdAt": project_judge.createdAt,
+        "updatedAt": project_judge.updatedAt
+    }
 
-async def accept_judge_invitation(db: AsyncSession, request: ProjectJudgeInvitationAcceptRequest, user_id: int) -> ProjectJudgeInvitationAcceptResponse:
+async def accept_judge_invitation(db: AsyncSession, request: ProjectJudgeInvitationAcceptRequest, user_id: int) -> dict:
     """
     Accept or decline a judge invitation
     Only the invited judge can accept/decline
@@ -205,7 +226,20 @@ async def accept_judge_invitation(db: AsyncSession, request: ProjectJudgeInvitat
     await db.commit()
     await db.refresh(project_judge)
 
-    return ProjectJudgeInvitationAcceptResponse.model_validate(project_judge)
+    # Convert ORM object to dict for response
+    return {
+        "id": project_judge.id,
+        "projectId": project_judge.projectId,
+        "judgeUserId": project_judge.judgeUserId,
+        "assignedByUserId": project_judge.assignedByUserId,
+        "isActive": project_judge.isActive,
+        "canScoreModules": project_judge.canScoreModules,
+        "canViewAllSubmissions": project_judge.canViewAllSubmissions,
+        "invitationMessage": project_judge.invitationMessage,
+        "invitationAccepted": project_judge.invitationAccepted,
+        "invitationAcceptedAt": project_judge.invitationAcceptedAt,
+        "createdAt": project_judge.createdAt
+    }
 
 async def get_user_judge_assignments(db: AsyncSession, user_id: int) -> List[dict]:
     """
@@ -261,6 +295,7 @@ async def remove_project_judge(db: AsyncSession, judge_id: int, user_id: int) ->
         raise CustomError(status_code=403, message="Only project creators and admins can remove judge assignments")
 
     # Soft delete by setting isActive to False
+    # This preserves the record for audit purposes while hiding it from normal queries
     project_judge.isActive = False
     await db.commit()
 
@@ -300,7 +335,7 @@ async def get_judge_panel_projects(db: AsyncSession, user_id: int) -> List[dict]
 
     return result
 
-async def get_judge_invitation_summary(db: AsyncSession, user_id: int) -> JudgeInvitationSummary:
+async def get_judge_invitation_summary(db: AsyncSession, user_id: int) -> dict:
     """
     Get summary of judge invitations for a user
     """
@@ -317,9 +352,9 @@ async def get_judge_invitation_summary(db: AsyncSession, user_id: int) -> JudgeI
     pending = len([j for j in judges if not j.invitationAccepted])
     declined = 0  # Declined invitations are set to isActive=False
 
-    return JudgeInvitationSummary(
-        totalInvitations=total,
-        pendingInvitations=pending,
-        acceptedInvitations=accepted,
-        declinedInvitations=declined
-    )
+    return {
+        "totalInvitations": total,
+        "pendingInvitations": pending,
+        "acceptedInvitations": accepted,
+        "declinedInvitations": declined
+    }
