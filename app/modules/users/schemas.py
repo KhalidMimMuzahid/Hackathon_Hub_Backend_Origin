@@ -206,8 +206,8 @@ class UserSearchResponse(BaseModel):
     id: int
     name: str
     userName: str
-    email: str = None
-    photoUrl: str = None
+    email: str | None = None
+    photoUrl: str | None = None
 
     class Config:
         orm_mode = True

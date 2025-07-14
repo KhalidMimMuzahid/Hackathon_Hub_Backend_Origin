@@ -202,11 +202,10 @@ async def search_users(db: AsyncSession, query: str, limit: int = 10):
 
     search_term = f"%{query.strip().lower()}%"
 
-    # Search users by name, username, or contactInfo (email)
+    # Search users by name and username
     stmt = select(User).where(
         (User.name.ilike(search_term)) |
-        (User.userName.ilike(search_term)) |
-        (User.contactInfo.ilike(search_term))
+        (User.userName.ilike(search_term))
     ).limit(limit)
 
     result = await db.execute(stmt)
@@ -219,7 +218,7 @@ async def search_users(db: AsyncSession, query: str, limit: int = 10):
             "id": user.id,
             "name": user.name,
             "userName": user.userName,
-            "email": user.contactInfo,  # Assuming contactInfo contains email
+            "email": user.contactInfo or "",  # Handle None contactInfo
             "photoUrl": user.photoUrl
         })
 

@@ -107,4 +107,4 @@ async def search_users_endpoint(
 ):
     """Search for users by name, username, or email"""
     result = await search_users(db=db, query=query, limit=limit)
-    return create_response(result=result, pydantic_model=list[UserSearchResponse], message="Users found successfully")
+    return create_response(result=result, pydantic_model=UserSearchResponse, message="Users found successfully")
