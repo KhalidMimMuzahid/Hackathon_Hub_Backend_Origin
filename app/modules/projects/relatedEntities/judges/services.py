@@ -47,17 +47,18 @@ async def create_project_judge( db: AsyncSession, body: ProjectJudgeCreateReques
     if not judge_user:
         raise CustomError(status_code=422, message="Judge user not found")
     
-    # # Check if judge is already assigned to this project
-    # existing_judge = db.query(ProjectJudge).filter(
-    #     and_(
-    #         ProjectJudge.projectId == body.projectId,
-    #         ProjectJudge.judgeUserId == body.judgeUserId,
-    #         ProjectJudge.isActive == True
-    #     )
-    # ).first()
-    
-    # if existing_judge:
-    #     raise ValueError("Judge is already assigned to this project")
+    # Check if judge is already assigned to this project (prevent duplicates)
+    existing_judge_result = await db.execute(select(ProjectJudge).filter(
+        and_(
+            ProjectJudge.projectId == body.projectId,
+            ProjectJudge.judgeUserId == body.judgeUserId,
+            ProjectJudge.isActive == True
+        )
+    ))
+    existing_judge = existing_judge_result.scalar_one_or_none()
+
+    if existing_judge:
+        raise CustomError(status_code=422, message="This user is already assigned")
     
     # Create the project judge assignment
     project_judge = ProjectJudge(
@@ -221,7 +222,9 @@ async def accept_judge_invitation(db: AsyncSession, request: ProjectJudgeInvitat
         project_judge.invitationAcceptedAt = datetime.now(timezone.utc)
     else:
         project_judge.invitationAcceptedAt = None
-        project_judge.isActive = False  # Deactivate if declined
+        # Set isActive=False when declined - this hides the project from judge panel
+        # but keeps the record for audit purposes
+        project_judge.isActive = False
 
     await db.commit()
     await db.refresh(project_judge)
@@ -278,8 +281,11 @@ async def get_user_judge_assignments(db: AsyncSession, user_id: int) -> List[dic
 
 async def remove_project_judge(db: AsyncSession, judge_id: int, user_id: int) -> bool:
     """
-    Remove a judge from a project
+    Remove a judge from a project (hard delete)
     Only project creators and admins can remove judges
+
+    Note: This is different from isActive=False which is used when judges decline invitations
+    to hide projects from their judge panel while keeping the assignment record.
     """
     # Get the judge assignment
     result = await db.execute(select(ProjectJudge).filter(ProjectJudge.id == judge_id))
@@ -294,9 +300,8 @@ async def remove_project_judge(db: AsyncSession, judge_id: int, user_id: int) ->
     if not (project.createdByUserId == user_id or user.role == "admin"):
         raise CustomError(status_code=403, message="Only project creators and admins can remove judge assignments")
 
-    # Soft delete by setting isActive to False
-    # This preserves the record for audit purposes while hiding it from normal queries
-    project_judge.isActive = False
+    # Hard delete - completely remove the judge assignment from database
+    await db.delete(project_judge)
     await db.commit()
 
     return True
