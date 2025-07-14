@@ -199,3 +199,15 @@ class UsernameAvailabilityResponse(BaseModel):
 
     class Config:
         orm_mode = True
+
+
+class UserSearchResponse(BaseModel):
+    """Response for user search results"""
+    id: int
+    name: str
+    userName: str
+    email: str = None
+    photoUrl: str = None
+
+    class Config:
+        orm_mode = True

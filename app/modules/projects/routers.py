@@ -14,6 +14,7 @@ from app.modules.projects.relatedEntities.arrangements.routers import arrangemen
 from app.modules.projects.relatedEntities.achievements.routers import achievement_router
 from app.modules.projects.relatedEntities.rewards.routers import reward_router
 from app.modules.projects.relatedEntities.modules.routers import module_router
+from app.modules.projects.relatedEntities.judges.router import judgeRouter
 project_router = APIRouter()
 
 
@@ -23,6 +24,7 @@ project_router.include_router(arrangement_router, prefix="/project_arrangements"
 project_router.include_router(achievement_router, prefix="/project_achievements")
 project_router.include_router(reward_router, prefix="/project_rewards")
 project_router.include_router(module_router, prefix="/project_modules")
+project_router.include_router(judgeRouter, prefix="/project_judges")
 
 @project_router.post("/create_project"
                      , response_model=Response[ProjectCreateResponse]
@@ -151,9 +153,14 @@ async def update_project_async (
                      , response_model=Response[ProjectUpdateResponse]
                      )
 async def get_project_(
+    request: Request,
     project_id: int,
     db: AsyncSession = Depends(get_db),
 ):
+    # Get authentication info (this will validate the token)
+    auth = get_auth(request)
+    user_id = int(auth["id"])
+
     result = await get_project(db=db, project_id=project_id)
     return create_response(result=result, pydantic_model=ProjectUpdateResponse, message="Project has retrieved successfully")
 

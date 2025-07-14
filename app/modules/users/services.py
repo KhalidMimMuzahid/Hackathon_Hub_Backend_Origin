@@ -193,3 +193,34 @@ async def check_username_availability(db: AsyncSession, username: str, auth: TAu
         return {"available": False, "message": "Username is already taken"}
 
     return {"available": True, "message": "Username is available"}
+
+
+async def search_users(db: AsyncSession, query: str, limit: int = 10):
+    """Search for users by name, username, or email"""
+    if not query or len(query.strip()) < 2:
+        return []
+
+    search_term = f"%{query.strip().lower()}%"
+
+    # Search users by name, username, or contactInfo (email)
+    stmt = select(User).where(
+        (User.name.ilike(search_term)) |
+        (User.userName.ilike(search_term)) |
+        (User.contactInfo.ilike(search_term))
+    ).limit(limit)
+
+    result = await db.execute(stmt)
+    users = result.scalars().all()
+
+    # Convert to response format
+    search_results = []
+    for user in users:
+        search_results.append({
+            "id": user.id,
+            "name": user.name,
+            "userName": user.userName,
+            "email": user.contactInfo,  # Assuming contactInfo contains email
+            "photoUrl": user.photoUrl
+        })
+
+    return search_results

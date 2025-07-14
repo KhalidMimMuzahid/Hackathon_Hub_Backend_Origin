@@ -2,8 +2,8 @@
 from fastapi import APIRouter, Depends, Request, Form, UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.modules.users.schemas import (UserCreateRequest, UserCreateResponse,
-    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse, ProfileUpdateRequest, UserProfileUpdateResponse, GetMyProfileResponse, UsernameAvailabilityResponse)
-from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username, update_user_profile, get_my_profile_service, check_username_availability
+    UserLoggedInStatusResponse, UserLoginRequest, UserLogInResponse, ChangeUsernameRequest, ChangeUsernameResponse, ProfileUpdateRequest, UserProfileUpdateResponse, GetMyProfileResponse, UsernameAvailabilityResponse, UserSearchResponse)
+from app.modules.users.services import create_user, login_user, check_logged_in_status_service, change_username, update_user_profile, get_my_profile_service, check_username_availability, search_users
 from app.database import get_db 
 from app.responses.handler import create_response
 from app.responses.models import Response
@@ -97,3 +97,14 @@ async def update_user_profile_(
     )
     return result
     # return create_response(result=result, pydantic_model=UserProfileUpdateResponse, message="profile updated successfully")
+
+
+@user_router.get("/search", response_model=Response[list[UserSearchResponse]])
+async def search_users_endpoint(
+    query: str,
+    limit: int = 10,
+    db: AsyncSession = Depends(get_db)
+):
+    """Search for users by name, username, or email"""
+    result = await search_users(db=db, query=query, limit=limit)
+    return create_response(result=result, pydantic_model=list[UserSearchResponse], message="Users found successfully")

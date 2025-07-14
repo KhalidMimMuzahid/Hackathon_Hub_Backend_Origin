@@ -1,7 +1,9 @@
 from sqlalchemy.orm import Session
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import and_, or_
 from typing import List, Optional
 from datetime import datetime, timezone
+from app.exceptions.models import CustomError
 from .models import ProjectJudge
 from .schemas import (
     ProjectJudgeCreateRequest,
@@ -20,85 +22,88 @@ from app.modules.users.models import User
 from app.modules.projects.models import Project
 
 # Helper functions for synchronous database operations
-def get_user_by_id(db: Session, user_id: int) -> User:
+async def get_user_by_id(db: AsyncSession, user_id: int) -> User:
     """Get user by ID synchronously"""
-    return db.query(User).filter(User.id == user_id).first()
+    result = await db.query(User).filter(User.id == user_id).first()
+    return result
 
-def get_project_by_id(db: Session, project_id: int) -> Project:
+async def get_project_by_id(db: AsyncSession, project_id: int) -> Project:
     """Get project by ID synchronously"""
-    return db.query(Project).filter(Project.id == project_id).first()
+    result= await db.query(Project).filter(Project.id == project_id).first()
+    return result
 
-def create_project_judge(db: Session, request: ProjectJudgeCreateRequest, assigned_by_user_id: int) -> ProjectJudgeCreateResponse:
+async def create_project_judge( db: AsyncSession, body: ProjectJudgeCreateRequest, assigned_by_user_id: int) -> ProjectJudgeCreateResponse:
     """
     Create a new project judge assignment
     Only project creators and system admins can assign judges
     """
     # Verify the project exists and user has permission
-    project = get_project_by_id(db, request.projectId)
+    project = await get_project_by_id(db, body.projectId)
     if not project:
-        raise ValueError("Project not found")
-    
+        raise CustomError(status_code=422, message="Project not found")
+
     # Check if user is project creator or admin
     assigned_by_user = get_user_by_id(db, assigned_by_user_id)
     if not assigned_by_user:
-        raise ValueError("Assigned by user not found")
+        raise CustomError(status_code=422, message="Assigned by user not found")
     
     if project.createdByUserId != assigned_by_user_id and assigned_by_user.role != "admin":
-        raise ValueError("Only project creators and admins can assign judges")
+        raise CustomError(status_code=403, message="Only project creators and admins can assign judges")
+    
     
     # Verify the judge user exists
-    judge_user = get_user_by_id(db, request.judgeUserId)
+    judge_user = await get_user_by_id(db, body.judgeUserId)
     if not judge_user:
         raise ValueError("Judge user not found")
     
-    # Check if judge is already assigned to this project
-    existing_judge = db.query(ProjectJudge).filter(
-        and_(
-            ProjectJudge.projectId == request.projectId,
-            ProjectJudge.judgeUserId == request.judgeUserId,
-            ProjectJudge.isActive == True
-        )
-    ).first()
+    # # Check if judge is already assigned to this project
+    # existing_judge = db.query(ProjectJudge).filter(
+    #     and_(
+    #         ProjectJudge.projectId == body.projectId,
+    #         ProjectJudge.judgeUserId == body.judgeUserId,
+    #         ProjectJudge.isActive == True
+    #     )
+    # ).first()
     
-    if existing_judge:
-        raise ValueError("Judge is already assigned to this project")
+    # if existing_judge:
+    #     raise ValueError("Judge is already assigned to this project")
     
     # Create the project judge assignment
     project_judge = ProjectJudge(
-        projectId=request.projectId,
-        judgeUserId=request.judgeUserId,
+        projectId=body.projectId,
+        judgeUserId=body.judgeUserId,
         assignedByUserId=assigned_by_user_id,
-        canScoreModules=request.canScoreModules,
-        canViewAllSubmissions=request.canViewAllSubmissions,
-        invitationMessage=request.invitationMessage,
+        canScoreModules=body.canScoreModules,
+        canViewAllSubmissions=body.canViewAllSubmissions,
+        invitationMessage=body.invitationMessage,
         isActive=True,
         invitationAccepted=False
     )
     
     db.add(project_judge)
-    db.commit()
-    db.refresh(project_judge)
+    await db.commit()
+    await db.refresh(project_judge)
     
     return ProjectJudgeCreateResponse.from_orm(project_judge)
 
-def get_project_judges(db: Session, project_id: int, user_id: int) -> List[ProjectJudgeListResponse]:
+async def get_project_judges(db: AsyncSession, project_id: int, user_id: int) -> List[ProjectJudgeListResponse]:
     """
     Get all judges for a project
     Only project creators, assigned judges, and admins can view
     """
     # Verify the project exists and user has permission
-    project = get_project_by_id(db, project_id)
+    project = await get_project_by_id(db, project_id)
     if not project:
-        raise ValueError("Project not found")
+        raise CustomError(status_code=422, message="Project not found")
     
-    user = get_user_by_id(db, user_id)
+    user =await get_user_by_id(db, user_id)
     if not user:
         raise ValueError("User not found")
     
     # Check permissions
     is_project_creator = project.createdByUserId == user_id
     is_admin = user.role == "admin"
-    is_assigned_judge = db.query(ProjectJudge).filter(
+    is_assigned_judge =  await db.query(ProjectJudge).filter(
         and_(
             ProjectJudge.projectId == project_id,
             ProjectJudge.judgeUserId == user_id,
@@ -107,21 +112,21 @@ def get_project_judges(db: Session, project_id: int, user_id: int) -> List[Proje
     ).first() is not None
     
     if not (is_project_creator or is_admin or is_assigned_judge):
-        raise ValueError("Access denied")
+        raise CustomError(status_code=403, message="Access denied")
     
     # Get all judges for the project
-    judges = db.query(ProjectJudge).filter(
+    judges = await db.query(ProjectJudge).filter(
         and_(
-            ProjectJudge.projectId == project_id,
-            ProjectJudge.isActive == True
+            ProjectJudge.projectId == project_id
+            # ProjectJudge.isActive == True
         )
     ).all()
     
     # Build response with user details
     result = []
     for judge in judges:
-        judge_user = get_user_by_id(db, judge.judgeUserId)
-        assigned_by_user = get_user_by_id(db, judge.assignedByUserId)
+        judge_user = await get_user_by_id(db, judge.judgeUserId)
+        assigned_by_user = await get_user_by_id(db, judge.assignedByUserId)
         
         result.append(ProjectJudgeListResponse(
             id=judge.id,

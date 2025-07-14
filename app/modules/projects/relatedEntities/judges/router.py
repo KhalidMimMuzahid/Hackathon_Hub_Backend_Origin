@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, Request, Body, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy.ext.asyncio import AsyncSession
 from typing import List
 from app.database import get_db
 from app.utils.get_auth import get_auth
@@ -28,74 +29,77 @@ from .services import (
     get_judge_invitation_summary
 )
 
-router = APIRouter(prefix="/judges", tags=["Project Judges"])
+judgeRouter = APIRouter()
 
-@router.post("/assign", response_model=Response[ProjectJudgeCreateResponse])
+
+
+
+
+@judgeRouter.post("/assign", response_model=Response[ProjectJudgeCreateResponse])
 async def assign_judge(
-    request: ProjectJudgeCreateRequest,
-    db: Session = Depends(get_db),
-    current_user: dict = Depends(get_auth)
+    request: Request,
+    body: ProjectJudgeCreateRequest,
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Assign a judge to a project
     Only project creators and admins can assign judges
     """
-    try:
-        result = create_project_judge(db, request, current_user["id"])
-        return create_response(
-            data=result,
-            message="Judge assigned successfully",
-            status_code=201
-        )
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail="Internal server error")
+    auth = get_auth(request)
+    result = create_project_judge(db, body=body, assigned_by_user_id = int(auth["id"]))
 
-@router.get("/{project_id}", response_model=Response[List[ProjectJudgeListResponse]])
+    return create_response(
+            result=result,
+            pydantic_model= ProjectJudgeCreateResponse,
+            message="Judge assigned successfully"
+        )
+
+
+@judgeRouter.get("/{project_id}", response_model=Response[List[ProjectJudgeListResponse]])
 async def get_judges_for_project(
     project_id: int,
-    db: Session = Depends(get_db),
-    current_user: dict = Depends(get_auth)
+    request: Request,
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Get all judges for a project
     Only project creators, assigned judges, and admins can view
     """
-    try:
-        result = get_project_judges(db, project_id, current_user["id"])
-        return create_response(
-            data=result,
-            message="Judges retrieved successfully"
-        )
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail="Internal server error")
+    auth = get_auth(request)
 
-@router.put("/{judge_id}", response_model=Response[ProjectJudgeUpdateResponse])
+    result = await get_project_judges(db, project_id, user_id=int(auth["id"]))
+    return create_response(
+            result=result,
+            pydantic_model= ProjectJudgeListResponse,
+            message="Judge assigned successfully"
+        )
+
+
+
+
+@judgeRouter.put("/{judge_id}", response_model=Response[ProjectJudgeUpdateResponse])
 async def update_judge_permissions(
+    request: Request,
     judge_id: int,
-    request: ProjectJudgeUpdateRequest,
-    db: Session = Depends(get_db),
-    current_user: dict = Depends(get_auth)
+    body: ProjectJudgeUpdateRequest,
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Update judge permissions and settings
     Only project creators and admins can update
     """
-    try:
-        result = update_project_judge(db, judge_id, request, current_user["id"])
-        return create_response(
-            data=result,
+
+    auth = get_auth(request)
+    result = update_project_judge(db, judge_id, body=body, user_id=int(auth["id"]))
+    return create_response(
+            result=result,
+            pydantic_model= ProjectJudgeUpdateResponse,
             message="Judge updated successfully"
         )
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail="Internal server error")
 
-@router.delete("/{judge_id}", response_model=Response[bool])
+
+
+@judgeRouter.delete("/{judge_id}", response_model=Response[bool])
 async def remove_judge(
     judge_id: int,
     db: Session = Depends(get_db),
@@ -116,7 +120,7 @@ async def remove_judge(
     except Exception as e:
         raise HTTPException(status_code=500, detail="Internal server error")
 
-@router.post("/invitation/accept", response_model=Response[ProjectJudgeInvitationAcceptResponse])
+@judgeRouter.post("/invitation/accept", response_model=Response[ProjectJudgeInvitationAcceptResponse])
 async def accept_invitation(
     request: ProjectJudgeInvitationAcceptRequest,
     db: Session = Depends(get_db),
@@ -137,7 +141,7 @@ async def accept_invitation(
     except Exception as e:
         raise HTTPException(status_code=500, detail="Internal server error")
 
-@router.get("/my-assignments", response_model=Response[List[ProjectJudgeListResponse]])
+@judgeRouter.get("/my-assignments", response_model=Response[List[ProjectJudgeListResponse]])
 async def get_my_judge_assignments(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_auth)
@@ -155,7 +159,7 @@ async def get_my_judge_assignments(
     except Exception as e:
         raise HTTPException(status_code=500, detail="Internal server error")
 
-@router.get("/panel/projects", response_model=Response[List[JudgePanelProjectResponse]])
+@judgeRouter.get("/panel/projects", response_model=Response[List[JudgePanelProjectResponse]])
 async def get_judge_panel_projects_endpoint(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_auth)
@@ -173,7 +177,7 @@ async def get_judge_panel_projects_endpoint(
     except Exception as e:
         raise HTTPException(status_code=500, detail="Internal server error")
 
-@router.get("/panel/summary", response_model=Response[JudgeInvitationSummary])
+@judgeRouter.get("/panel/summary", response_model=Response[JudgeInvitationSummary])
 async def get_judge_panel_summary_endpoint(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_auth)
