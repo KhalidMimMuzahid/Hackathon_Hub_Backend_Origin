@@ -62,3 +62,26 @@ class ProjectJudgeListResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+class JudgePanelProjectResponse(BaseModel):
+    """Response model for judge panel showing projects where user is a judge"""
+    id: int
+    projectId: int
+    projectTitle: str
+    projectDescription: Optional[str] = None
+    projectCreatorName: str
+    canScoreModules: bool
+    canViewAllSubmissions: bool
+    invitationAccepted: bool
+    invitationMessage: Optional[str] = None
+    assignedAt: datetime
+
+    class Config:
+        from_attributes = True
+
+class JudgeInvitationSummary(BaseModel):
+    """Summary of pending judge invitations"""
+    totalInvitations: int
+    pendingInvitations: int
+    acceptedInvitations: int
+    declinedInvitations: int

@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import and_, or_
 from typing import List, Optional
+from datetime import datetime, timezone
 from .models import ProjectJudge
 from .schemas import (
     ProjectJudgeCreateRequest,
@@ -9,13 +10,23 @@ from .schemas import (
     ProjectJudgeUpdateResponse,
     ProjectJudgeListResponse,
     ProjectJudgeInvitationAcceptRequest,
-    ProjectJudgeInvitationAcceptResponse
+    ProjectJudgeInvitationAcceptResponse,
+    JudgePanelProjectResponse,
+    JudgeInvitationSummary
 )
 from app.modules.users.models import User
 from app.modules.projects.models import Project
-from app.modules.users.services import get_user_by_id
-from app.modules.projects.services import get_project_by_id
-from datetime import datetime
+from app.modules.users.models import User
+from app.modules.projects.models import Project
+
+# Helper functions for synchronous database operations
+def get_user_by_id(db: Session, user_id: int) -> User:
+    """Get user by ID synchronously"""
+    return db.query(User).filter(User.id == user_id).first()
+
+def get_project_by_id(db: Session, project_id: int) -> Project:
+    """Get project by ID synchronously"""
+    return db.query(Project).filter(Project.id == project_id).first()
 
 def create_project_judge(db: Session, request: ProjectJudgeCreateRequest, assigned_by_user_id: int) -> ProjectJudgeCreateResponse:
     """
@@ -182,7 +193,7 @@ def accept_judge_invitation(db: Session, request: ProjectJudgeInvitationAcceptRe
     # Update invitation status
     project_judge.invitationAccepted = request.accept
     if request.accept:
-        project_judge.invitationAcceptedAt = datetime.utcnow()
+        project_judge.invitationAcceptedAt = datetime.now(timezone.utc)
     else:
         project_judge.invitationAcceptedAt = None
         project_judge.isActive = False  # Deactivate if declined
@@ -205,7 +216,6 @@ def get_user_judge_assignments(db: Session, user_id: int) -> List[ProjectJudgeLi
     
     result = []
     for judge in judges:
-        project = get_project_by_id(db, judge.projectId)
         assigned_by_user = get_user_by_id(db, judge.assignedByUserId)
         judge_user = get_user_by_id(db, judge.judgeUserId)
         
@@ -249,3 +259,59 @@ def remove_project_judge(db: Session, judge_id: int, user_id: int) -> bool:
     db.commit()
     
     return True
+
+def get_judge_panel_projects(db: Session, user_id: int) -> List[JudgePanelProjectResponse]:
+    """
+    Get all projects where the user is assigned as a judge
+    Returns detailed project information for the judge panel
+    """
+    judges = db.query(ProjectJudge).filter(
+        and_(
+            ProjectJudge.judgeUserId == user_id,
+            ProjectJudge.isActive == True
+        )
+    ).all()
+
+    result = []
+    for judge in judges:
+        project = get_project_by_id(db, judge.projectId)
+        creator = get_user_by_id(db, project.createdByUserId) if project else None
+
+        if project:
+            result.append(JudgePanelProjectResponse(
+                id=judge.id,
+                projectId=judge.projectId,
+                projectTitle=project.title,
+                projectDescription=project.description,
+                projectCreatorName=creator.name if creator else "Unknown",
+                canScoreModules=judge.canScoreModules,
+                canViewAllSubmissions=judge.canViewAllSubmissions,
+                invitationAccepted=judge.invitationAccepted,
+                invitationMessage=judge.invitationMessage,
+                assignedAt=judge.createdAt
+            ))
+
+    return result
+
+def get_judge_invitation_summary(db: Session, user_id: int) -> JudgeInvitationSummary:
+    """
+    Get summary of judge invitations for a user
+    """
+    judges = db.query(ProjectJudge).filter(
+        and_(
+            ProjectJudge.judgeUserId == user_id,
+            ProjectJudge.isActive == True
+        )
+    ).all()
+
+    total = len(judges)
+    accepted = len([j for j in judges if j.invitationAccepted])
+    pending = len([j for j in judges if not j.invitationAccepted])
+    declined = 0  # Declined invitations are set to isActive=False
+
+    return JudgeInvitationSummary(
+        totalInvitations=total,
+        pendingInvitations=pending,
+        acceptedInvitations=accepted,
+        declinedInvitations=declined
+    )
