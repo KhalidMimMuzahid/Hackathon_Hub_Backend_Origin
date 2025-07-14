@@ -39,6 +39,12 @@ import app.modules.projects.relatedEntities.modules.relatedEntities.standard.mod
 import app.modules.projects.relatedEntities.modules.relatedEntities.requirements.models
 import app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models
 import app.modules.projects.relatedEntities.modules.models
+import app.modules.projects.relatedEntities.judges.models
+import app.modules.users.relatedEntities.pointTransactions.models
+import app.modules.leaderboard.models
+import app.modules.submissions.submissionForProject.models
+import app.modules.submissions.submissionForModule.models
+import app.modules.submissions.submissionForSubmittal.models
 
 
 async def init_db():

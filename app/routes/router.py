@@ -6,6 +6,11 @@ from app.modules.projects.routers import project_router
 from app.modules.submissions.submissionForProject.routers import submission_for_project_router
 from app.modules.submissions.submissionForModule.routers import submission_for_module_router
 from app.modules.submissions.submissionForSubmittal.routers import submission_for_submittal_router
+from app.modules.projects.relatedEntities.judges.router import router as judge_router
+from app.modules.projects.relatedEntities.dashboard.router import router as dashboard_router
+from app.modules.scoring.router import router as scoring_router
+from app.modules.users.relatedEntities.pointTransactions.router import router as point_transactions_router
+from app.modules.leaderboard.router import router as leaderboard_router
 
 # middlewares
 # creating a router
@@ -19,5 +24,10 @@ router.include_router(file_router, prefix="/files", tags=["Files"])
 router.include_router(submission_for_project_router, prefix="/submissions/projects", tags=["Project Submissions"])
 router.include_router(submission_for_module_router, prefix="/submissions/modules", tags=["Module Submissions"])
 router.include_router(submission_for_submittal_router, prefix="/submissions/submittals", tags=["Submittal Submissions"])
+router.include_router(judge_router, prefix="/projects", tags=["Project Judges"])
+router.include_router(dashboard_router, prefix="/projects", tags=["Project Dashboard"])
+router.include_router(scoring_router, prefix="", tags=["Scoring"])
+router.include_router(point_transactions_router, prefix="", tags=["Point Transactions"])
+router.include_router(leaderboard_router, prefix="", tags=["Leaderboard"])
 
 

@@ -105,7 +105,10 @@ PUBLIC_ROUTES = {
     "/api/v1/users/register-user",
     "/api/v1/users/login",
     "/api/v1/files/get",
-    "/api/v1/files"
+    "/api/v1/files",
+    "/api/v1/leaderboard/",
+    "/api/v1/leaderboard/statistics",
+    "/api/v1/leaderboard/test"
 }
 
 GRAPHQL_PUBLIC_OPERATIONS = {
