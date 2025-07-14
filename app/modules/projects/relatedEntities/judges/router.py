@@ -78,7 +78,7 @@ async def update_judge_permissions(
     Only project creators and admins can update
     """
     auth = get_auth(request)
-    result = await update_project_judge(db, judge_id, body=body, user_id=int(auth["id"]))
+    result = await update_project_judge(db, judge_id, request=body, user_id=int(auth["id"]))
     return create_response(result=result, pydantic_model=ProjectJudgeUpdateResponse, message="Judge updated successfully")
 
 
