@@ -14,7 +14,11 @@ from .schemas import (
     ProjectJudgeInvitationAcceptRequest,
     ProjectJudgeInvitationAcceptResponse,
     JudgePanelProjectResponse,
-    JudgeInvitationSummary
+    JudgeInvitationSummary,
+    SubmissionScoreRequest,
+    BulkScoreRequest,
+    ReviewModeRequest,
+    FinalizeScoresRequest
 )
 from .services import (
     create_project_judge,
@@ -24,7 +28,14 @@ from .services import (
     get_user_judge_assignments,
     remove_project_judge,
     get_judge_panel_projects,
-    get_judge_invitation_summary
+    get_judge_invitation_summary,
+    get_judge_projects_for_scoring,
+    get_project_modules_for_scoring,
+    get_module_submissions_for_scoring,
+    submit_submission_score,
+    submit_bulk_scores,
+    toggle_review_mode,
+    finalize_module_scores
 )
 
 judgeRouter = APIRouter()
@@ -148,3 +159,104 @@ async def get_judge_panel_summary_endpoint(
     auth = get_auth(request)
     result = await get_judge_invitation_summary(db, int(auth["id"]))
     return create_response(result=result, pydantic_model=JudgeInvitationSummary, message="Judge invitation summary retrieved successfully")
+
+
+# ============================================================================
+# SCORING SYSTEM ENDPOINTS
+# ============================================================================
+
+@judgeRouter.get("/scoring/projects", response_model=Response[List[dict]])
+async def get_scoring_projects(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get all projects where the current user can score as a judge
+    """
+    auth = get_auth(request)
+    result = await get_judge_projects_for_scoring(db, int(auth["id"]))
+    return create_response(result=result, message="Scoring projects retrieved successfully")
+
+
+@judgeRouter.get("/scoring/projects/{project_id}/modules", response_model=Response[List[dict]])
+async def get_project_scoring_modules(
+    project_id: int,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get all modules for a project with scoring progress
+    """
+    auth = get_auth(request)
+    result = await get_project_modules_for_scoring(db, project_id, int(auth["id"]))
+    return create_response(result=result, message="Project modules for scoring retrieved successfully")
+
+
+@judgeRouter.get("/scoring/modules/{module_id}", response_model=Response[dict])
+async def get_module_scoring_interface(
+    module_id: int,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get module submissions for scoring interface
+    """
+    auth = get_auth(request)
+    result = await get_module_submissions_for_scoring(db, module_id, int(auth["id"]))
+    return create_response(result=result, message="Module submissions for scoring retrieved successfully")
+
+
+@judgeRouter.post("/scoring/submit", response_model=Response[dict])
+async def submit_score(
+    score_request: SubmissionScoreRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Submit a score for a specific submission
+    """
+    auth = get_auth(request)
+    result = await submit_submission_score(db, score_request, int(auth["id"]))
+    return create_response(result=result, message="Score submitted successfully")
+
+
+@judgeRouter.post("/scoring/bulk-submit", response_model=Response[dict])
+async def submit_bulk_scores_endpoint(
+    bulk_request: BulkScoreRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Submit multiple scores at once and optionally move to review mode
+    """
+    auth = get_auth(request)
+    result = await submit_bulk_scores(db, bulk_request, int(auth["id"]))
+    return create_response(result=result, message="Bulk scores submitted successfully")
+
+
+@judgeRouter.post("/scoring/review-mode", response_model=Response[dict])
+async def toggle_review_mode_endpoint(
+    review_request: ReviewModeRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Enter or exit review mode for a module
+    """
+    auth = get_auth(request)
+    result = await toggle_review_mode(db, review_request, int(auth["id"]))
+    return create_response(result=result, message="Review mode updated successfully")
+
+
+@judgeRouter.post("/scoring/finalize", response_model=Response[dict])
+async def finalize_scores_endpoint(
+    finalize_request: FinalizeScoresRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Finalize all scores for a module (complete the scoring process)
+    """
+    auth = get_auth(request)
+    result = await finalize_module_scores(db, finalize_request, int(auth["id"]))
+    return create_response(result=result, message="Scores finalized successfully")
