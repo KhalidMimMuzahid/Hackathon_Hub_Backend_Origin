@@ -26,11 +26,17 @@ class ModuleCreateRequest(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def validate_fields(cls, values):
+        # Handle empty string datetime fields - convert to None
+        datetime_fields = ["published_on", "expired_on"]
+        for field in datetime_fields:
+            if field in values and values[field] == "":
+                values[field] = None
+
         required_fields = ["projectId", "title", "category", "points", "module_no"]
         for field in required_fields:
             if not values.get(field):
                 raise CustomError(status_code=422, message=f"{field} field is required")
-        
+
         # Validate category is a valid enum
         category = values.get("category")
         if not isinstance(category, ModuleCategoryEnum):
@@ -42,17 +48,17 @@ class ModuleCreateRequest(BaseModel):
                     status_code=422,
                     message=f"Invalid category value: {values.get('category')}. Must be one of: {[e.value for e in ModuleCategoryEnum]}"
                 )
-        
+
         # Validate points is positive
         points = values.get("points")
         if points is not None and points <= 0:
             raise CustomError(status_code=422, message="Points must be a positive integer")
-        
+
         # Validate module_no is positive
         module_no = values.get("module_no")
         if module_no is not None and module_no <= 0:
             raise CustomError(status_code=422, message="Module number must be a positive integer")
-        
+
         return values
 
 
@@ -94,6 +100,12 @@ class ModuleUpdateRequest(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def validate_fields(cls, values):
+        # Handle empty string datetime fields - convert to None
+        datetime_fields = ["published_on", "expired_on"]
+        for field in datetime_fields:
+            if field in values and values[field] == "":
+                values[field] = None
+
         # Validate category if provided
         category = values.get("category")
         if category is not None and not isinstance(category, ModuleCategoryEnum):
@@ -105,15 +117,15 @@ class ModuleUpdateRequest(BaseModel):
                     status_code=422,
                     message=f"Invalid category value: {values.get('category')}. Must be one of: {[e.value for e in ModuleCategoryEnum]}"
                 )
-        
+
         # Validate points is positive if provided
         points = values.get("points")
         if points is not None and points <= 0:
             raise CustomError(status_code=422, message="Points must be a positive integer")
-        
+
         # Validate module_no is positive if provided
         module_no = values.get("module_no")
         if module_no is not None and module_no <= 0:
             raise CustomError(status_code=422, message="Module number must be a positive integer")
-        
+
         return values
