@@ -28,7 +28,7 @@ class Achievement(Base):
 
     
     title = Column(String(255), nullable=False)
-    photoUrl = Column(String(255), nullable=False)
+    photoUrl = Column(String(255), nullable=True)
     
     descriptionBeforeUnLocked = Column(Text, nullable=True)
     descriptionAfterUnLocked = Column(Text, nullable=True)
