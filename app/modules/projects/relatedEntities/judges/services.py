@@ -426,6 +426,53 @@ async def get_judge_projects_for_scoring(db: AsyncSession, user_id: int) -> List
     return projects
 
 
+async def get_judge_project_details(db: AsyncSession, project_id: int, user_id: int) -> dict:
+    """
+    Get project details for a judge
+    """
+    # Verify judge has access to this project
+    judge_assignment = await db.execute(select(ProjectJudge).filter(
+        and_(
+            ProjectJudge.projectId == project_id,
+            ProjectJudge.judgeUserId == user_id,
+            ProjectJudge.isActive == True
+        )
+    ))
+    assignment = judge_assignment.scalar_one_or_none()
+    if not assignment:
+        raise CustomError(status_code=403, message="You don't have permission to view this project")
+
+    # Get project details
+    project = await get_project_by_id(db, project_id)
+    if not project:
+        raise CustomError(status_code=404, message="Project not found")
+
+    # Get creator details
+    creator = await get_user_by_id(db, project.createdByUserId)
+
+    # Get module count
+    from app.modules.projects.relatedEntities.modules.models import Module
+    module_count_result = await db.execute(select(func.count()).select_from(Module).filter(
+        Module.projectId == project_id
+    ))
+    total_modules = module_count_result.scalar() or 0
+
+    # Get completed modules count (this would need to be defined based on your business logic)
+    # For now, we'll set it to 0
+    completed_modules = 0
+
+    return {
+        "id": project.id,
+        "title": project.title,
+        "description": project.description,
+        "creatorName": creator.name if creator else "Unknown",
+        "totalModules": total_modules,
+        "completedModules": completed_modules,
+        "canScore": assignment.canScoreModules,
+        "canViewAll": assignment.canViewAllSubmissions
+    }
+
+
 async def get_project_modules_for_scoring(db: AsyncSession, project_id: int, user_id: int) -> List[dict]:
     """
     Get all modules for a project with scoring progress for the judge
@@ -443,10 +490,81 @@ async def get_project_modules_for_scoring(db: AsyncSession, project_id: int, use
     if not assignment:
         raise CustomError(status_code=403, message="You don't have permission to score this project")
 
-    # Get project modules (this would need to be implemented based on your modules model)
-    # For now, I'll create a placeholder structure
+    # Get project modules
+    from app.modules.projects.relatedEntities.modules.models import Module
+    modules_result = await db.execute(select(Module).filter(
+        Module.projectId == project_id
+    ).order_by(Module.module_no))
+
+    modules_data = modules_result.scalars().all()
+
+    # Get submission statistics for each module
+    from app.modules.submissions.submissionForModule.models import SubmissionForModule
+    from app.modules.submissions.submissionForModule.schemas import SubmissionStatusEnum
+
     modules = []
-    # TODO: Replace with actual module query when modules model is available
+    for module in modules_data:
+        # Total submissions
+        total_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+            SubmissionForModule.module == module.id
+        ))
+        total = total_result.scalar() or 0
+
+        # Started submissions
+        started_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+            and_(
+                SubmissionForModule.module == module.id,
+                SubmissionForModule.status == SubmissionStatusEnum.started
+            )
+        ))
+        started = started_result.scalar() or 0
+
+        # Pending submissions
+        pending_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+            and_(
+                SubmissionForModule.module == module.id,
+                SubmissionForModule.status == SubmissionStatusEnum.pending
+            )
+        ))
+        pending = pending_result.scalar() or 0
+
+        # Approved submissions
+        approved_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+            and_(
+                SubmissionForModule.module == module.id,
+                SubmissionForModule.status == SubmissionStatusEnum.approved
+            )
+        ))
+        approved = approved_result.scalar() or 0
+
+        # Rejected submissions
+        rejected_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+            and_(
+                SubmissionForModule.module == module.id,
+                SubmissionForModule.status == SubmissionStatusEnum.rejected
+            )
+        ))
+        rejected = rejected_result.scalar() or 0
+
+        modules.append({
+            "id": module.id,
+            "title": module.title,
+            "description": module.description,
+            "points": module.points,
+            "moduleNo": module.module_no,
+            "category": module.category.value,
+            "publishedOn": module.published_on,
+            "expiredOn": module.expired_on,
+            "submissionStats": {
+                "total": total,
+                "started": started,
+                "pending": pending,
+                "approved": approved,
+                "rejected": rejected
+            },
+            "canScore": assignment.canScoreModules,
+            "canViewAll": assignment.canViewAllSubmissions
+        })
 
     return modules
 
@@ -676,4 +794,561 @@ async def finalize_module_scores(db: AsyncSession, finalize_request: FinalizeSco
         "status": "completed",
         "completedAt": session.completedAt,
         "message": "All scores have been finalized successfully"
+    }
+
+
+# ============================================================================
+# JUDGE MODULE OVERVIEW SERVICES
+# ============================================================================
+
+async def get_judge_module_overview(db: AsyncSession, project_id: int, module_id: int, user_id: int) -> dict:
+    """
+    Get module overview with submission statistics for a judge
+    """
+    # Verify judge has access to this project
+    judge_assignment = await db.execute(select(ProjectJudge).filter(
+        and_(
+            ProjectJudge.projectId == project_id,
+            ProjectJudge.judgeUserId == user_id,
+            ProjectJudge.isActive == True
+        )
+    ))
+    assignment = judge_assignment.scalar_one_or_none()
+    if not assignment:
+        raise CustomError(status_code=403, message="You don't have permission to view this project")
+
+    # Get module details
+    from app.modules.projects.relatedEntities.modules.models import Module
+    module_result = await db.execute(select(Module).filter(
+        and_(
+            Module.id == module_id,
+            Module.projectId == project_id
+        )
+    ))
+    module = module_result.scalar_one_or_none()
+    if not module:
+        raise CustomError(status_code=404, message="Module not found")
+
+    # Get submission statistics
+    from app.modules.submissions.submissionForModule.models import SubmissionForModule
+    from app.modules.submissions.submissionForModule.schemas import SubmissionStatusEnum
+
+    # Total submissions
+    total_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+        SubmissionForModule.module == module_id
+    ))
+    total = total_result.scalar() or 0
+
+    # Started submissions
+    started_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+        and_(
+            SubmissionForModule.module == module_id,
+            SubmissionForModule.status == SubmissionStatusEnum.started
+        )
+    ))
+    started = started_result.scalar() or 0
+
+    # Pending submissions
+    pending_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+        and_(
+            SubmissionForModule.module == module_id,
+            SubmissionForModule.status == SubmissionStatusEnum.pending
+        )
+    ))
+    pending = pending_result.scalar() or 0
+
+    # Approved submissions
+    approved_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+        and_(
+            SubmissionForModule.module == module_id,
+            SubmissionForModule.status == SubmissionStatusEnum.approved
+        )
+    ))
+    approved = approved_result.scalar() or 0
+
+    # Rejected submissions
+    rejected_result = await db.execute(select(func.count()).select_from(SubmissionForModule).filter(
+        and_(
+            SubmissionForModule.module == module_id,
+            SubmissionForModule.status == SubmissionStatusEnum.rejected
+        )
+    ))
+    rejected = rejected_result.scalar() or 0
+
+    return {
+        "id": module.id,
+        "title": module.title,
+        "description": module.description,
+        "points": module.points,
+        "moduleNo": module.module_no,
+        "category": module.category.value,
+        "publishedOn": module.published_on,
+        "expiredOn": module.expired_on,
+        "submissionStats": {
+            "total": total,
+            "started": started,
+            "pending": pending,
+            "approved": approved,
+            "rejected": rejected
+        },
+        "canScore": assignment.canScoreModules,
+        "canViewAll": assignment.canViewAllSubmissions
+    }
+
+
+async def get_module_submissions_list(
+    db: AsyncSession,
+    project_id: int,
+    module_id: int,
+    user_id: int,
+    status_filter: Optional[str] = None,
+    sort_by: str = "updatedAt",
+    sort_order: str = "desc"
+) -> List[dict]:
+    """
+    Get all SubmissionForModule for a specific module with filtering and sorting
+    """
+    # Verify judge has access to this project
+    judge_assignment = await db.execute(select(ProjectJudge).filter(
+        and_(
+            ProjectJudge.projectId == project_id,
+            ProjectJudge.judgeUserId == user_id,
+            ProjectJudge.isActive == True
+        )
+    ))
+    assignment = judge_assignment.scalar_one_or_none()
+    if not assignment:
+        raise CustomError(status_code=403, message="You don't have permission to view this project")
+
+    # Build query for submissions
+    from app.modules.submissions.submissionForModule.models import SubmissionForModule
+    from app.modules.submissions.submissionForModule.schemas import SubmissionStatusEnum
+    from app.modules.users.models import User
+
+    query = select(SubmissionForModule, User).join(
+        User, SubmissionForModule.user == User.id
+    ).filter(SubmissionForModule.module == module_id)
+
+    # Apply status filter if provided
+    if status_filter and status_filter in ["started", "pending", "approved", "rejected"]:
+        query = query.filter(SubmissionForModule.status == SubmissionStatusEnum(status_filter))
+
+    # Apply sorting
+    if sort_by == "createdAt":
+        sort_column = SubmissionForModule.createdAt
+    elif sort_by == "updatedAt":
+        sort_column = SubmissionForModule.updatedAt
+    else:
+        sort_column = SubmissionForModule.updatedAt
+
+    if sort_order == "asc":
+        query = query.order_by(sort_column.asc())
+    else:
+        query = query.order_by(sort_column.desc())
+
+    result = await db.execute(query)
+    submissions_with_users = result.all()
+
+    submissions_list = []
+    for submission, user in submissions_with_users:
+        submissions_list.append({
+            "id": submission.id,
+            "moduleId": submission.module,
+            "userId": submission.user,
+            "userName": user.userName,
+            # "userEmail": user.email,
+            "status": submission.status.value,
+            "point": submission.point,
+            "createdAt": submission.createdAt,
+            "updatedAt": submission.updatedAt,
+            "submittedAt": submission.updatedAt
+        })
+
+    return submissions_list
+
+
+async def get_submission_details(
+    db: AsyncSession,
+    project_id: int,
+    module_id: int,
+    submission_id: int,
+    user_id: int
+) -> dict:
+    """
+    Get a specific SubmissionForModule with all related SubmissionForSubmittal records for scoring
+    """
+    # Verify judge has access to this project
+    judge_assignment = await db.execute(select(ProjectJudge).filter(
+        and_(
+            ProjectJudge.projectId == project_id,
+            ProjectJudge.judgeUserId == user_id,
+            ProjectJudge.isActive == True
+        )
+    ))
+    assignment = judge_assignment.scalar_one_or_none()
+    if not assignment:
+        raise CustomError(status_code=403, message="You don't have permission to view this project")
+
+    # Get module details
+    from app.modules.projects.relatedEntities.modules.models import Module
+    module_result = await db.execute(select(Module).filter(
+        and_(
+            Module.id == module_id,
+            Module.projectId == project_id
+        )
+    ))
+    module = module_result.scalar_one_or_none()
+    if not module:
+        raise CustomError(status_code=404, message="Module not found")
+
+    # Get submission details
+    from app.modules.submissions.submissionForModule.models import SubmissionForModule
+    from app.modules.users.models import User
+
+    submission_query = select(SubmissionForModule, User).join(
+        User, SubmissionForModule.user == User.id
+    ).filter(
+        and_(
+            SubmissionForModule.id == submission_id,
+            SubmissionForModule.module == module_id
+        )
+    )
+
+    submission_result = await db.execute(submission_query)
+    submission_data = submission_result.first()
+
+    if not submission_data:
+        raise CustomError(status_code=404, message="Submission not found")
+
+    submission, user = submission_data
+
+    # Get all submittals for this module
+    from app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models import Submittal
+    submittals_query = select(Submittal).filter(Submittal.moduleId == module_id)
+    submittals_result = await db.execute(submittals_query)
+    submittals = submittals_result.scalars().all()
+
+    # Get all submission for submittals
+    from app.modules.submissions.submissionForSubmittal.models import SubmissionForSubmittal
+
+    submittal_submissions = []
+    for submittal in submittals:
+        # Get the submission for this submittal
+        submission_for_submittal_query = select(SubmissionForSubmittal).filter(
+            and_(
+                SubmissionForSubmittal.submittal == submittal.id,
+                SubmissionForSubmittal.submissionForModuleId == submission.id
+            )
+        )
+        submission_for_submittal_result = await db.execute(submission_for_submittal_query)
+        submission_for_submittal = submission_for_submittal_result.scalar_one_or_none()
+
+        # Get score for this submission if it exists
+        score = None
+        if submission_for_submittal:
+            score_query = select(SubmissionScore).filter(
+                and_(
+                    SubmissionScore.submissionForSubmittalId == submission_for_submittal.id,
+                    SubmissionScore.judgeId == user_id
+                )
+            )
+            score_result = await db.execute(score_query)
+            score = score_result.scalar_one_or_none()
+
+        submittal_data = {
+            "submittal": {
+                "id": submittal.id,
+                "title": submittal.title,
+                "type": submittal.type,
+                "requirementNo": submittal.requirementNo
+            },
+            "submission": None,
+            "score": None
+        }
+
+        if submission_for_submittal:
+            submittal_data["submission"] = {
+                "id": submission_for_submittal.id,
+                "submittalId": submission_for_submittal.submittalId,
+                "submissionForModuleId": submission_for_submittal.submissionForModuleId,
+                "content": submission_for_submittal.content,
+                "file": submission_for_submittal.file,
+                "status": submission_for_submittal.status.value,
+                "createdAt": submission_for_submittal.createdAt,
+                "updatedAt": submission_for_submittal.updatedAt
+            }
+
+        if score:
+            submittal_data["score"] = {
+                "id": score.id,
+                "score": score.score,
+                "maxScore": score.maxScore,
+                "comments": score.comments,
+                "status": score.status.value,
+                "isReviewed": score.isReviewed,
+                "createdAt": score.createdAt,
+                "updatedAt": score.updatedAt
+            }
+
+        submittal_submissions.append(submittal_data)
+
+    # Check if there's a scoring session for this module
+    scoring_session_query = select(ModuleScoringSession).filter(
+        and_(
+            ModuleScoringSession.moduleId == module_id,
+            ModuleScoringSession.judgeId == user_id
+        )
+    )
+    scoring_session_result = await db.execute(scoring_session_query)
+    scoring_session = scoring_session_result.scalar_one_or_none()
+
+    scoring_status = {
+        "isInReviewMode": False,
+        "isCompleted": False
+    }
+
+    if scoring_session:
+        scoring_status["isInReviewMode"] = scoring_session.isInReviewMode
+        scoring_status["isCompleted"] = scoring_session.status == ScoreStatusEnum.completed
+
+    return {
+        "module": {
+            "id": module.id,
+            "title": module.title,
+            "points": module.points
+        },
+        "submission": {
+            "id": submission.id,
+            "moduleId": submission.module,
+            "userId": submission.user,
+            "userName": user.userName,
+            # "userEmail": user.email,
+            "status": submission.status.value,
+            "point": submission.point,
+            "createdAt": submission.createdAt,
+            "updatedAt": submission.updatedAt,
+            "submittedAt": submission.updatedAt
+        },
+        "submittals": submittal_submissions,
+        "scoringStatus": scoring_status,
+        "canScore": assignment.canScoreModules
+    }
+
+
+async def score_submittal_submission(
+    db: AsyncSession,
+    project_id: int,
+    module_id: int,
+    submission_for_submittal_id: int,
+    user_id: int,
+    score: Optional[float],
+    max_score: float,
+    comments: Optional[str]
+) -> dict:
+    """
+    Score an individual SubmissionForSubmittal
+    """
+    # Verify judge has access to this project
+    judge_assignment = await db.execute(select(ProjectJudge).filter(
+        and_(
+            ProjectJudge.projectId == project_id,
+            ProjectJudge.judgeUserId == user_id,
+            ProjectJudge.isActive == True,
+            ProjectJudge.canScoreModules == True
+        )
+    ))
+    assignment = judge_assignment.scalar_one_or_none()
+    if not assignment:
+        raise CustomError(status_code=403, message="You don't have permission to score submissions for this project")
+
+    # Verify the submission exists and belongs to the correct module
+    from app.modules.submissions.submissionForSubmittal.models import SubmissionForSubmittal
+    from app.modules.submissions.submissionForModule.models import SubmissionForModule
+
+    submission_query = select(SubmissionForSubmittal, SubmissionForModule).join(
+        SubmissionForModule, SubmissionForSubmittal.submissionForModuleId == SubmissionForModule.id
+    ).filter(
+        and_(
+            SubmissionForSubmittal.id == submission_for_submittal_id,
+            SubmissionForModule.module == module_id
+        )
+    )
+
+    submission_result = await db.execute(submission_query)
+    submission_data = submission_result.first()
+
+    if not submission_data:
+        raise CustomError(status_code=404, message="Submission not found")
+
+    submission_for_submittal, submission_for_module = submission_data
+
+    # Check if score already exists
+    existing_score_query = select(SubmissionScore).filter(
+        and_(
+            SubmissionScore.submissionForSubmittalId == submission_for_submittal_id,
+            SubmissionScore.judgeId == user_id
+        )
+    )
+    existing_score_result = await db.execute(existing_score_query)
+    existing_score = existing_score_result.scalar_one_or_none()
+
+    if existing_score:
+        # Update existing score
+        existing_score.score = score
+        existing_score.maxScore = max_score
+        existing_score.comments = comments
+        existing_score.status = ScoreStatusEnum.pending
+        existing_score.updatedAt = func.now()
+
+        await db.commit()
+        await db.refresh(existing_score)
+
+        return {
+            "id": existing_score.id,
+            "submissionForSubmittalId": existing_score.submissionForSubmittalId,
+            "score": existing_score.score,
+            "maxScore": existing_score.maxScore,
+            "comments": existing_score.comments,
+            "status": existing_score.status.value,
+            "updatedAt": existing_score.updatedAt
+        }
+    else:
+        # Create new score
+        new_score = SubmissionScore(
+            submissionForSubmittalId=submission_for_submittal_id,
+            judgeId=user_id,
+            projectJudgeId=assignment.id,
+            score=score,
+            maxScore=max_score,
+            comments=comments,
+            status=ScoreStatusEnum.pending
+        )
+
+        db.add(new_score)
+        await db.commit()
+        await db.refresh(new_score)
+
+        return {
+            "id": new_score.id,
+            "submissionForSubmittalId": new_score.submissionForSubmittalId,
+            "score": new_score.score,
+            "maxScore": new_score.maxScore,
+            "comments": new_score.comments,
+            "status": new_score.status.value,
+            "createdAt": new_score.createdAt
+        }
+
+
+async def complete_module_scoring(
+    db: AsyncSession,
+    project_id: int,
+    module_id: int,
+    submission_id: int,
+    user_id: int,
+    is_approved: bool,
+    points: Optional[int] = None
+) -> dict:
+    """
+    Complete scoring for a module submission (approve or reject)
+    """
+    # Verify judge has access to this project
+    judge_assignment = await db.execute(select(ProjectJudge).filter(
+        and_(
+            ProjectJudge.projectId == project_id,
+            ProjectJudge.judgeUserId == user_id,
+            ProjectJudge.isActive == True,
+            ProjectJudge.canScoreModules == True
+        )
+    ))
+    assignment = judge_assignment.scalar_one_or_none()
+    if not assignment:
+        raise CustomError(status_code=403, message="You don't have permission to score submissions for this project")
+
+    # Get module details
+    from app.modules.projects.relatedEntities.modules.models import Module
+    module_result = await db.execute(select(Module).filter(
+        and_(
+            Module.id == module_id,
+            Module.projectId == project_id
+        )
+    ))
+    module = module_result.scalar_one_or_none()
+    if not module:
+        raise CustomError(status_code=404, message="Module not found")
+
+    # Get submission details
+    from app.modules.submissions.submissionForModule.models import SubmissionForModule
+    from app.modules.submissions.submissionForModule.schemas import SubmissionStatusEnum
+
+    submission_query = select(SubmissionForModule).filter(
+        and_(
+            SubmissionForModule.id == submission_id,
+            SubmissionForModule.module == module_id
+        )
+    )
+
+    submission_result = await db.execute(submission_query)
+    submission = submission_result.scalar_one_or_none()
+
+    if not submission:
+        raise CustomError(status_code=404, message="Submission not found")
+
+    # Validate points
+    if is_approved:
+        if points is None:
+            raise CustomError(status_code=400, message="Points must be provided for approved submissions")
+
+        if points < 0:
+            raise CustomError(status_code=400, message="Points cannot be negative")
+
+        if points > module.points:
+            raise CustomError(status_code=400, message=f"Points cannot exceed module maximum ({module.points})")
+    else:
+        # For rejected submissions, points are always 0
+        points = 0
+
+    # Update submission status
+    submission.status = SubmissionStatusEnum.approved if is_approved else SubmissionStatusEnum.rejected
+    submission.point = points
+    submission.updatedAt = func.now()
+
+    # Create or update scoring session
+    scoring_session_query = select(ModuleScoringSession).filter(
+        and_(
+            ModuleScoringSession.moduleId == module_id,
+            ModuleScoringSession.judgeId == user_id
+        )
+    )
+    scoring_session_result = await db.execute(scoring_session_query)
+    scoring_session = scoring_session_result.scalar_one_or_none()
+
+    if scoring_session:
+        scoring_session.status = ScoreStatusEnum.completed
+        scoring_session.completedAt = func.now()
+    else:
+        # Create a new session and mark it as completed
+        new_session = ModuleScoringSession(
+            moduleId=module_id,
+            judgeId=user_id,
+            projectJudgeId=assignment.id,
+            status=ScoreStatusEnum.completed,
+            isInReviewMode=True,  # Assume review was done
+            reviewStartedAt=func.now(),
+            completedAt=func.now()
+        )
+        db.add(new_session)
+
+    await db.commit()
+
+    if scoring_session:
+        await db.refresh(scoring_session)
+    await db.refresh(submission)
+
+    return {
+        "submissionId": submission.id,
+        "moduleId": submission.module,
+        "status": submission.status.value,
+        "points": submission.point,
+        "isApproved": is_approved,
+        "updatedAt": submission.updatedAt
     }

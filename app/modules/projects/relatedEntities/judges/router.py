@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
-from typing import List
+from typing import List, Optional
 from app.database import get_db
 from app.utils.get_auth import get_auth
 from app.responses.models import Response
@@ -16,9 +16,15 @@ from .schemas import (
     JudgePanelProjectResponse,
     JudgeInvitationSummary,
     SubmissionScoreRequest,
+    SubmissionScoreResponse,
     BulkScoreRequest,
     ReviewModeRequest,
-    FinalizeScoresRequest
+    FinalizeScoresRequest,
+    JudgeModuleOverviewResponse,
+    ModuleSubmissionListResponse,
+    SubmissionDetailsResponse,
+    ModuleCompletionRequest,
+    ModuleCompletionResponse
 )
 from .services import (
     create_project_judge,
@@ -30,12 +36,18 @@ from .services import (
     get_judge_panel_projects,
     get_judge_invitation_summary,
     get_judge_projects_for_scoring,
+    get_judge_project_details,
     get_project_modules_for_scoring,
     get_module_submissions_for_scoring,
     submit_submission_score,
     submit_bulk_scores,
     toggle_review_mode,
-    finalize_module_scores
+    finalize_module_scores,
+    get_judge_module_overview,
+    get_module_submissions_list,
+    get_submission_details,
+    score_submittal_submission,
+    complete_module_scoring
 )
 
 judgeRouter = APIRouter()
@@ -178,6 +190,20 @@ async def get_scoring_projects(
     return create_response(result=result, message="Scoring projects retrieved successfully")
 
 
+@judgeRouter.get("/scoring/projects/{project_id}", response_model=Response[dict])
+async def get_project_scoring_details(
+    project_id: int,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get project details for scoring
+    """
+    auth = get_auth(request)
+    result = await get_judge_project_details(db, project_id, int(auth["id"]))
+    return create_response(result=result, message="Project details retrieved successfully")
+
+
 @judgeRouter.get("/scoring/projects/{project_id}/modules", response_model=Response[List[dict]])
 async def get_project_scoring_modules(
     project_id: int,
@@ -260,3 +286,117 @@ async def finalize_scores_endpoint(
     auth = get_auth(request)
     result = await finalize_module_scores(db, finalize_request, int(auth["id"]))
     return create_response(result=result, message="Scores finalized successfully")
+
+
+@judgeRouter.get("/projects/{project_id}/modules/{module_id}/overview", response_model=Response[JudgeModuleOverviewResponse])
+async def get_module_overview_endpoint(
+    project_id: int,
+    module_id: int,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get module overview with submission statistics for a judge
+    """
+    auth = get_auth(request)
+    result = await get_judge_module_overview(db, project_id, module_id, int(auth["id"]))
+    return create_response(result=result, pydantic_model=JudgeModuleOverviewResponse, message="Module overview retrieved successfully")
+
+
+@judgeRouter.get("/projects/{project_id}/modules/{module_id}/submissions", response_model=Response[List[ModuleSubmissionListResponse]])
+async def get_module_submissions_list_endpoint(
+    project_id: int,
+    module_id: int,
+    request: Request,
+    status: Optional[str] = None,
+    sort_by: str = "updatedAt",
+    sort_order: str = "desc",
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get all SubmissionForModule for a specific module with filtering and sorting
+    """
+    auth = get_auth(request)
+    result = await get_module_submissions_list(
+        db,
+        project_id,
+        module_id,
+        int(auth["id"]),
+        status_filter=status,
+        sort_by=sort_by,
+        sort_order=sort_order
+    )
+    return create_response(result=result, pydantic_model=ModuleSubmissionListResponse, message="Module submissions retrieved successfully")
+
+
+@judgeRouter.get("/projects/{project_id}/modules/{module_id}/submissions/{submission_id}", response_model=Response[SubmissionDetailsResponse])
+async def get_submission_details_endpoint(
+    project_id: int,
+    module_id: int,
+    submission_id: int,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Get specific SubmissionForModule with all related SubmissionForSubmittal records for scoring
+    """
+    auth = get_auth(request)
+    result = await get_submission_details(
+        db,
+        project_id,
+        module_id,
+        submission_id,
+        int(auth["id"])
+    )
+    return create_response(result=result, pydantic_model=SubmissionDetailsResponse, message="Submission details retrieved successfully")
+
+
+@judgeRouter.post("/projects/{project_id}/modules/{module_id}/score-submittal", response_model=Response[SubmissionScoreResponse])
+async def score_submittal_endpoint(
+    project_id: int,
+    module_id: int,
+    score_request: SubmissionScoreRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Score an individual SubmissionForSubmittal
+    """
+    auth = get_auth(request)
+    result = await score_submittal_submission(
+        db,
+        project_id,
+        module_id,
+        score_request.submissionForSubmittalId,
+        int(auth["id"]),
+        score_request.score,
+        score_request.maxScore,
+        score_request.comments
+    )
+    return create_response(result=result, pydantic_model=SubmissionScoreResponse, message="Submittal scored successfully")
+
+
+@judgeRouter.post("/projects/{project_id}/modules/{module_id}/complete", response_model=Response[ModuleCompletionResponse])
+async def complete_module_scoring_endpoint(
+    project_id: int,
+    module_id: int,
+    completion_request: ModuleCompletionRequest,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Complete scoring for a module submission (approve or reject)
+    """
+    auth = get_auth(request)
+    result = await complete_module_scoring(
+        db,
+        project_id,
+        module_id,
+        completion_request.submissionId,
+        int(auth["id"]),
+        completion_request.isApproved,
+        completion_request.points
+    )
+
+    status_message = "Module approved" if completion_request.isApproved else "Module rejected"
+    return create_response(result=result, pydantic_model=ModuleCompletionResponse, message=status_message)

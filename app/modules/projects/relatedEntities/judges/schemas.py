@@ -106,6 +106,21 @@ class SubmissionScoreRequest(BaseModel):
 
 
 class SubmissionScoreResponse(BaseModel):
+    """Response for submittal scoring"""
+    id: int
+    submissionForSubmittalId: int
+    score: Optional[float]
+    maxScore: float
+    comments: Optional[str]
+    status: str
+    createdAt: Optional[datetime]
+    updatedAt: Optional[datetime]
+
+    class Config:
+        from_attributes = True
+
+
+class SubmissionScoreResponse(BaseModel):
     """Response for submission score"""
     id: int
     submissionForSubmittalId: int
@@ -153,7 +168,7 @@ class SubmissionForScoringResponse(BaseModel):
     # User info
     userId: int
     userName: str
-    userEmail: str
+    # userEmail: str
 
     # Submittal info
     submittalId: int
@@ -205,3 +220,177 @@ class ReviewModeRequest(BaseModel):
 class FinalizeScoresRequest(BaseModel):
     """Request to finalize all scores for a module"""
     moduleId: int
+
+
+class ModuleCompletionRequest(BaseModel):
+    """Request to complete module scoring (approve/reject)"""
+    submissionId: int
+    isApproved: bool
+    points: Optional[int] = None
+
+
+class ModuleCompletionResponse(BaseModel):
+    """Response for module completion"""
+    submissionId: int
+    moduleId: int
+    status: str
+    points: Optional[int]
+    isApproved: bool
+    updatedAt: datetime
+
+    class Config:
+        from_attributes = True
+
+
+# Judge Module Overview Schemas
+
+class ModuleSubmissionStats(BaseModel):
+    """Statistics for module submissions"""
+    total: int
+    started: int
+    pending: int
+    approved: int
+    rejected: int
+
+    class Config:
+        from_attributes = True
+
+
+class JudgeModuleOverviewResponse(BaseModel):
+    """Module overview for judge with submission statistics"""
+    id: int
+    title: str
+    description: Optional[str]
+    points: int
+    moduleNo: int
+    category: str
+    publishedOn: datetime
+    expiredOn: Optional[datetime]
+
+    # Submission statistics
+    submissionStats: ModuleSubmissionStats
+
+    # Judge permissions for this module
+    canScore: bool
+    canViewAll: bool
+
+    class Config:
+        from_attributes = True
+
+
+class ModuleSubmissionListResponse(BaseModel):
+    """Response for module submission list"""
+    id: int
+    moduleId: int
+    userId: int
+    userName: str
+    # userEmail: str
+    status: str
+    point: Optional[int]
+    createdAt: datetime
+    updatedAt: Optional[datetime]
+    submittedAt: Optional[datetime]
+
+    class Config:
+        from_attributes = True
+
+
+# Submission Details Schemas
+
+class SubmittalInfo(BaseModel):
+    """Submittal information"""
+    id: int
+    title: str
+    type: str
+    requirementNo: int
+
+    class Config:
+        from_attributes = True
+
+
+class SubmissionForSubmittalInfo(BaseModel):
+    """Submission for submittal information"""
+    id: int
+    submittalId: int
+    submissionForModuleId: int
+    content: Optional[str]
+    file: Optional[str]
+    status: str
+    createdAt: datetime
+    updatedAt: Optional[datetime]
+
+    class Config:
+        from_attributes = True
+
+
+class SubmissionScoreInfo(BaseModel):
+    """Submission score information"""
+    id: int
+    score: Optional[float]
+    maxScore: float
+    comments: Optional[str]
+    status: str
+    isReviewed: bool
+    createdAt: datetime
+    updatedAt: Optional[datetime]
+
+    class Config:
+        from_attributes = True
+
+
+class SubmittalSubmissionData(BaseModel):
+    """Combined submittal and submission data"""
+    submittal: SubmittalInfo
+    submission: Optional[SubmissionForSubmittalInfo]
+    score: Optional[SubmissionScoreInfo]
+
+    class Config:
+        from_attributes = True
+
+
+class ModuleInfo(BaseModel):
+    """Module information"""
+    id: int
+    title: str
+    points: int
+
+    class Config:
+        from_attributes = True
+
+
+class SubmissionInfo(BaseModel):
+    """Submission information"""
+    id: int
+    moduleId: int
+    userId: int
+    userName: str
+    # userEmail: str
+    status: str
+    point: Optional[int]
+    createdAt: datetime
+    updatedAt: Optional[datetime]
+    submittedAt: Optional[datetime]
+
+    class Config:
+        from_attributes = True
+
+
+class ScoringStatus(BaseModel):
+    """Scoring status information"""
+    isInReviewMode: bool
+    isCompleted: bool
+
+    class Config:
+        from_attributes = True
+
+
+class SubmissionDetailsResponse(BaseModel):
+    """Response for submission details"""
+    module: ModuleInfo
+    submission: SubmissionInfo
+    submittals: List[SubmittalSubmissionData]
+    scoringStatus: ScoringStatus
+    canScore: bool
+
+    class Config:
+        from_attributes = True

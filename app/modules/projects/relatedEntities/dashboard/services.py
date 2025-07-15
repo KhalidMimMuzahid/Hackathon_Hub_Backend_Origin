@@ -139,7 +139,7 @@ def get_project_solutions_dashboard(db: Session, project_id: int, user_id: int) 
     # Add module information
     for module in modules:
         module_submissions_count = db.query(SubmissionForModule).filter(
-            SubmissionForModule.moduleId == module.id
+            SubmissionForModule.module == module.id
         ).count()
         
         dashboard_data["modules"].append({

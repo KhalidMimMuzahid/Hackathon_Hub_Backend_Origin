@@ -327,7 +327,7 @@ def bulk_score_project_submission(
         module_submission = db.query(SubmissionForModule).filter(
             and_(
                 SubmissionForModule.submissionForProjectId == project_submission_id,
-                SubmissionForModule.moduleId == module_id
+                SubmissionForModule.module == module_id
             )
         ).first()
         
