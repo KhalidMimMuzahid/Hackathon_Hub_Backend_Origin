@@ -1037,7 +1037,8 @@ async def get_submission_details(
         submission_for_submittal_query = select(SubmissionForSubmittal).filter(
             and_(
                 SubmissionForSubmittal.submittal == submittal.id,
-                SubmissionForSubmittal.submissionForModuleId == submission.id
+                SubmissionForSubmittal.module == module_id,
+                SubmissionForSubmittal.user == submission.user
             )
         )
         submission_for_submittal_result = await db.execute(submission_for_submittal_query)
@@ -1059,8 +1060,8 @@ async def get_submission_details(
             "submittal": {
                 "id": submittal.id,
                 "title": submittal.title,
-                "type": submittal.type,
-                "requirementNo": submittal.requirementNo
+                "type": submittal.type.value if hasattr(submittal.type, 'value') else str(submittal.type),
+                "requirementNo": submittal.requirement_no
             },
             "submission": None,
             "score": None
@@ -1069,10 +1070,10 @@ async def get_submission_details(
         if submission_for_submittal:
             submittal_data["submission"] = {
                 "id": submission_for_submittal.id,
-                "submittalId": submission_for_submittal.submittalId,
-                "submissionForModuleId": submission_for_submittal.submissionForModuleId,
-                "content": submission_for_submittal.content,
-                "file": submission_for_submittal.file,
+                "submittalId": submission_for_submittal.submittal,
+                "submissionForModuleId": submission.id,  # Use the SubmissionForModule ID
+                "content": submission_for_submittal.submissionText or submission_for_submittal.submissionLink,
+                "file": submission_for_submittal.submissionFile,
                 "status": submission_for_submittal.status.value,
                 "createdAt": submission_for_submittal.createdAt,
                 "updatedAt": submission_for_submittal.updatedAt
@@ -1109,7 +1110,7 @@ async def get_submission_details(
 
     if scoring_session:
         scoring_status["isInReviewMode"] = scoring_session.isInReviewMode
-        scoring_status["isCompleted"] = scoring_session.status == ScoreStatusEnum.completed
+        scoring_status["isCompleted"] = scoring_session.status == ScoreStatusEnum.COMPLETED
 
     return {
         "module": {
@@ -1197,7 +1198,7 @@ async def score_submittal_submission(
         existing_score.score = score
         existing_score.maxScore = max_score
         existing_score.comments = comments
-        existing_score.status = ScoreStatusEnum.pending
+        existing_score.status = ScoreStatusEnum.PENDING
         existing_score.updatedAt = func.now()
 
         await db.commit()
@@ -1221,7 +1222,7 @@ async def score_submittal_submission(
             score=score,
             maxScore=max_score,
             comments=comments,
-            status=ScoreStatusEnum.pending
+            status=ScoreStatusEnum.PENDING
         )
 
         db.add(new_score)
@@ -1323,7 +1324,7 @@ async def complete_module_scoring(
     scoring_session = scoring_session_result.scalar_one_or_none()
 
     if scoring_session:
-        scoring_session.status = ScoreStatusEnum.completed
+        scoring_session.status = ScoreStatusEnum.COMPLETED
         scoring_session.completedAt = func.now()
     else:
         # Create a new session and mark it as completed
@@ -1331,7 +1332,7 @@ async def complete_module_scoring(
             moduleId=module_id,
             judgeId=user_id,
             projectJudgeId=assignment.id,
-            status=ScoreStatusEnum.completed,
+            status=ScoreStatusEnum.COMPLETED,
             isInReviewMode=True,  # Assume review was done
             reviewStartedAt=func.now(),
             completedAt=func.now()
