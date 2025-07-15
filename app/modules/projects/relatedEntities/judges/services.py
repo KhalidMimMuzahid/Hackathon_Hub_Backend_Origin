@@ -1103,6 +1103,16 @@ async def get_submission_details(
     scoring_session_result = await db.execute(scoring_session_query)
     scoring_session = scoring_session_result.scalar_one_or_none()
 
+    # Import the SubmissionStatusEnum for proper comparison
+    from app.modules.submissions.submissionForModule.models import SubmissionStatusEnum as ModuleSubmissionStatusEnum
+
+    # Determine if the submission is actually completed (approved or rejected)
+    is_submission_completed = submission.status in [ModuleSubmissionStatusEnum.approved, ModuleSubmissionStatusEnum.rejected]
+
+    # Check if there are any submitted submittals (not just started)
+    submitted_submittals_count = sum(1 for sub in submittal_submissions if sub.get("submission") and sub["submission"]["status"] != "started")
+    has_submitted_content = submitted_submittals_count > 0
+
     scoring_status = {
         "isInReviewMode": False,
         "isCompleted": False
@@ -1110,7 +1120,18 @@ async def get_submission_details(
 
     if scoring_session:
         scoring_status["isInReviewMode"] = scoring_session.isInReviewMode
-        scoring_status["isCompleted"] = scoring_session.status == ScoreStatusEnum.COMPLETED
+        # Only mark as completed if ALL conditions are met:
+        # 1. Scoring session is completed
+        # 2. Submission is approved/rejected
+        # 3. There are actual submitted submittals (not just started)
+        scoring_status["isCompleted"] = (
+            scoring_session.status == ScoreStatusEnum.COMPLETED and
+            is_submission_completed and
+            has_submitted_content
+        )
+    else:
+        # If no scoring session exists, the scoring is definitely not completed
+        scoring_status["isCompleted"] = False
 
     return {
         "module": {
