@@ -86,6 +86,21 @@ async def update_project(
     if not existingProject:
         raise CustomError(status_code=404, message="Project not found or you have no right to update it")
 
+    # Validate points if being updated
+    if points is not None:
+        # Import here to avoid circular imports
+        from app.modules.projects.relatedEntities.modules.services import calculate_project_point_allocation
+
+        # Get current module allocation
+        point_allocation = await calculate_project_point_allocation(db, project_id)
+        allocated_points = point_allocation['allocated_points']
+
+        if points < allocated_points:
+            raise CustomError(
+                status_code=422,
+                message=f"Project points ({points}) cannot be less than allocated module points ({allocated_points}). Please increase project points or reduce module points first."
+            )
+
 
     # Upload photo if provided
     if photos and photos.get("thumbnailPhoto"):
