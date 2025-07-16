@@ -24,7 +24,6 @@ class SubmissionForSubmittalCreateResponse(BaseModel):
     submissionFile: Optional[str] = None
     comment: Optional[str] = None
     status: str
-    point: Optional[int] = None
     lateSubmission: bool
     createdAt: Optional[datetime] = None
     updatedAt: Optional[datetime] = None
@@ -46,7 +45,6 @@ class SubmissionForSubmittalUpdateResponse(SubmissionForSubmittalCreateResponse)
 class SubmissionForSubmittalGradeRequest(BaseModel):
     comment: Optional[str] = None
     status: Optional[SubmissionStatusEnum] = None
-    point: Optional[int] = None
     lateSubmission: Optional[bool] = None
 
 class SubmissionForSubmittalGradeResponse(SubmissionForSubmittalCreateResponse):

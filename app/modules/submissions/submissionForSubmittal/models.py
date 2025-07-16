@@ -5,7 +5,6 @@ from app.database import Base
 import enum
 
 class SubmissionStatusEnum(str, enum.Enum):
-    started = "started"
     pending = "pending"
     approved = "approved"
     rejected = "rejected"
@@ -32,7 +31,6 @@ class SubmissionForSubmittal(Base):
 
     comment = Column(String, nullable=True)
     status = Column(Enum(SubmissionStatusEnum), nullable=False)
-    point = Column(Integer, nullable=True)
     lateSubmission = Column(Boolean, default=False, nullable=False)
 
     createdAt = Column(DateTime(timezone=True), server_default=func.now())

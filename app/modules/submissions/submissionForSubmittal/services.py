@@ -159,7 +159,7 @@ async def _update_completion_status(
         and_(
             SubmissionForSubmittal.user == user_id,
             SubmissionForSubmittal.module == module_id,
-            SubmissionForSubmittal.status == SubmissionStatusEnum.submitted
+            SubmissionForSubmittal.status == SubmissionStatusEnum.approved
         )
     )
     submissions_result = await db.execute(submissions_query)
@@ -271,7 +271,6 @@ async def grade_submittal_submission(
     submission_id: int,
     comment: Optional[str] = None,
     status: Optional[SubmissionStatusEnum] = None,
-    point: Optional[int] = None,
     late_submission: Optional[bool] = None
 ) -> SubmissionForSubmittal:
     """
@@ -289,8 +288,6 @@ async def grade_submittal_submission(
         submission.comment = comment
     if status is not None:
         submission.status = status
-    if point is not None:
-        submission.point = point
     if late_submission is not None:
         submission.lateSubmission = late_submission
     

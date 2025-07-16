@@ -186,7 +186,6 @@ async def grade_submission_(
             submission_id=submission_id,
             comment=grade_data.comment,
             status=grade_data.status,
-            point=grade_data.point,
             late_submission=grade_data.lateSubmission
         )
         
