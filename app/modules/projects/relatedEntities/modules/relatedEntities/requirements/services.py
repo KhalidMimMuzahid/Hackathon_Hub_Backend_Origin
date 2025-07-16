@@ -30,6 +30,16 @@ async def create_requirement(
     if not existingProject:
         raise CustomError(status_code=404, message="Module not found or you have no right to create requirements for it")
 
+    # Check if project has any submissions - prevent creation if solvers have started
+    from app.modules.projects.relatedEntities.modules.services import has_project_submissions, get_project_solver_count
+    project_has_submissions = await has_project_submissions(db, existingProject)
+    if project_has_submissions:
+        solver_count = await get_project_solver_count(db, existingProject)
+        raise CustomError(
+            status_code=422,
+            message=f"Cannot create requirement. {solver_count} solver(s) have already started this project. Requirement creation is disabled to protect solver progress."
+        )
+
     # Check if requirement number already exists for this module
     query = select(Requirement.id).where(
         and_(
@@ -77,6 +87,17 @@ async def update_requirement(
 
     if not existing_requirement:
         raise CustomError(status_code=404, message="Requirement not found or you have no right to update it")
+
+    # Check if project has any submissions - prevent update if solvers have started
+    from app.modules.projects.relatedEntities.modules.services import has_project_submissions, get_project_solver_count
+    project_id = existing_requirement.module.projectId
+    project_has_submissions = await has_project_submissions(db, project_id)
+    if project_has_submissions:
+        solver_count = await get_project_solver_count(db, project_id)
+        raise CustomError(
+            status_code=422,
+            message=f"Cannot update requirement. {solver_count} solver(s) have already started this project. Requirement modification is disabled to protect solver progress."
+        )
 
     # Check if requirement number conflicts (if being updated)
     if body.requirement_no is not None and body.requirement_no != existing_requirement.requirement_no:
@@ -148,6 +169,17 @@ async def delete_requirement(
 
     if not existing_requirement:
         raise CustomError(status_code=404, message="Requirement not found or you have no right to delete it")
+
+    # Check if project has any submissions - prevent deletion if solvers have started
+    from app.modules.projects.relatedEntities.modules.services import has_project_submissions, get_project_solver_count
+    project_id = existing_requirement.module.projectId
+    project_has_submissions = await has_project_submissions(db, project_id)
+    if project_has_submissions:
+        solver_count = await get_project_solver_count(db, project_id)
+        raise CustomError(
+            status_code=422,
+            message=f"Cannot delete requirement. {solver_count} solver(s) have already started this project. Requirement deletion is disabled to protect solver progress."
+        )
 
     await db.delete(existing_requirement)
     await db.commit()
