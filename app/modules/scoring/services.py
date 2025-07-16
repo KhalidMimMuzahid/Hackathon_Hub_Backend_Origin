@@ -216,7 +216,7 @@ def get_module_submission_for_scoring(db: Session, module_submission_id: int, us
     # Get submittal submissions for this module
     from app.modules.submissions.submissionForSubmittal.models import SubmissionForSubmittal
     submittal_submissions = db.query(SubmissionForSubmittal).filter(
-        SubmissionForSubmittal.submissionForModuleId == module_submission.id
+        SubmissionForSubmittal.module == module.id
     ).all()
     
     # Get module requirements and submittals

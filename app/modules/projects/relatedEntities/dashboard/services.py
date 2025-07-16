@@ -226,7 +226,7 @@ def get_submission_details(db: Session, submission_id: int, user_id: int) -> Dic
         
         # Get submittal submissions for this module
         submittal_submissions = db.query(SubmissionForSubmittal).filter(
-            SubmissionForSubmittal.submissionForModuleId == module_submission.id
+            SubmissionForSubmittal.module == module_submission.moduleId
         ).all()
         
         module_data = {

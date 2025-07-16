@@ -360,7 +360,7 @@ async def score_submittal_endpoint(
     db: AsyncSession = Depends(get_db),
 ):
     """
-    Score an individual SubmissionForSubmittal
+    Update comments and status for an individual SubmissionForSubmittal
     """
     auth = get_auth(request)
     result = await score_submittal_submission(
@@ -369,11 +369,10 @@ async def score_submittal_endpoint(
         module_id,
         score_request.submissionForSubmittalId,
         int(auth["id"]),
-        score_request.score,
-        score_request.maxScore,
-        score_request.comments
+        score_request.comments,
+        score_request.status
     )
-    return create_response(result=result, pydantic_model=SubmissionScoreResponse, message="Submittal scored successfully")
+    return create_response(result=result, pydantic_model=SubmissionScoreResponse, message="Submittal updated successfully")
 
 
 @judgeRouter.post("/projects/{project_id}/modules/{module_id}/complete", response_model=Response[ModuleCompletionResponse])

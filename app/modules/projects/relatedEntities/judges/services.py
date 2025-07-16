@@ -1071,10 +1071,10 @@ async def get_submission_details(
             submittal_data["submission"] = {
                 "id": submission_for_submittal.id,
                 "submittalId": submission_for_submittal.submittal,
-                "submissionForModuleId": submission.id,  # Use the SubmissionForModule ID
                 "content": submission_for_submittal.submissionText or submission_for_submittal.submissionLink,
                 "file": submission_for_submittal.submissionFile,
-                "status": submission_for_submittal.status.value,
+                "comment": submission_for_submittal.comment,
+                "status": submission_for_submittal.status.value if hasattr(submission_for_submittal.status, 'value') else str(submission_for_submittal.status),
                 "createdAt": submission_for_submittal.createdAt,
                 "updatedAt": submission_for_submittal.updatedAt
             }
@@ -1085,7 +1085,7 @@ async def get_submission_details(
                 "score": score.score,
                 "maxScore": score.maxScore,
                 "comments": score.comments,
-                "status": score.status.value,
+                "status": score.status.value if hasattr(score.status, 'value') else str(score.status),
                 "isReviewed": score.isReviewed,
                 "createdAt": score.createdAt,
                 "updatedAt": score.updatedAt
@@ -1145,7 +1145,7 @@ async def get_submission_details(
             "userId": submission.user,
             "userName": user.userName,
             # "userEmail": user.email,
-            "status": submission.status.value,
+            "status": submission.status.value if hasattr(submission.status, 'value') else str(submission.status),
             "point": submission.point,
             "createdAt": submission.createdAt,
             "updatedAt": submission.updatedAt,
@@ -1163,12 +1163,11 @@ async def score_submittal_submission(
     module_id: int,
     submission_for_submittal_id: int,
     user_id: int,
-    score: Optional[float],
-    max_score: float,
-    comments: Optional[str]
+    comments: Optional[str] = None,
+    status: Optional[str] = None
 ) -> dict:
     """
-    Score an individual SubmissionForSubmittal
+    Update comments and status for an individual SubmissionForSubmittal
     """
     # Verify judge has access to this project
     judge_assignment = await db.execute(select(ProjectJudge).filter(
@@ -1185,80 +1184,44 @@ async def score_submittal_submission(
 
     # Verify the submission exists and belongs to the correct module
     from app.modules.submissions.submissionForSubmittal.models import SubmissionForSubmittal
-    from app.modules.submissions.submissionForModule.models import SubmissionForModule
 
-    submission_query = select(SubmissionForSubmittal, SubmissionForModule).join(
-        SubmissionForModule, SubmissionForSubmittal.submissionForModuleId == SubmissionForModule.id
-    ).filter(
+    submission_query = select(SubmissionForSubmittal).filter(
         and_(
             SubmissionForSubmittal.id == submission_for_submittal_id,
-            SubmissionForModule.module == module_id
+            SubmissionForSubmittal.module == module_id
         )
     )
 
     submission_result = await db.execute(submission_query)
-    submission_data = submission_result.first()
+    submission_for_submittal = submission_result.scalar_one_or_none()
 
-    if not submission_data:
-        raise CustomError(status_code=404, message="Submission not found")
+    if not submission_for_submittal:
+        raise CustomError(status_code=404, message="Submission not found or doesn't belong to this module")
 
-    submission_for_submittal, submission_for_module = submission_data
+    # Update the SubmissionForSubmittal record directly
+    if comments is not None:
+        submission_for_submittal.comment = comments
 
-    # Check if score already exists
-    existing_score_query = select(SubmissionScore).filter(
-        and_(
-            SubmissionScore.submissionForSubmittalId == submission_for_submittal_id,
-            SubmissionScore.judgeId == user_id
-        )
-    )
-    existing_score_result = await db.execute(existing_score_query)
-    existing_score = existing_score_result.scalar_one_or_none()
+    if status is not None:
+        # Validate status
+        from app.modules.submissions.submissionForSubmittal.models import SubmissionStatusEnum
+        if status not in [s.value for s in SubmissionStatusEnum]:
+            raise CustomError(status_code=400, message=f"Invalid status: {status}")
+        submission_for_submittal.status = status
 
-    if existing_score:
-        # Update existing score
-        existing_score.score = score
-        existing_score.maxScore = max_score
-        existing_score.comments = comments
-        existing_score.status = ScoreStatusEnum.PENDING
-        existing_score.updatedAt = func.now()
+    # submission_for_submittal.updatedAt = func.now()  # This is handled by the database automatically
 
-        await db.commit()
-        await db.refresh(existing_score)
+    await db.commit()
+    await db.refresh(submission_for_submittal)
 
-        return {
-            "id": existing_score.id,
-            "submissionForSubmittalId": existing_score.submissionForSubmittalId,
-            "score": existing_score.score,
-            "maxScore": existing_score.maxScore,
-            "comments": existing_score.comments,
-            "status": existing_score.status.value,
-            "updatedAt": existing_score.updatedAt
-        }
-    else:
-        # Create new score
-        new_score = SubmissionScore(
-            submissionForSubmittalId=submission_for_submittal_id,
-            judgeId=user_id,
-            projectJudgeId=assignment.id,
-            score=score,
-            maxScore=max_score,
-            comments=comments,
-            status=ScoreStatusEnum.PENDING
-        )
-
-        db.add(new_score)
-        await db.commit()
-        await db.refresh(new_score)
-
-        return {
-            "id": new_score.id,
-            "submissionForSubmittalId": new_score.submissionForSubmittalId,
-            "score": new_score.score,
-            "maxScore": new_score.maxScore,
-            "comments": new_score.comments,
-            "status": new_score.status.value,
-            "createdAt": new_score.createdAt
-        }
+    return {
+        "id": submission_for_submittal.id,
+        "submissionForSubmittalId": submission_for_submittal.id,
+        "comments": submission_for_submittal.comment,
+        "status": submission_for_submittal.status.value if hasattr(submission_for_submittal.status, 'value') else submission_for_submittal.status,
+        "createdAt": submission_for_submittal.createdAt,
+        "updatedAt": submission_for_submittal.updatedAt
+    }
 
 
 async def complete_module_scoring(

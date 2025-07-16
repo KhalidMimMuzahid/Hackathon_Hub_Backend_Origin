@@ -98,19 +98,16 @@ class ScoreStatusEnum(str, Enum):
 
 
 class SubmissionScoreRequest(BaseModel):
-    """Request to score a submission"""
+    """Request to update submittal submission comments and status"""
     submissionForSubmittalId: int
-    score: Optional[float] = None
-    maxScore: float = 10.0
     comments: Optional[str] = None
+    status: Optional[str] = None  # "pending", "approved", "rejected"
 
 
 class SubmissionScoreResponse(BaseModel):
     """Response for submittal scoring"""
     id: int
     submissionForSubmittalId: int
-    score: Optional[float]
-    maxScore: float
     comments: Optional[str]
     status: str
     createdAt: Optional[datetime]
@@ -120,23 +117,7 @@ class SubmissionScoreResponse(BaseModel):
         from_attributes = True
 
 
-class SubmissionScoreResponse(BaseModel):
-    """Response for submission score"""
-    id: int
-    submissionForSubmittalId: int
-    judgeId: int
-    score: Optional[float]
-    maxScore: float
-    comments: Optional[str]
-    status: ScoreStatusEnum
-    isReviewed: bool
-    createdAt: datetime
-    updatedAt: Optional[datetime]
-    reviewedAt: Optional[datetime]
-    completedAt: Optional[datetime]
 
-    class Config:
-        from_attributes = True
 
 
 class ModuleScoringSessionResponse(BaseModel):
@@ -312,9 +293,9 @@ class SubmissionForSubmittalInfo(BaseModel):
     """Submission for submittal information"""
     id: int
     submittalId: int
-    submissionForModuleId: int
     content: Optional[str]
     file: Optional[str]
+    comment: Optional[str]
     status: str
     createdAt: datetime
     updatedAt: Optional[datetime]

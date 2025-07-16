@@ -64,7 +64,7 @@ def register_all_errors(app: FastAPI):
 
     @app.exception_handler(RequestValidationError)
     async def request_validation_error_handler(request: Request, exc: RequestValidationError):
-        # print("RequestValidationError________________________________________________________________\n", exc)
+        print("RequestValidationError________________________________________________________________\n", exc)
 
         return JSONResponse(
             content={
