@@ -11,6 +11,7 @@ from app.modules.projects.relatedEntities.modules.models import Module
 from app.modules.projects.relatedEntities.modules.schemas import ModuleCreateRequest, ModuleUpdateRequest
 from app.modules.files.services import upload_file
 from app.utils.query_builder import query_builder
+from app.modules.submissions.submissionForProject.models import SubmissionForProject
 
 
 async def create_module(
@@ -26,6 +27,10 @@ async def create_module(
 
     if not existingProject:
         raise CustomError(status_code=404, message="Project not found or you have no right to create modules for it")
+
+    # Basic validation for points
+    if body.points <= 0:
+        raise CustomError(status_code=422, message="Module points must be greater than 0")
 
     # Validate module points allocation
     await validate_module_points(db, body.projectId, body.points)
@@ -88,6 +93,10 @@ async def update_module(
 
     # Validate module points allocation if points are being updated
     if body.points is not None:
+        # Basic validation for points
+        if body.points <= 0:
+            raise CustomError(status_code=422, message="Module points must be greater than 0")
+
         await validate_module_points(db, existing_module.projectId, body.points, exclude_module_id=module_id)
 
     # Check if module number conflicts (if being updated)
@@ -156,9 +165,19 @@ async def list_modules(
     # Add point allocation information to the response
     point_allocation = await calculate_project_point_allocation(db, project_id)
 
-    # Enhance the response with point information
+    # Add solver count and submission status
+    solver_count = await get_project_solver_count(db, project_id)
+    has_submissions = await has_project_submissions(db, project_id)
+
+    # Enhance the response with point information and solver data
     if isinstance(modules_result, dict) and "data" in modules_result:
-        modules_result["point_allocation"] = point_allocation
+        modules_result["meta_data"].additional = {
+            "point_allocation": point_allocation,
+            "solver_count": solver_count,
+            "has_submissions": has_submissions,
+            "can_delete_modules": not has_submissions
+        }
+
 
     return modules_result
 
@@ -180,6 +199,15 @@ async def delete_module(
 
     if not existing_module:
         raise CustomError(status_code=404, message="Module not found or you have no right to delete it")
+
+    # Check if project has any submissions - prevent deletion if solvers have started
+    project_has_submissions = await has_project_submissions(db, existing_module.projectId)
+    if project_has_submissions:
+        solver_count = await get_project_solver_count(db, existing_module.projectId)
+        raise CustomError(
+            status_code=422,
+            message=f"Cannot delete module. {solver_count} solver(s) have already started this project. Module deletion is disabled to protect solver progress."
+        )
 
     await db.delete(existing_module)
     await db.commit()
@@ -267,3 +295,21 @@ async def validate_module_points(
     point_info['remaining_points'] -= new_points
 
     return point_info
+
+
+async def get_project_solver_count(db: AsyncSession, project_id: int) -> int:
+    """
+    Get the count of solvers who have started this project
+    """
+    query = select(func.count(SubmissionForProject.id)).where(SubmissionForProject.project == project_id)
+    result = await db.execute(query)
+    return result.scalar() or 0
+
+
+async def has_project_submissions(db: AsyncSession, project_id: int) -> bool:
+    """
+    Check if the project has any submissions (at least one solver started)
+    """
+    query = select(SubmissionForProject.id).where(SubmissionForProject.project == project_id).limit(1)
+    result = await db.execute(query)
+    return result.scalar() is not None

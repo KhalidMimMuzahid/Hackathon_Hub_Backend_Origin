@@ -9,6 +9,8 @@ class MetaData(BaseModel):
     next: Optional[int]  # Can be int or None
     current: int
     total: int # total number of pages depending on page limit
+
+    additional: Optional[Any] = None  
     class Config:
         orm_mode = True
 
