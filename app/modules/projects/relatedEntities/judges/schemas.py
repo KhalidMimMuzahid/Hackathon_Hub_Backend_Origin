@@ -208,6 +208,7 @@ class ModuleCompletionRequest(BaseModel):
     submissionId: int
     isApproved: bool
     points: Optional[int] = None
+    comments: Optional[str] = None
 
 
 class ModuleCompletionResponse(BaseModel):
@@ -216,6 +217,7 @@ class ModuleCompletionResponse(BaseModel):
     moduleId: int
     status: str
     points: Optional[int]
+    comments: Optional[str]
     isApproved: bool
     updatedAt: datetime
 

@@ -1231,7 +1231,8 @@ async def complete_module_scoring(
     submission_id: int,
     user_id: int,
     is_approved: bool,
-    points: Optional[int] = None
+    points: Optional[int] = None,
+    comments: Optional[str] = None
 ) -> dict:
     """
     Complete scoring for a module submission (approve or reject)
@@ -1295,6 +1296,8 @@ async def complete_module_scoring(
     # Update submission status
     submission.status = SubmissionStatusEnum.approved if is_approved else SubmissionStatusEnum.rejected
     submission.point = points
+    if comments:
+        submission.comment = comments
     submission.updatedAt = func.now()
 
     # Create or update scoring session
@@ -1334,6 +1337,7 @@ async def complete_module_scoring(
         "moduleId": submission.module,
         "status": submission.status.value,
         "points": submission.point,
+        "comments": submission.comment,
         "isApproved": is_approved,
         "updatedAt": submission.updatedAt
     }

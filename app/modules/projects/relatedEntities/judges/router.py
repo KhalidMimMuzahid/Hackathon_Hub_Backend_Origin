@@ -394,7 +394,8 @@ async def complete_module_scoring_endpoint(
         completion_request.submissionId,
         int(auth["id"]),
         completion_request.isApproved,
-        completion_request.points
+        completion_request.points,
+        completion_request.comments
     )
 
     status_message = "Module approved" if completion_request.isApproved else "Module rejected"
