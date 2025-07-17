@@ -36,8 +36,8 @@ class User(Base):
     projects = relationship("Project", back_populates="createdBy", cascade="all, delete")
 
     # Point transaction relationships
-    pointTransactionsReceived = relationship("PointTransaction", foreign_keys="PointTransaction.solverUserId", back_populates="solver")
-    pointTransactionsAwarded = relationship("PointTransaction", foreign_keys="PointTransaction.judgeUserId", back_populates="judge")
+    pointTransactionsReceived = relationship("PointTransaction", foreign_keys="PointTransaction.userId", back_populates="user")
+    pointTransactionsAwarded = relationship("PointTransaction", foreign_keys="PointTransaction.awardedByUserId", back_populates="awardedBy")
 
     # userSkills
     # userBadges

@@ -25,47 +25,53 @@ async def create_point_transaction(
     """
     Create a new point transaction and update user's total points
     """
-    # Verify solver user exists
-    solver_result = await db.execute(
-        select(User).where(User.id == transaction_data.solverUserId)
+    # Verify user exists
+    user_result = await db.execute(
+        select(User).where(User.id == transaction_data.userId)
     )
-    solver = solver_result.scalar_one_or_none()
-    if not solver:
-        raise CustomError(status_code=404, message="Solver user not found")
-    
-    # Verify judge user exists (if provided)
-    if transaction_data.judgeUserId:
-        judge_result = await db.execute(
-            select(User).where(User.id == transaction_data.judgeUserId)
+    user = user_result.scalar_one_or_none()
+    if not user:
+        raise CustomError(status_code=404, message="User not found")
+
+    # Verify awarding user exists (if provided)
+    if transaction_data.awardedByUserId:
+        awarding_user_result = await db.execute(
+            select(User).where(User.id == transaction_data.awardedByUserId)
         )
-        judge = judge_result.scalar_one_or_none()
-        if not judge:
-            raise CustomError(status_code=404, message="Judge user not found")
-    
+        awarding_user = awarding_user_result.scalar_one_or_none()
+        if not awarding_user:
+            raise CustomError(status_code=404, message="Awarding user not found")
+
+    # Calculate balance changes
+    previous_balance = user.points or 0
+    new_balance = previous_balance + transaction_data.points
+
+    # Ensure points don't go negative
+    if new_balance < 0:
+        new_balance = 0
+
     # Create the transaction
     transaction = PointTransaction(
         points=transaction_data.points,
         transactionType=transaction_data.transactionType,
         description=transaction_data.description,
-        solverUserId=transaction_data.solverUserId,
-        judgeUserId=transaction_data.judgeUserId,
+        userId=transaction_data.userId,
+        awardedByUserId=transaction_data.awardedByUserId,
         moduleId=transaction_data.moduleId,
         projectId=transaction_data.projectId,
-        submissionForModuleId=transaction_data.submissionForModuleId
+        submissionForModuleId=transaction_data.submissionForModuleId,
+        previousBalance=previous_balance,
+        newBalance=new_balance
     )
-    
+
     db.add(transaction)
-    
+
     # Update user's total points
-    solver.points = (solver.points or 0) + transaction_data.points
-    
-    # Ensure points don't go negative
-    if solver.points < 0:
-        solver.points = 0
-    
+    user.points = new_balance
+
     await db.commit()
     await db.refresh(transaction)
-    
+
     return transaction
 
 
@@ -99,8 +105,8 @@ async def award_points_for_module_completion(
         points=points,
         transactionType=TransactionType.module_completion,
         description=description or f"Module completion: {submission.module.title}",
-        solverUserId=submission.user_id,
-        judgeUserId=judge_user_id,
+        userId=submission.user,  # Updated to use correct column name
+        awardedByUserId=judge_user_id,
         moduleId=submission.module,
         projectId=submission.project,
         submissionForModuleId=submission_for_module_id
@@ -111,10 +117,10 @@ async def award_points_for_module_completion(
     
     # Get updated user data
     user_result = await db.execute(
-        select(User).where(User.id == submission.user_id)
+        select(User).where(User.id == submission.user)
     )
     user = user_result.scalar_one()
-    
+
     return {
         "transactionId": transaction.id,
         "solverUserId": user.id,
@@ -135,7 +141,7 @@ async def get_user_point_transactions(
     Get point transactions for a specific user with filtering and pagination
     """
     # Build base query
-    query = select(PointTransaction).where(PointTransaction.solverUserId == user_id)
+    query = select(PointTransaction).where(PointTransaction.userId == user_id)
     
     # Apply filters
     if request.transactionType:
@@ -165,7 +171,7 @@ async def get_user_point_transactions(
     
     # Execute query with joins for details
     query = query.options(
-        joinedload(PointTransaction.judge),
+        joinedload(PointTransaction.awardedBy),
         joinedload(PointTransaction.module),
         joinedload(PointTransaction.project)
     )
@@ -228,16 +234,16 @@ async def get_all_time_leaderboard(
         # Get last transaction date
         last_transaction_result = await db.execute(
             select(PointTransaction.createdAt)
-            .where(PointTransaction.solverUserId == user.id)
+            .where(PointTransaction.userId == user.id)
             .order_by(desc(PointTransaction.createdAt))
             .limit(1)
         )
         last_transaction = last_transaction_result.scalar_one_or_none()
-        
+
         # Get total transactions count
         transaction_count_result = await db.execute(
             select(func.count())
-            .where(PointTransaction.solverUserId == user.id)
+            .where(PointTransaction.userId == user.id)
         )
         transaction_count = transaction_count_result.scalar()
         
@@ -272,11 +278,11 @@ async def get_time_filtered_leaderboard(
     """
     # Build query for transactions within date range
     transaction_query = select(
-        PointTransaction.solverUserId,
+        PointTransaction.userId,
         func.sum(PointTransaction.points).label('total_points'),
         func.count(PointTransaction.id).label('transaction_count'),
         func.max(PointTransaction.createdAt).label('last_activity')
-    ).group_by(PointTransaction.solverUserId)
+    ).group_by(PointTransaction.userId)
 
     # Apply date filters
     if request.startDate:
@@ -306,7 +312,7 @@ async def get_time_filtered_leaderboard(
     transaction_data = result.all()
 
     # Get user details for the results
-    user_ids = [row.solverUserId for row in transaction_data]
+    user_ids = [row.userId for row in transaction_data]
     if not user_ids:
         return {
             "entries": [],
@@ -327,7 +333,7 @@ async def get_time_filtered_leaderboard(
     base_rank = (request.page - 1) * request.limit + 1
 
     for i, row in enumerate(transaction_data):
-        user = users.get(row.solverUserId)
+        user = users.get(row.userId)
         if user:
             entries.append({
                 "rank": base_rank + i,

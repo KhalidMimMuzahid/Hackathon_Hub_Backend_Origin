@@ -18,8 +18,8 @@ class PointTransactionCreateRequest(BaseModel):
     points: int = Field(..., description="Points to award (positive) or deduct (negative)")
     transactionType: TransactionTypeEnum
     description: Optional[str] = Field(None, description="Optional description of the transaction")
-    solverUserId: int = Field(..., description="ID of the user receiving/losing points")
-    judgeUserId: Optional[int] = Field(None, description="ID of the judge awarding points (null for system transactions)")
+    userId: int = Field(..., description="ID of the user receiving/losing points")
+    awardedByUserId: Optional[int] = Field(None, description="ID of the judge awarding points (null for system transactions)")
     moduleId: Optional[int] = Field(None, description="ID of the module (for module-related transactions)")
     projectId: Optional[int] = Field(None, description="ID of the project (for easier querying)")
     submissionForModuleId: Optional[int] = Field(None, description="ID of the submission for audit trail")
@@ -31,11 +31,13 @@ class PointTransactionResponse(BaseModel):
     points: int
     transactionType: TransactionTypeEnum
     description: Optional[str]
-    solverUserId: int
-    judgeUserId: Optional[int]
+    userId: int
+    awardedByUserId: Optional[int]
     moduleId: Optional[int]
     projectId: Optional[int]
     submissionForModuleId: Optional[int]
+    previousBalance: int
+    newBalance: int
     createdAt: datetime
     updatedAt: Optional[datetime]
 
