@@ -35,6 +35,10 @@ class User(Base):
     # Reverse Relation
     projects = relationship("Project", back_populates="createdBy", cascade="all, delete")
 
+    # Point transaction relationships
+    pointTransactionsReceived = relationship("PointTransaction", foreign_keys="PointTransaction.solverUserId", back_populates="solver")
+    pointTransactionsAwarded = relationship("PointTransaction", foreign_keys="PointTransaction.judgeUserId", back_populates="judge")
+
     # userSkills
     # userBadges
     # userInterests

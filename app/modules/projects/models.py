@@ -44,6 +44,7 @@ class Project(Base):
     arrangement = relationship("Arrangement",back_populates="project",uselist=False,cascade="all, delete-orphan")
     configuration = relationship("Configuration", back_populates="project", uselist=False, cascade="all, delete-orphan")
     rewards = relationship("Reward", back_populates="project", cascade="all, delete-orphan")
+    pointTransactions = relationship("PointTransaction", back_populates="project")
     
     createdAt = Column(DateTime(timezone=True), server_default=func.now())
     updatedAt = Column(DateTime(timezone=True), onupdate=func.now())

@@ -1279,6 +1279,13 @@ async def complete_module_scoring(
     if not submission:
         raise CustomError(status_code=404, message="Submission not found")
 
+    # Check if submission is in pending status (only pending submissions can be approved/rejected)
+    if submission.status != SubmissionStatusEnum.pending:
+        raise CustomError(
+            status_code=400,
+            message=f"Cannot approve/reject submission. Current status is '{submission.status.value}'. Only pending submissions can be approved or rejected."
+        )
+
     # Validate points
     if is_approved:
         if points is None:
@@ -1299,6 +1306,26 @@ async def complete_module_scoring(
     if comments:
         submission.comment = comments
     submission.updatedAt = func.now()
+
+    # Create point transaction if approved and points > 0
+    transaction_id = None
+    if is_approved and points > 0:
+        from app.modules.pointTransactions.services import award_points_for_module_completion
+
+        try:
+            transaction_result = await award_points_for_module_completion(
+                db=db,
+                submission_for_module_id=submission.id,
+                points=points,
+                judge_user_id=user_id,
+                description=comments or f"Module completion: {module.title}"
+            )
+            transaction_id = transaction_result["transactionId"]
+        except Exception as e:
+            # If point transaction fails, we should still complete the submission
+            # but log the error for investigation
+            print(f"Warning: Failed to create point transaction: {str(e)}")
+            # Continue with the submission completion
 
     # Create or update scoring session
     scoring_session_query = select(ModuleScoringSession).filter(
@@ -1339,5 +1366,6 @@ async def complete_module_scoring(
         "points": submission.point,
         "comments": submission.comment,
         "isApproved": is_approved,
-        "updatedAt": submission.updatedAt
+        "updatedAt": submission.updatedAt,
+        "transactionId": transaction_id
     }

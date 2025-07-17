@@ -12,7 +12,7 @@ from .schemas import (
     PublicProfileResponse
 )
 from app.modules.users.models import User
-from app.modules.users.relatedEntities.pointTransactions.models import PointTransaction, TransactionType
+from app.modules.pointTransactions.models import PointTransaction, TransactionType
 from app.modules.submissions.submissionForProject.models import SubmissionForProject
 from app.modules.projects.models import Project
 

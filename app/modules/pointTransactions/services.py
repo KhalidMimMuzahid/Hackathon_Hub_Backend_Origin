@@ -1,0 +1,360 @@
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select, func, and_, desc, asc
+from sqlalchemy.orm import selectinload, joinedload
+from typing import Optional, List, Dict, Any
+from datetime import datetime
+
+from app.modules.pointTransactions.models import PointTransaction, TransactionType
+from app.modules.pointTransactions.schemas import (
+    PointTransactionCreateRequest,
+    PointTransactionListRequest,
+    LeaderboardRequest,
+    PointAwardRequest
+)
+from app.modules.users.models import User
+from app.modules.projects.models import Project
+from app.modules.projects.relatedEntities.modules.models import Module
+from app.modules.submissions.submissionForModule.models import SubmissionForModule
+from app.exceptions.models import CustomError
+
+
+async def create_point_transaction(
+    db: AsyncSession,
+    transaction_data: PointTransactionCreateRequest
+) -> PointTransaction:
+    """
+    Create a new point transaction and update user's total points
+    """
+    # Verify solver user exists
+    solver_result = await db.execute(
+        select(User).where(User.id == transaction_data.solverUserId)
+    )
+    solver = solver_result.scalar_one_or_none()
+    if not solver:
+        raise CustomError(status_code=404, message="Solver user not found")
+    
+    # Verify judge user exists (if provided)
+    if transaction_data.judgeUserId:
+        judge_result = await db.execute(
+            select(User).where(User.id == transaction_data.judgeUserId)
+        )
+        judge = judge_result.scalar_one_or_none()
+        if not judge:
+            raise CustomError(status_code=404, message="Judge user not found")
+    
+    # Create the transaction
+    transaction = PointTransaction(
+        points=transaction_data.points,
+        transactionType=transaction_data.transactionType,
+        description=transaction_data.description,
+        solverUserId=transaction_data.solverUserId,
+        judgeUserId=transaction_data.judgeUserId,
+        moduleId=transaction_data.moduleId,
+        projectId=transaction_data.projectId,
+        submissionForModuleId=transaction_data.submissionForModuleId
+    )
+    
+    db.add(transaction)
+    
+    # Update user's total points
+    solver.points = (solver.points or 0) + transaction_data.points
+    
+    # Ensure points don't go negative
+    if solver.points < 0:
+        solver.points = 0
+    
+    await db.commit()
+    await db.refresh(transaction)
+    
+    return transaction
+
+
+async def award_points_for_module_completion(
+    db: AsyncSession,
+    submission_for_module_id: int,
+    points: int,
+    judge_user_id: int,
+    description: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Award points for module completion and create transaction record
+    """
+    # Get submission details with related data
+    submission_result = await db.execute(
+        select(SubmissionForModule)
+        .options(
+            joinedload(SubmissionForModule.user),
+            joinedload(SubmissionForModule.module),
+            joinedload(SubmissionForModule.project)
+        )
+        .where(SubmissionForModule.id == submission_for_module_id)
+    )
+    submission = submission_result.scalar_one_or_none()
+    
+    if not submission:
+        raise CustomError(status_code=404, message="Submission not found")
+    
+    # Create transaction data
+    transaction_data = PointTransactionCreateRequest(
+        points=points,
+        transactionType=TransactionType.module_completion,
+        description=description or f"Module completion: {submission.module.title}",
+        solverUserId=submission.user_id,
+        judgeUserId=judge_user_id,
+        moduleId=submission.module,
+        projectId=submission.project,
+        submissionForModuleId=submission_for_module_id
+    )
+    
+    # Create the transaction
+    transaction = await create_point_transaction(db, transaction_data)
+    
+    # Get updated user data
+    user_result = await db.execute(
+        select(User).where(User.id == submission.user_id)
+    )
+    user = user_result.scalar_one()
+    
+    return {
+        "transactionId": transaction.id,
+        "solverUserId": user.id,
+        "pointsAwarded": points,
+        "newTotalPoints": user.points,
+        "moduleTitle": submission.module.title,
+        "projectTitle": submission.project.title,
+        "awardedAt": transaction.createdAt
+    }
+
+
+async def get_user_point_transactions(
+    db: AsyncSession,
+    user_id: int,
+    request: PointTransactionListRequest
+) -> Dict[str, Any]:
+    """
+    Get point transactions for a specific user with filtering and pagination
+    """
+    # Build base query
+    query = select(PointTransaction).where(PointTransaction.solverUserId == user_id)
+    
+    # Apply filters
+    if request.transactionType:
+        query = query.where(PointTransaction.transactionType == request.transactionType)
+    
+    if request.moduleId:
+        query = query.where(PointTransaction.moduleId == request.moduleId)
+    
+    if request.projectId:
+        query = query.where(PointTransaction.projectId == request.projectId)
+    
+    if request.startDate:
+        query = query.where(PointTransaction.createdAt >= request.startDate)
+    
+    if request.endDate:
+        query = query.where(PointTransaction.createdAt <= request.endDate)
+    
+    # Get total count
+    count_result = await db.execute(
+        select(func.count()).select_from(query.subquery())
+    )
+    total = count_result.scalar()
+    
+    # Apply pagination and ordering
+    query = query.order_by(desc(PointTransaction.createdAt))
+    query = query.offset((request.page - 1) * request.limit).limit(request.limit)
+    
+    # Execute query with joins for details
+    query = query.options(
+        joinedload(PointTransaction.judge),
+        joinedload(PointTransaction.module),
+        joinedload(PointTransaction.project)
+    )
+    
+    result = await db.execute(query)
+    transactions = result.scalars().all()
+    
+    return {
+        "transactions": transactions,
+        "total": total,
+        "page": request.page,
+        "limit": request.limit,
+        "totalPages": (total + request.limit - 1) // request.limit
+    }
+
+
+async def get_leaderboard(
+    db: AsyncSession,
+    request: LeaderboardRequest
+) -> Dict[str, Any]:
+    """
+    Get leaderboard data with optional time filtering
+    """
+    if request.startDate or request.endDate:
+        # Time-filtered leaderboard based on transactions
+        return await get_time_filtered_leaderboard(db, request)
+    else:
+        # All-time leaderboard based on user.points
+        return await get_all_time_leaderboard(db, request)
+
+
+async def get_all_time_leaderboard(
+    db: AsyncSession,
+    request: LeaderboardRequest
+) -> Dict[str, Any]:
+    """
+    Get all-time leaderboard based on user.points
+    """
+    # Build query for users with points > 0
+    query = select(User).where(User.points > 0)
+    
+    # Get total count
+    count_result = await db.execute(
+        select(func.count()).select_from(query.subquery())
+    )
+    total = count_result.scalar()
+    
+    # Apply ordering and pagination
+    query = query.order_by(desc(User.points), asc(User.id))
+    query = query.offset((request.page - 1) * request.limit).limit(request.limit)
+    
+    result = await db.execute(query)
+    users = result.scalars().all()
+    
+    # Build leaderboard entries with ranks
+    entries = []
+    base_rank = (request.page - 1) * request.limit + 1
+    
+    for i, user in enumerate(users):
+        # Get last transaction date
+        last_transaction_result = await db.execute(
+            select(PointTransaction.createdAt)
+            .where(PointTransaction.solverUserId == user.id)
+            .order_by(desc(PointTransaction.createdAt))
+            .limit(1)
+        )
+        last_transaction = last_transaction_result.scalar_one_or_none()
+        
+        # Get total transactions count
+        transaction_count_result = await db.execute(
+            select(func.count())
+            .where(PointTransaction.solverUserId == user.id)
+        )
+        transaction_count = transaction_count_result.scalar()
+        
+        entries.append({
+            "rank": base_rank + i,
+            "userId": user.id,
+            "userName": user.userName,
+            "name": user.name,
+            "photoUrl": user.photoUrl,
+            "points": user.points,
+            "rankLevel": user.rankLevel,
+            "totalTransactions": transaction_count,
+            "lastActivityAt": last_transaction
+        })
+    
+    return {
+        "entries": entries,
+        "total": total,
+        "page": request.page,
+        "limit": request.limit,
+        "totalPages": (total + request.limit - 1) // request.limit,
+        "dateRange": "All time"
+    }
+
+
+async def get_time_filtered_leaderboard(
+    db: AsyncSession,
+    request: LeaderboardRequest
+) -> Dict[str, Any]:
+    """
+    Get time-filtered leaderboard based on point transactions within date range
+    """
+    # Build query for transactions within date range
+    transaction_query = select(
+        PointTransaction.solverUserId,
+        func.sum(PointTransaction.points).label('total_points'),
+        func.count(PointTransaction.id).label('transaction_count'),
+        func.max(PointTransaction.createdAt).label('last_activity')
+    ).group_by(PointTransaction.solverUserId)
+
+    # Apply date filters
+    if request.startDate:
+        transaction_query = transaction_query.where(PointTransaction.createdAt >= request.startDate)
+
+    if request.endDate:
+        transaction_query = transaction_query.where(PointTransaction.createdAt <= request.endDate)
+
+    # Only include users with positive points in the period
+    transaction_query = transaction_query.having(func.sum(PointTransaction.points) > 0)
+
+    # Order by total points descending
+    transaction_query = transaction_query.order_by(desc(func.sum(PointTransaction.points)))
+
+    # Get total count
+    count_subquery = transaction_query.subquery()
+    count_result = await db.execute(
+        select(func.count()).select_from(count_subquery)
+    )
+    total = count_result.scalar()
+
+    # Apply pagination
+    transaction_query = transaction_query.offset((request.page - 1) * request.limit).limit(request.limit)
+
+    # Execute query
+    result = await db.execute(transaction_query)
+    transaction_data = result.all()
+
+    # Get user details for the results
+    user_ids = [row.solverUserId for row in transaction_data]
+    if not user_ids:
+        return {
+            "entries": [],
+            "total": 0,
+            "page": request.page,
+            "limit": request.limit,
+            "totalPages": 0,
+            "dateRange": f"{request.startDate or 'Beginning'} to {request.endDate or 'Now'}"
+        }
+
+    users_result = await db.execute(
+        select(User).where(User.id.in_(user_ids))
+    )
+    users = {user.id: user for user in users_result.scalars().all()}
+
+    # Build leaderboard entries
+    entries = []
+    base_rank = (request.page - 1) * request.limit + 1
+
+    for i, row in enumerate(transaction_data):
+        user = users.get(row.solverUserId)
+        if user:
+            entries.append({
+                "rank": base_rank + i,
+                "userId": user.id,
+                "userName": user.userName,
+                "name": user.name,
+                "photoUrl": user.photoUrl,
+                "points": int(row.total_points),
+                "rankLevel": user.rankLevel,
+                "totalTransactions": int(row.transaction_count),
+                "lastActivityAt": row.last_activity
+            })
+
+    # Format date range
+    date_range = "All time"
+    if request.startDate and request.endDate:
+        date_range = f"{request.startDate.strftime('%Y-%m-%d')} to {request.endDate.strftime('%Y-%m-%d')}"
+    elif request.startDate:
+        date_range = f"From {request.startDate.strftime('%Y-%m-%d')}"
+    elif request.endDate:
+        date_range = f"Until {request.endDate.strftime('%Y-%m-%d')}"
+
+    return {
+        "entries": entries,
+        "total": total,
+        "page": request.page,
+        "limit": request.limit,
+        "totalPages": (total + request.limit - 1) // request.limit,
+        "dateRange": date_range
+    }

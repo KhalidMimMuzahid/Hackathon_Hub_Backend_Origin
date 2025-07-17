@@ -50,3 +50,4 @@ class SubmissionForModule(Base):
     # team = relationship("Team")
     # submitted_by_user = relationship("User", foreign_keys=[submitted_by_user_id])
     # started_by_user = relationship("User", foreign_keys=[started_by_user_id])
+    pointTransactions = relationship("PointTransaction", back_populates="submissionForModule")

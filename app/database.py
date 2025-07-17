@@ -40,7 +40,7 @@ import app.modules.projects.relatedEntities.modules.relatedEntities.requirements
 import app.modules.projects.relatedEntities.modules.relatedEntities.submittals.models
 import app.modules.projects.relatedEntities.modules.models
 import app.modules.projects.relatedEntities.judges.models
-import app.modules.users.relatedEntities.pointTransactions.models
+import app.modules.pointTransactions.models
 import app.modules.leaderboard.models
 import app.modules.submissions.submissionForProject.models
 import app.modules.submissions.submissionForModule.models

@@ -42,6 +42,7 @@ class Module(Base):
     requirements = relationship("Requirement",back_populates="module",cascade="all, delete-orphan")
     submittals = relationship("Submittal", back_populates="module", cascade="all, delete-orphan")
     standard = relationship("Standard",back_populates="module",uselist=False,cascade="all, delete-orphan")
+    pointTransactions = relationship("PointTransaction", back_populates="module")
 
 
     createdAt = Column(DateTime(timezone=True), server_default=func.now())
