@@ -213,6 +213,7 @@ class ModuleCompletionRequest(BaseModel):
 
 class ModuleCompletionResponse(BaseModel):
     """Response for module completion"""
+    transactionId: Optional[int] = None
     submissionId: int
     moduleId: int
     status: str

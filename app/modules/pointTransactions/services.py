@@ -25,6 +25,9 @@ async def create_point_transaction(
     """
     Create a new point transaction and update user's total points
     """
+    # print("___________________________________________: inside create_point_transaction")
+    # print("___________________________________________: transaction_data:\n", transaction_data.model_dump())
+
     # Verify user exists
     user_result = await db.execute(
         select(User).where(User.id == transaction_data.userId)
@@ -51,9 +54,11 @@ async def create_point_transaction(
         new_balance = 0
 
     # Create the transaction
+    from app.modules.pointTransactions.models import TransactionStatus
     transaction = PointTransaction(
         points=transaction_data.points,
         transactionType=transaction_data.transactionType,
+        status=TransactionStatus.completed,
         description=transaction_data.description,
         userId=transaction_data.userId,
         awardedByUserId=transaction_data.awardedByUserId,
@@ -72,6 +77,10 @@ async def create_point_transaction(
     await db.commit()
     await db.refresh(transaction)
 
+
+    # print("___________________________________________: User:\n")
+    # print(user)
+    # print("user point: ", user.points)
     return transaction
 
 
@@ -85,13 +94,14 @@ async def award_points_for_module_completion(
     """
     Award points for module completion and create transaction record
     """
+    # print("______________________________________________inside award_points_for_module_completion")
     # Get submission details with related data
     submission_result = await db.execute(
         select(SubmissionForModule)
         .options(
-            joinedload(SubmissionForModule.user),
-            joinedload(SubmissionForModule.module),
-            joinedload(SubmissionForModule.project)
+            joinedload(SubmissionForModule.user_rel),
+            joinedload(SubmissionForModule.module_rel),
+            joinedload(SubmissionForModule.project_rel)
         )
         .where(SubmissionForModule.id == submission_for_module_id)
     )
@@ -99,22 +109,41 @@ async def award_points_for_module_completion(
     
     if not submission:
         raise CustomError(status_code=404, message="Submission not found")
-    
-    # Create transaction data
-    transaction_data = PointTransactionCreateRequest(
-        points=points,
-        transactionType=TransactionType.module_completion,
-        description=description or f"Module completion: {submission.module.title}",
-        userId=submission.user,  # Updated to use correct column name
-        awardedByUserId=judge_user_id,
-        moduleId=submission.module,
-        projectId=submission.project,
-        submissionForModuleId=submission_for_module_id
-    )
-    
+
+    # print(f"______________________________________________submission found: ID={submission.id}, user={submission.user}, module={submission.module}, project={submission.project}")
+
     # Create the transaction
-    transaction = await create_point_transaction(db, transaction_data)
+    transaction = None
+    transaction_id = None
+
+    try:
+        # Create transaction data
+        transaction_data = PointTransactionCreateRequest(
+            points=points,
+            transactionType=TransactionType.module_completion,
+            description=description or f"Module completion: {submission.module_rel.title if submission.module_rel else 'Unknown Module'}",
+            userId=submission.user,  # Updated to use correct column name
+            awardedByUserId=judge_user_id,
+            moduleId=submission.module,
+            projectId=submission.project,
+            submissionForModuleId=submission_for_module_id
+        )
+
+        # print(f"Creating point transaction with data: {transaction_data}")
+        transaction = await create_point_transaction(db, transaction_data)
+        transaction_id = transaction.id
+        print(f"Point transaction created successfully with ID: {transaction_id}")
+
+    except Exception as e:
+        # print(f"Error creating transaction: {e}")
+        # print(f"Transaction data was: {transaction_data if 'transaction_data' in locals() else 'Not created'}")
+        # Don't raise error, just log it and continue without transaction
+        transaction_id = None
     
+    if not transaction:
+        raise CustomError(status_code=500, message="Failed to create transaction")
+    # print(f"______________________________________________transaction created: ID={transaction.id}, points={transaction.points}")
+
     # Get updated user data
     user_result = await db.execute(
         select(User).where(User.id == submission.user)
@@ -122,13 +151,13 @@ async def award_points_for_module_completion(
     user = user_result.scalar_one()
 
     return {
-        "transactionId": transaction.id,
+        "transactionId": transaction_id,
         "solverUserId": user.id,
         "pointsAwarded": points,
         "newTotalPoints": user.points,
-        "moduleTitle": submission.module.title,
-        "projectTitle": submission.project.title,
-        "awardedAt": transaction.createdAt
+        "moduleTitle": submission.module_rel.title if submission.module_rel else "Unknown Module",
+        "projectTitle": submission.project_rel.title if submission.project_rel else "Unknown Project",
+        "awardedAt": transaction.createdAt if transaction else None
     }
 
 

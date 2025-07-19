@@ -1313,6 +1313,7 @@ async def complete_module_scoring(
         from app.modules.pointTransactions.services import award_points_for_module_completion
 
         try:
+            print("___________________________________________: calling award_points_for_module_completion:\n")
             transaction_result = await award_points_for_module_completion(
                 db=db,
                 submission_for_module_id=submission.id,

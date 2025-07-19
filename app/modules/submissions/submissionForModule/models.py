@@ -44,10 +44,9 @@ class SubmissionForModule(Base):
     updatedAt = Column(DateTime(timezone=True), onupdate=func.now())
 
     # Relationships
-    # project = relationship("Project")
-    # module = relationship("Module")
-    # user = relationship("User", foreign_keys=[user_id])
-    # team = relationship("Team")
-    # submitted_by_user = relationship("User", foreign_keys=[submitted_by_user_id])
-    # started_by_user = relationship("User", foreign_keys=[started_by_user_id])
+    project_rel = relationship("Project", foreign_keys=[project])
+    module_rel = relationship("Module", foreign_keys=[module])
+    user_rel = relationship("User", foreign_keys=[user])
+    submitted_by_user = relationship("User", foreign_keys=[submittedByUserId])
+    started_by_user = relationship("User", foreign_keys=[startedByUserId])
     pointTransactions = relationship("PointTransaction", back_populates="submissionForModule")
